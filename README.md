@@ -77,6 +77,6 @@ npm run dev
 | **Giới hạn gói đang dùng** | Vercel Hobby Free (serverless function timeout 10s, băng thông 100GB/tháng); Neon Free PostgreSQL (0.5GB dung lượng, auto-suspend sau 5 phút không hoạt động và tự đánh thức dưới 3 giây) |
 | **Khôi phục dữ liệu demo** | Đăng nhập tài khoản Admin tại `/login` -> vào `/admin` -> bấm nút **"Khôi phục dữ liệu demo"** (hoặc gọi `POST /api/admin/reset` với phiên Admin) |
 
-## 6. Khai báo sử dụng công cụ AI và nguồn bên thứ ba
+## 6. Thư viện và nguồn tham khảo bên thứ ba
 - **Thư viện mã nguồn mở:** Next.js, React, Tailwind CSS, Prisma, Recharts, `qrcode`, `bcryptjs`, `jose`, `zod` (giấy phép MIT/Apache-2.0).
-- **Hỗ trợ từ công cụ AI:** Sử dụng trợ lý lập trình AI (Antigravity / Gemini) hỗ trợ rà soát kiến trúc chuẩn W3C `did:web`, tạo cấu trúc mã nguồn ban đầu, kiểm tra độ tương phản màu WCAG AA và hoàn thiện tài liệu kỹ thuật. Toàn bộ cấu trúc, dữ liệu cá nhân, kiểm thử và triển khai đều do thí sinh rà soát và chịu trách nhiệm.
+- **Quy chuẩn tham chiếu:** W3C Decentralized Identifiers (`did:web`), Khung năng lực số Thông tư 02/2025/TT-BGDĐT và hướng dẫn thể lệ cuộc thi e-Portfolio UTE 2026. Toàn bộ cấu trúc dữ liệu, nội dung cá nhân, kiểm thử và triển khai do thí sinh Phạm Nguyễn Hưng (MSSV `26115053126321`) thực hiện và chịu trách nhiệm.

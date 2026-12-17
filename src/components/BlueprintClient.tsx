@@ -27,7 +27,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             Phác thảo cấu trúc e-Portfolio & Kiến trúc chứng thực mật mã
           </h1>
           <p className="text-sm" style={{ color: "var(--ink-secondary)" }}>
-            Thí sinh: Phạm Nguyễn Hưng (MSSV: 26115053126321, Lớp 26T3, Bảng A Cá nhân) | Định danh: https://{domainName} ({didWeb})
+            Thí sinh: Phạm Nguyễn Hưng (MSSV: 26115053126321, Lớp 26T3, Bảng A Cá nhân) · phamnguyenhung.dev@gmail.com · https://{domainName} ({didWeb})
           </p>
         </div>
 
@@ -169,80 +169,79 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                 className="p-3 rounded border flex flex-wrap justify-between gap-2 font-semibold"
                 style={{ backgroundColor: "var(--bg-subtle)", borderColor: "var(--border-control)" }}
               >
-                <span>[HEADER] Phạm Nguyễn Hưng ({domainName})</span>
-                <span>Dashboard | Phác thảo V1 | Xác thực | CV PDF | VI/EN | Sáng/Tối | Đăng nhập</span>
+                <span>[HEADER] {domainName} (eKYC Verified)</span>
+                <span>Hồ sơ | Phác thảo V1 | Xác thực | CV Quốc tế | EN/VI | Sáng/Tối | Đăng nhập</span>
+              </div>
+
+              <div
+                className="p-3.5 rounded border space-y-1.5"
+                style={{ backgroundColor: "var(--bg-seal)", borderColor: "var(--accent-seal)" }}
+              >
+                <p className="font-bold" style={{ color: "var(--accent-seal)" }}>
+                  [M1] Thẻ hồ sơ đầu trang (Giới thiệu & Định danh .id.vn)
+                </p>
+                <p style={{ color: "var(--ink-secondary)" }}>
+                  Avatar chữ cái PNH, Họ tên (Phạm Nguyễn Hưng), MSSV (26115053126321), Lớp 26T3, Khoa Công nghệ số, Tóm tắt & Mục tiêu nghề nghiệp, Nút xuất CV PDF, Liên hệ, cùng khung thông số {didWeb} (Ed25519 + SHA-256).
+                </p>
+              </div>
+
+              <div
+                className="p-3.5 rounded border space-y-1"
+                style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
+              >
+                <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
+                  [M2] Học vấn (Dòng thời gian / Timeline)
+                </p>
+                <p style={{ color: "var(--ink-secondary)" }}>
+                  Khóa K26 (2026 - Nay), Trường ĐH SPKT Đà Nẵng, ngành CNTT, học phần trọng tâm và định hướng An toàn thông tin.
+                </p>
+              </div>
+
+              <div
+                className="p-3.5 rounded border space-y-1"
+                style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
+              >
+                <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
+                  [M3] Biểu đồ Radar 6 miền năng lực số (Thông tư 02/2025/TT-BGDĐT) + Tab kỹ năng
+                </p>
+                <p style={{ color: "var(--ink-secondary)" }}>
+                  Trái: Biểu đồ Radar thang 8 bậc (1-8). Phải: Chọn từng miền 1-6 để xem kỹ năng thành phần, thanh mức độ và liên kết dự án minh chứng.
+                </p>
+              </div>
+
+              <div
+                className="p-3.5 rounded border space-y-1"
+                style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
+              >
+                <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
+                  [M4] Dự án và sản phẩm (Tối thiểu 02 dự án)
+                </p>
+                <p style={{ color: "var(--ink-secondary)" }}>
+                  Cấu trúc bắt buộc: Vấn đề cần giải quyết, Vai trò, Công cụ, Kết quả & Minh chứng (GitHub, link trực tiếp), SHA-256, Mã QR và nút Kiểm tra toàn vẹn.
+                </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                 <div
-                  className="sm:col-span-7 p-3.5 rounded border space-y-1"
+                  className="sm:col-span-6 p-3.5 rounded border space-y-1"
                   style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
                 >
                   <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
-                    [M1] Thẻ định danh cá nhân (7 cột)
+                    [M5] Sổ cái Thành tích & Chứng chỉ
                   </p>
                   <p style={{ color: "var(--ink-secondary)" }}>
-                    Ảnh đại diện, Họ tên, Ngành CNTT Lớp 26T3 (Định hướng ATTT), Tóm tắt, Mục tiêu nghề nghiệp, Nút Tải CV PDF, Nút Kiểm tra minh chứng.
+                    Trạng thái (Đã ký số Ed25519 / Chờ xác thực), link nguồn gốc, mã QR và hash SHA-256.
                   </p>
                 </div>
                 <div
-                  className="sm:col-span-5 p-3.5 rounded border space-y-1"
-                  style={{ backgroundColor: "var(--bg-seal)", borderColor: "var(--accent-seal)" }}
-                >
-                  <p className="font-bold" style={{ color: "var(--accent-seal)" }}>
-                    [DID] Gốc tin cậy .id.vn (5 cột)
-                  </p>
-                  <p style={{ color: "var(--ink-secondary)" }}>
-                    HTTPS {domainName}, {didWeb}, khóa công khai Ed25519, số liệu thật từ CSDL (Dự án / Đã ký số / 6 miền NLS).
-                  </p>
-                </div>
-              </div>
-
-              <div
-                className="p-3.5 rounded border space-y-1"
-                style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
-              >
-                <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
-                  [M3] Biểu đồ Radar 6 miền năng lực số (Thông tư 02/2025/TT-BGDĐT) + Tab kỹ năng & minh chứng
-                </p>
-                <p style={{ color: "var(--ink-secondary)" }}>
-                  Trái (5 cột): Biểu đồ Radar thang 8 bậc (Cơ bản đến Chuyên sâu). Phải (7 cột): Chọn từng miền 1-6 để xem kỹ năng thành phần và liên kết dự án M4.
-                </p>
-              </div>
-
-              <div
-                className="p-3.5 rounded border space-y-1"
-                style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
-              >
-                <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
-                  [M4] Dự án và sản phẩm (Trọng tâm toàn chiều rộng + Danh sách dự án bổ trợ)
-                </p>
-                <p style={{ color: "var(--ink-secondary)" }}>
-                  Cấu trúc bắt buộc: Vấn đề, Vai trò, Công cụ, Kết quả, Minh chứng (GitHub, link trực tiếp), dấu SHA-256, nút Mã QR và link /verify/[code].
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                <div
-                  className="sm:col-span-5 p-3.5 rounded border space-y-1"
+                  className="sm:col-span-6 p-3.5 rounded border space-y-1"
                   style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
                 >
                   <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
-                    [M2] Học vấn (Timeline)
+                    [M6] Hoạt động & Kinh nghiệm theo năm
                   </p>
                   <p style={{ color: "var(--ink-secondary)" }}>
-                    Trường ĐH SPKT Đà Nẵng, ngành, khóa, học phần ATTT và đồ án tiêu biểu.
-                  </p>
-                </div>
-                <div
-                  className="sm:col-span-7 p-3.5 rounded border space-y-1"
-                  style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
-                >
-                  <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
-                    [M6] Hoạt động và kinh nghiệm theo năm
-                  </p>
-                  <p style={{ color: "var(--ink-secondary)" }}>
-                    Workshop e-Portfolio VNNIC, thực tập, CLB học thuật, Đoàn - Hội nhóm theo năm.
+                    Workshop e-Portfolio VNNIC, sinh hoạt học thuật Lớp 26T3, thực tập và CLB theo từng năm.
                   </p>
                 </div>
               </div>
@@ -252,22 +251,10 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                 style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
               >
                 <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
-                  [M5] Sổ cái Thành tích & Chứng chỉ xác thực (Mã QR + SHA-256 + Link nguồn gốc)
+                  [M7] Nhật ký học tập (Khuyến khích) + Chân trang định danh .id.vn
                 </p>
                 <p style={{ color: "var(--ink-secondary)" }}>
-                  Trạng thái (Đã xác thực Ed25519 / Chờ duyệt / Cảnh báo bị sửa), đối chiếu nguồn cấp chính thức.
-                </p>
-              </div>
-
-              <div
-                className="p-3.5 rounded border space-y-1"
-                style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-control)" }}
-              >
-                <p className="font-bold" style={{ color: "var(--brand-primary)" }}>
-                  [M7] Nhật ký An toàn thông tin (Khuyến khích) + Footer định danh .id.vn
-                </p>
-                <p style={{ color: "var(--ink-secondary)" }}>
-                  Bài viết chia sẻ kỹ thuật (/posts/[slug]) về did:web, Ed25519 và Khung năng lực số.
+                  Bài viết chia sẻ kỹ thuật (/posts/[slug]) về did:web, Ed25519 và Khung năng lực số Thông tư 02/2025.
                 </p>
               </div>
             </div>
