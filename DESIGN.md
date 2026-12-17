@@ -1,41 +1,39 @@
 # DESIGN.md - e-Portfolio 2026 (Pham Nguyen Hung / phamhung08.id.vn)
 
 ## Design Read
-Reading this as: Clean International Engineering CV & e-Portfolio Dashboard (`phamhung08.id.vn`) structured in the exact **M1 -> M2 -> M3 -> M4 -> M5 -> M6 -> M7** sequence required by the UTE Danang x VNNIC 2026 Competition Rubric (Page 2 & Appendix 3 UX/UI criteria: clear visual hierarchy, unified typography & palette, scannable layout), dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
+Reading this as: Pure Monochrome Design-Engineer Monograph & Verifiable CV (`phamhung08.id.vn`) combining the typographic restraint of `emilkowal.ski` / `tania.dev` with the crisp academic cobalt precision of `RenderCV` / `Awesome-CV`, structured sequentially `M1 -> M7` per UTE x VNNIC 2026 rubric, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
 
 ## Identity & Character
-- **Owner:** Phạm Nguyễn Hưng, lớp `26T3`, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật - ĐH Đà Nẵng.
-- **Track:** Bảng A (Tự phát triển Full-stack), định hướng An toàn thông tin.
-- **Core Structure:** Clean single-axis vertical flow matching the official Dashboard table (`M1` Profile Card -> `M2` Education Timeline -> `M3` 6-Domain Circular 02/2025 Competency Radar & Tabs -> `M4` Projects [Problem / Role / Tools / Outcome / Evidence] -> `M5` Verified Credentials Ledger -> `M6` Yearly Experience List -> `M7` Technical Notes).
-- **Unified Visual Restraint:** One harmonious light-mode surface hierarchy (warm paper `#F9F8F5` + crisp `#FFFFFF` cards + single `#0B6E5D` cryptographic seal accent) with full Dark Mode parity (`#0B0E14` + `#121721` + `#34D399`). Zero competing dark boxes, zero cramped columns, zero truncated titles, zero em/en dashes.
+- **Owner:** Phạm Nguyễn Hưng, MSSV `26115053126321`, lớp `26T3`, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật - ĐH Đà Nẵng.
+- **Track:** Bảng A (Tự phát triển Full-stack), định hướng Phát triển An toàn thông tin.
+- **Structural Width:** Reading-focused `max-w-4xl` (`~896px`) editorial column with hairline dividers, `Ctrl+K` / `Cmd+K` quick-command palette, and zero heavy box-wall clutter.
 
-## Color Palette (2 Core Neutrals + 1 Deliberate Verdigris Seal Accent, WCAG AA Verified)
-### Light Mode (Default)
-- Canvas: `#F9F8F5`
-- Card Surface: `#FFFFFF`
-- Subtle Surface: `#EFECE6`
-- Seal Tint: `#EBF7F4`
-- Primary Ink: `#111315` (`17.53:1`)
-- Secondary Ink: `#3A4149` (`9.73:1`)
-- Muted Ink: `#555E68` (`6.20:1`)
-- Primary CTA: `#111315` with `#FFFFFF` ink (`18.62:1`)
-- Seal Accent: `#0B6E5D` (`5.81:1` on canvas, `6.17:1` white ink on seal CTA)
-- Hairline Divider: `#E2DFD7`
-- Control Border: `#737B84` (`4.04:1` non-text contrast)
+## Color Palette (True Monochrome + Institutional Cobalt Accent, WCAG AA Verified)
+### Light Mode (Default: Pure White Canvas + Carbon Ink + Cobalt)
+- Canvas: `#FFFFFF`
+- Subtle Surface: `#F7F8FA`
+- Tint Surface: `#EFF6FF`
+- Primary Ink: `#0F1419` (`18.51:1`)
+- Secondary Ink: `#374151` (`10.31:1`)
+- Muted Ink: `#525C6A` (`6.78:1`)
+- Primary CTA: `#0F1419` with `#FFFFFF` ink (`18.51:1`)
+- Cobalt Accent: `#0F4C81` (`8.86:1` on white, `8.14:1` on `#EFF6FF`)
+- Hairline Divider: `#E5E7EB`
+- Control Border: `#717984` (`4.40:1` non-text contrast)
 
-### Dark Mode (Warm Charcoal Ink)
-- Canvas: `#141413`
-- Card Surface: `#1C1C1A`
-- Subtle Surface: `#262522`
-- Seal Tint: `#152823`
-- Primary Ink: `#ECEAE4` (`15.32:1`)
-- Secondary Ink: `#C5C1B8` (`10.27:1`)
-- Muted Ink: `#969288` (`5.94:1`)
-- Primary CTA: `#ECEAE4` with `#141413` ink (`15.32:1`)
-- Seal Accent: `#5BB89D` (`7.71:1` on canvas, `7.14:1` on surface)
-- Hairline Divider: `#2A2925`
-- Control Border: `#76736B` (`3.89:1` non-text contrast)
+### Dark Mode (True Neutral Studio Charcoal + Sky Cobalt)
+- Canvas: `#111111`
+- Surface: `#19191B`
+- Subtle Surface: `#262629`
+- Tint Surface: `#172554`
+- Primary Ink: `#F3F4F6` (`17.16:1`)
+- Secondary Ink: `#D1D5DB` (`12.81:1`)
+- Muted Ink: `#9CA3AF` (`7.44:1` on `#111111`, `6.91:1` on `#19191B`)
+- Primary CTA: `#F3F4F6` with `#111111` ink (`17.16:1`)
+- Cobalt Accent: `#60A5FA` (`7.43:1` on `#111111`, `6.90:1` on `#19191B`, `5.78:1` on `#172554`)
+- Hairline Divider: `#2A2A2E`
+- Control Border: `#71717A` (`3.91:1` non-text contrast)
 
 ## Typography
-- **Unified Sans (`--font-sans`):** `Be Vietnam Pro` across all headings, UI controls, and body copy to guarantee the typographic consistency specified in Appendix 3.
-- **Tabular & Cryptographic Mono (`--font-mono`):** `IBM Plex Mono` strictly for dates, M-codes (`M1`-`M7`), `did:web`, SHA-256 digests, and `.id.vn` identifiers.
+- **Unified Sans (`--font-sans`):** `Be Vietnam Pro` for high-legibility Vietnamese and English prose.
+- **Tabular & Cryptographic Mono (`--font-mono`):** `IBM Plex Mono` strictly for dates, M-codes, `did:web`, SHA-256 digests, and keyboard shortcut markers.

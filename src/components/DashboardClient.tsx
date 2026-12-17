@@ -69,23 +69,35 @@ export function DashboardClient({
     { id: "#m7-nhat-ky", code: "M7", label: locale === "vi" ? "Nhật ký" : "Journal" },
   ];
 
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async (email: string) => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
+
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-14 space-y-16 sm:space-y-20">
-      {/* M1: Thẻ hồ sơ đầu trang (Giới thiệu & Định danh) */}
+    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 space-y-16 sm:space-y-20">
+      {/* M1: Thẻ hồ sơ đầu trang (Open Design-Engineer Monograph Header) */}
       <section
         id="m1-dinh-danh"
         aria-labelledby="m1-heading"
-        className="space-y-5 hero-reveal"
+        className="space-y-6 hero-reveal"
       >
-        <div className="dossier-panel p-6 sm:p-8 lg:p-10 space-y-7">
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+        <div className="space-y-7">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             {/* Identity Header */}
-            <div className="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5 max-w-3xl">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5 max-w-xl">
               <div
                 aria-hidden="true"
-                className="hidden sm:flex w-16 h-16 rounded-full items-center justify-center font-mono-tech text-base font-bold shrink-0 border"
+                className="hidden sm:flex w-14 h-14 rounded-full items-center justify-center font-mono-tech text-sm font-bold shrink-0 border"
                 style={{
-                  backgroundColor: "var(--bg-subtle)",
+                  backgroundColor: "var(--bg-surface)",
                   borderColor: "var(--border-hairline)",
                   color: "var(--ink-primary)",
                 }}
@@ -99,7 +111,7 @@ export function DashboardClient({
                     aria-hidden="true"
                     className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center font-mono-tech text-xs font-bold shrink-0 border"
                     style={{
-                      backgroundColor: "var(--bg-subtle)",
+                      backgroundColor: "var(--bg-surface)",
                       borderColor: "var(--border-hairline)",
                       color: "var(--ink-primary)",
                     }}
@@ -116,7 +128,7 @@ export function DashboardClient({
                 <p className="text-sm sm:text-base font-semibold" style={{ color: "var(--accent-seal)" }}>
                   {profile.specialization}
                 </p>
-                <p className="text-xs sm:text-sm" style={{ color: "var(--ink-secondary)" }}>
+                <p className="text-xs sm:text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
                   {profile.faculty}, {profile.university} · {locale === "vi" ? "Lớp" : "Class"} {profile.className} · MSSV: <span className="font-mono-tech">{profile.studentId}</span> · {profile.location}
                 </p>
               </div>
@@ -125,9 +137,9 @@ export function DashboardClient({
             {/* Clean Unified Digital Identity Summary Strip */}
             <aside
               aria-label={locale === "vi" ? "Thông số định danh số .id.vn" : ".id.vn digital identity proof"}
-              className="rounded-xl border p-4 sm:p-5 lg:min-w-[300px] space-y-3 shrink-0"
+              className="rounded-lg border p-4 md:w-[270px] space-y-3 shrink-0"
               style={{
-                backgroundColor: "var(--bg-canvas)",
+                backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-hairline)",
               }}
             >
@@ -222,9 +234,18 @@ export function DashboardClient({
             </div>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium" style={{ color: "var(--ink-secondary)" }}>
-              <a href={`mailto:${profile.email}`} className="hover:underline underline-offset-4">
-                {profile.email}
-              </a>
+              <button
+                type="button"
+                onClick={() => handleCopyEmail(profile.email)}
+                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center font-medium hover:underline underline-offset-4"
+                style={{ color: copiedEmail ? "var(--accent-seal)" : "var(--ink-primary)" }}
+              >
+                {copiedEmail
+                  ? locale === "vi"
+                    ? "Đã sao chép email"
+                    : "Email copied"
+                  : profile.email}
+              </button>
               <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
                 GitHub
               </a>
@@ -241,7 +262,7 @@ export function DashboardClient({
         {/* Hairline Sequential M1-M7 Dashboard Index Rail */}
         <nav
           aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 pb-4 border-b px-1"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t"
           style={{ borderColor: "var(--border-hairline)" }}
         >
           {quickNav.map((item) => (

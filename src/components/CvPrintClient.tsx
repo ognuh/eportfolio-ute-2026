@@ -25,7 +25,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
     QRCode.toDataURL(target, {
       width: 140,
       margin: 1,
-      color: { dark: "#111315", light: "#ffffff" },
+      color: { dark: "#0f1419", light: "#ffffff" },
     })
       .then(setQrUrl)
       .catch(() => setQrUrl(""));
@@ -143,31 +143,31 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
               type="checkbox"
               checked={showQr}
               onChange={(e) => setShowQr(e.target.checked)}
-              className="w-4 h-4 accent-[#0b6e5d]"
+              className="w-4 h-4 accent-[#0f4c81]"
             />
             <span>{isEn ? "Include .id.vn QR" : "Kèm mã QR .id.vn"}</span>
           </label>
         </div>
       </div>
 
-      {/* ================= TEMPLATE 1: SWISS EDITORIAL (READ.CV) ================= */}
+      {/* ================= TEMPLATE 1: MINIMALIST EDITORIAL ================= */}
       {template === "swiss" && (
-        <article className="cv-sheet rounded-lg p-7 sm:p-11 space-y-7 text-[#111315]">
-          <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-[#e2dfd7] pb-6">
+        <article className="cv-sheet rounded-lg p-7 sm:p-11 space-y-7 text-[#0f1419]">
+          <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-[#e5e7eb] pb-6">
             <div className="space-y-1.5 max-w-xl">
-              <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#0b6e5d] font-semibold">
+              <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#0f4c81] font-semibold">
                 {profile.domainName} · {profile.location}
               </p>
-              <h2 className="text-3xl sm:text-[34px] font-bold tracking-tight text-[#111315] leading-tight">
+              <h2 className="text-3xl sm:text-[34px] font-bold tracking-tight text-[#0f1419] leading-tight">
                 {profile.fullName}
               </h2>
-              <p className="text-sm font-semibold text-[#3a4149]">
+              <p className="text-sm font-semibold text-[#374151]">
                 {profile.specialization}
               </p>
-              <p className="text-xs text-[#555e68]">
+              <p className="text-xs text-[#525c6a]">
                 {profile.faculty}, {profile.university} ({profile.className} · MSSV: {profile.studentId})
               </p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-mono-tech text-[11px] text-[#3a4149]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-mono-tech text-[11px] text-[#374151]">
                 <span>{profile.email}</span>
                 <span>https://{profile.domainName}</span>
                 <span>{githubDisplay}</span>
@@ -274,7 +274,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
                     <span className="font-semibold text-[#111315]">
                       {d.label}
                     </span>
-                    <span className="font-mono-tech text-[11px] font-semibold text-[#0b6e5d]">
+                    <span className="font-mono-tech text-[11px] font-semibold text-[#0f4c81]">
                       {d.score}/8
                     </span>
                   </div>
@@ -314,18 +314,18 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
         </article>
       )}
 
-      {/* ================= TEMPLATE 2: CLASSIC TECH ATS (JAKE'S / HARVARD LATEX) ================= */}
+      {/* ================= TEMPLATE 2: CLASSIC ATS (RENDERCV / LATEX) ================= */}
       {template === "ats" && (
-        <article className="cv-sheet rounded-lg p-7 sm:p-11 space-y-5 text-[#111315]">
-          <header className="flex items-start justify-between gap-4 border-b-2 border-[#111315] pb-4">
+        <article className="cv-sheet rounded-lg p-7 sm:p-11 space-y-5 text-[#0f1419]">
+          <header className="flex items-start justify-between gap-4 border-b-2 border-[#0f4c81] pb-4">
             <div className={showQr ? "space-y-1" : "w-full text-center space-y-1"}>
-              <h2 className="text-3xl font-bold tracking-tight text-[#111315]">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0f1419]">
                 {profile.fullName}
               </h2>
-              <p className="text-xs font-semibold text-[#3a4149]">
+              <p className="text-xs font-semibold text-[#0f4c81]">
                 {profile.specialization} | {profile.faculty}, {profile.university} ({profile.className} | MSSV: {profile.studentId})
               </p>
-              <p className="font-mono-tech text-[11px] text-[#3a4149]">
+              <p className="font-mono-tech text-[11px] text-[#374151]">
                 {profile.location} | {profile.email} | https://{profile.domainName} | {profile.githubUrl}
               </p>
             </div>
@@ -435,62 +435,62 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
         </article>
       )}
 
-      {/* ================= TEMPLATE 3: ARCHITECTURAL SPLIT DOSSIER ================= */}
+      {/* ================= TEMPLATE 3: TWO-COLUMN ARCHITECTURAL SPLIT ================= */}
       {template === "architectural" && (
-        <article className="cv-sheet rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 text-[#111315]">
-          {/* Refined Warm-Stone Architectural Sidebar (Balanced for Screen & A4 Print) */}
-          <aside className="md:col-span-4 bg-[#f3f2ee] border-b md:border-b-0 md:border-r border-[#e2dfd7] p-6 sm:p-7 space-y-6">
-            <div className="space-y-1.5 border-b border-[#dcd9d0] pb-5">
-              <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0b6e5d] font-semibold">
+        <article className="cv-sheet rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 text-[#0f1419]">
+          {/* Cool-Mist Architectural Sidebar */}
+          <aside className="md:col-span-4 bg-[#f5f7fa] border-b md:border-b-0 md:border-r border-[#e5e7eb] p-6 sm:p-7 space-y-6">
+            <div className="space-y-1.5 border-b border-[#dbe1ea] pb-5">
+              <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0f4c81] font-semibold">
                 VNNIC .ID.VN IDENTITY
               </p>
-              <h2 className="text-2xl font-bold leading-tight text-[#111315]">
+              <h2 className="text-2xl font-bold leading-tight text-[#0f1419]">
                 {profile.fullName}
               </h2>
-              <p className="text-xs font-semibold text-[#0b6e5d]">
+              <p className="text-xs font-semibold text-[#0f4c81]">
                 {profile.specialization}
               </p>
             </div>
 
-            <div className="space-y-1.5 text-[11px] text-[#3a4149]">
-              <p className="font-mono-tech text-[#555e68] uppercase tracking-wider text-[10px] font-semibold">
+            <div className="space-y-1.5 text-[11px] text-[#374151]">
+              <p className="font-mono-tech text-[#525c6a] uppercase tracking-wider text-[10px] font-semibold">
                 {isEn ? "Contact & Identity" : "Liên hệ & Định danh"}
               </p>
-              <p className="font-mono-tech font-medium text-[#111315] break-all">{profile.domainName}</p>
+              <p className="font-mono-tech font-medium text-[#0f1419] break-all">{profile.domainName}</p>
               <p className="font-mono-tech break-all">MSSV: {profile.studentId} ({profile.className})</p>
               <p className="font-mono-tech break-all">{profile.email}</p>
               <p>{profile.location}</p>
-              <p className="font-mono-tech text-[#0b6e5d] break-all">did:web:{profile.domainName}</p>
+              <p className="font-mono-tech text-[#0f4c81] break-all">did:web:{profile.domainName}</p>
             </div>
 
             {showQr && qrUrl && (
-              <div className="bg-white border border-[#dcd9d0] rounded-md p-2 inline-flex flex-col items-center gap-1">
+              <div className="bg-white border border-[#dbe1ea] rounded-md p-2 inline-flex flex-col items-center gap-1">
                 <img
                   src={qrUrl}
                   alt={`QR ${profile.domainName}`}
                   width={84}
                   height={84}
                 />
-                <span className="font-mono-tech text-[9px] text-[#555e68]">
+                <span className="font-mono-tech text-[9px] text-[#525c6a]">
                   Scan to verify
                 </span>
               </div>
             )}
 
-            <div className="space-y-3 pt-4 border-t border-[#dcd9d0]">
-              <p className="font-mono-tech text-[#555e68] uppercase tracking-wider text-[10px] font-semibold">
+            <div className="space-y-3 pt-4 border-t border-[#dbe1ea]">
+              <p className="font-mono-tech text-[#525c6a] uppercase tracking-wider text-[10px] font-semibold">
                 {isEn ? "6 Digital Domains (TT 02/2025)" : "6 Miền Năng Lực Số"}
               </p>
               <div className="space-y-2.5">
                 {domainSummary.map((d) => (
                   <div key={d.code} className="space-y-1">
                     <div className="flex justify-between text-[11px]">
-                      <span className="font-medium text-[#111315]">{d.label}</span>
-                      <span className="font-mono-tech font-semibold text-[#0b6e5d]">{d.score}/8</span>
+                      <span className="font-medium text-[#0f1419]">{d.label}</span>
+                      <span className="font-mono-tech font-semibold text-[#0f4c81]">{d.score}/8</span>
                     </div>
-                    <div className="w-full h-1.5 rounded-full bg-[#e2dfd7] overflow-hidden">
+                    <div className="w-full h-1.5 rounded-full bg-[#dbe1ea] overflow-hidden">
                       <div
-                        className="h-full bg-[#0b6e5d]"
+                        className="h-full bg-[#0f4c81]"
                         style={{ width: `${(d.score / 8) * 100}%` }}
                       />
                     </div>
@@ -499,24 +499,24 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
               </div>
             </div>
 
-            <div className="space-y-2 pt-4 border-t border-[#dcd9d0] text-[11px]">
-              <p className="font-mono-tech text-[#555e68] uppercase tracking-wider text-[10px] font-semibold">
+            <div className="space-y-2 pt-4 border-t border-[#dbe1ea] text-[11px]">
+              <p className="font-mono-tech text-[#525c6a] uppercase tracking-wider text-[10px] font-semibold">
                 {isEn ? "Education" : "Học vấn (M2)"}
               </p>
               {snapshot.educations.map((e) => (
                 <div key={e.id} className="space-y-1">
-                  <p className="font-bold text-[#111315]">{e.school}</p>
-                  <p className="text-[#3a4149]">{e.program}</p>
-                  <p className="font-mono-tech font-medium text-[#0b6e5d] text-[10px]">{e.period}</p>
+                  <p className="font-bold text-[#0f1419]">{e.school}</p>
+                  <p className="text-[#374151]">{e.program}</p>
+                  <p className="font-mono-tech font-medium text-[#0f4c81] text-[10px]">{e.period}</p>
                 </div>
               ))}
             </div>
           </aside>
 
           {/* Clean Light Right Column */}
-          <div className="md:col-span-8 p-6 sm:p-8 space-y-6 bg-white text-[#111315]">
+          <div className="md:col-span-8 p-6 sm:p-8 space-y-6 bg-white text-[#0f1419]">
             <section className="space-y-2">
-              <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0b6e5d] border-b border-[#e2dfd7] pb-1">
+              <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0f4c81] border-b border-[#e5e7eb] pb-1">
                 {isEn ? "Executive Profile" : "Hồ sơ tóm tắt"}
               </h3>
               <p className="text-xs leading-relaxed text-[#262b30]">
@@ -529,7 +529,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
             </section>
 
             <section className="space-y-3.5">
-              <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0b6e5d] border-b border-[#e2dfd7] pb-1">
+              <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0f4c81] border-b border-[#e5e7eb] pb-1">
                 {isEn ? "Selected Engineering Work (M4)" : "Dự án thực tế (M4)"}
               </h3>
               {snapshot.projects.map((p) => (
@@ -556,7 +556,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
             </section>
 
             <section className="space-y-2.5">
-              <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0b6e5d] border-b border-[#e2dfd7] pb-1">
+              <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0f4c81] border-b border-[#e5e7eb] pb-1">
                 {isEn ? "Verified Identity & Activities (M5/M6)" : "Định danh & Hoạt động (M5/M6)"}
               </h3>
               <ul className="space-y-2 text-xs text-[#3a4149]">

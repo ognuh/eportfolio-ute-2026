@@ -25,7 +25,7 @@ export function SiteFooter({
         borderColor: "var(--border-hairline)",
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
         <div className="space-y-2 max-w-lg">
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-bold" style={{ color: "var(--ink-primary)" }}>
