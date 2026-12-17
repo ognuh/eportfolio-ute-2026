@@ -14,6 +14,7 @@ tsconfig.tsbuildinfo
 .env
 .env.local
 .env.*.local
+!.env.example
 
 # Local fallback store & runtime data
 .data/
@@ -23,3 +24,6 @@ tsconfig.tsbuildinfo
 .DS_Store
 Thumbs.db
 .vscode/
+
+.vercel
+.env*
