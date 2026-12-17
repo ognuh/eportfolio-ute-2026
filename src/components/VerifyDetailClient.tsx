@@ -127,6 +127,7 @@ export function VerifyDetailClient({
             </p>
           </div>
           {qrUrl && (
+            /* eslint-disable-next-line @next/next/no-img-element -- Local QR data URL for print/modal */
             <img
               src={qrUrl}
               alt={`Mã QR xác thực ${verification.verifyCode}`}

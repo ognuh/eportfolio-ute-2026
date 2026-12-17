@@ -8,6 +8,7 @@ import { DigitalCompetencySection } from "@/components/DigitalCompetencySection"
 import { VerificationBadge } from "@/components/VerificationBadge";
 import { CandidateAvatar } from "@/components/CandidateAvatar";
 import { ProjectArchitectureVisual } from "@/components/ProjectArchitectureVisual";
+import { ProjectPreviewImage } from "@/components/ProjectPreviewImage";
 import { QrModal } from "@/components/QrModal";
 import {
   DocumentIcon,
@@ -902,6 +903,11 @@ export function DashboardClient({
                                 </div>
                                 <VerificationBadge status={project.verifyStatus} locale={locale} />
                               </div>
+
+                              <ProjectPreviewImage
+                                slug={project.slug}
+                                title={locale === "vi" ? project.titleVi : project.titleEn}
+                              />
 
                               <ProjectArchitectureVisual
                                 slug={project.slug}

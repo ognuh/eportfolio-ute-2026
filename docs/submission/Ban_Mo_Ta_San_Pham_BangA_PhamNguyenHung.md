@@ -1,0 +1,80 @@
+# BẢN MÔ TẢ SẢN PHẨM & HỒ SƠ TRIỂN KHAI (VÒNG 2 - BẢNG A)
+**Cuộc thi Thiết kế Hồ sơ năng lực số e-Portfolio 2026 ("Dấu ấn UTE - Định danh số, kiến tạo năng lực")**
+
+---
+
+## 1. Thông tin thí sinh & Định danh số
+- **Họ và tên:** Phạm Nguyễn Hưng
+- **Mã sinh viên:** `26115053126321` | **Lớp:** `26T3` (Khóa `K26`)
+- **Đơn vị đào tạo:** Khoa Công nghệ số, Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng
+- **Bảng dự thi:** Bảng A (Cá nhân, tự phát triển Full-stack)
+- **Định hướng chuyên môn:** Phát triển An toàn thông tin
+- **Tên miền quốc gia `.id.vn`:** `https://phamhung08.id.vn` *(đã xác thực eKYC tại Tino / VNNIC, chạy HTTPS trên Vercel)*
+- **CV Số VNNIC:** `https://cvso.danhba.id.vn/cv/phamhung08`
+- **Mã nguồn công khai:** `https://github.com/ognuh/eportfolio-ute-2026`
+- **Email liên hệ:** `phamnguyenhung.dev@gmail.com`
+
+---
+
+## 2. Mục tiêu thiết kế & Giá trị cốt lõi của sản phẩm
+Sản phẩm giải quyết trực tiếp bài toán **"Làm sao chứng minh năng lực và minh chứng trên e-Portfolio sinh viên là thật và không bị chỉnh sửa tùy tiện?"**. Thay vì chỉ dừng lại ở một trang web giới thiệu tĩnh, hệ thống kết hợp **định danh tên miền quốc gia `.id.vn`** với **chứng thực mật mã học chuẩn W3C (`did:web` + `SHA-256` + `Ed25519`)** trên nền kiến trúc full-stack PostgreSQL:
+1. **Trang công khai tuần tự M1 đến M7 (`/`)**: Hiển thị chân dung thật, định danh số, học vấn K26, Radar 6 miền năng lực số (Thông tư `02/2025/TT-BGDĐT`), 3 dự án thật kèm ảnh chụp sản phẩm và sơ đồ kiến trúc, sổ cái chứng chỉ, hoạt động theo năm và nhật ký kỹ thuật. Hỗ trợ song ngữ Việt/Anh, Light/Dark mode chuẩn WCAG AA (`>= 4.5:1`), bảng lệnh nhanh `Ctrl+K` và responsive không tràn ngang ở mọi kích thước màn hình.
+2. **Phác thảo Vòng 1 (`/blueprint`) & Xuất CV PDF (`/cv`)**: Trang `/blueprint` cho phép in 1 chạm bản phác thảo Vòng 1 (`K3`); trang `/cv` hỗ trợ 3 mẫu CV chuẩn giấy A4 kèm mã QR trỏ trực tiếp về tên miền `.id.vn`.
+3. **Hệ thống phân quyền 3 vai trò (RBAC) & Chống làm giả (`TAMPERED`)**:
+   - **Khách:** Xem hồ sơ, xuất CV, kiểm tra toàn vẹn bất kỳ mã minh chứng nào tại `/verify/[code]` hoặc đối chiếu khóa công khai tại `/.well-known/did.json`.
+   - **Thí sinh (`ADMIN`):** Quản trị CRUD M1 đến M7 tại `/admin`, kiểm tra chuỗi băm Audit Log và khôi phục dữ liệu demo (`/api/admin/reset`).
+   - **Người xác thực (`VERIFIER`):** Kiểm tra mã băm SHA-256 tính trực tiếp từ CSDL tại `/verifier`, ký duyệt minh chứng bằng khóa riêng Ed25519 và phát hành chứng chỉ số JSON-LD (`Open Badges 3.0`). Nếu bản ghi bị sửa sau khi ký, `/verify/[code]` tự động phát hiện và hiển thị cảnh báo **`TAMPERED`**.
+
+---
+
+## 3. Bản đồ Năng lực số M3 (Thông tư 02/2025/TT-BGDĐT) & 3 Dự án thật M4
+Thí sinh tự đánh giá trung thực theo thực tế sinh viên năm nhất K26 trên thang 8 bậc:
+- **Miền 1 (Khai thác dữ liệu và thông tin):** `3/8` (Trung cấp) - Lọc tài liệu kỹ thuật, đối chiếu CVE/tài liệu chuẩn và quản lý dữ liệu có cấu trúc trên Prisma/PostgreSQL.
+- **Miền 2 (Giao tiếp và hợp tác số):** `4/8` (Trung cấp) - Làm việc nhóm qua Git/GitHub, đọc hiểu tài liệu kỹ thuật tiếng Anh, quản trị danh tính `.id.vn`.
+- **Miền 3 (Sáng tạo nội dung số):** `6/8` (Nâng cao) - Xây dựng hoàn chỉnh ứng dụng web Next.js 15, TypeScript, Tailwind CSS, thiết kế hệ thống không AI slop.
+- **Miền 4 (An toàn):** `6/8` (Nâng cao) - Thiết kế luồng JWT thu hồi phiên (`RevokedToken`), cookie `__Host-`, chống CSRF `Origin`, rate-limit `429`, bảo vệ CSP và chữ ký số Ed25519.
+- **Miền 5 (Giải quyết vấn đề):** `6/8` (Nâng cao) - Xử lý luồng đồng bộ PostgreSQL/Fallback JSON, phân tích lỗi CSP/hydration và kiểm thử toàn vẹn dữ liệu.
+- **Miền 6 (Ứng dụng AI):** `7/8` (Chuyên sâu) - Tích hợp mô hình nhận diện bàn tay MediaPipe 21 khớp chạy cục bộ trên trình duyệt (`VisionArcade`), ứng dụng AI hỗ trợ kỹ thuật kèm quy trình kiểm chứng chéo bằng test tự động.
+
+**Ba dự án thật trong M4:**
+1. **`UTE-PRJ-2026-01` (Đã ký Ed25519):** *e-Portfolio Định danh số có Chữ ký Mật mã (`.id.vn`)* — Nền tảng dự thi hiện tại (`https://phamhung08.id.vn`).
+2. **`UTE-PRJ-2026-02` (Chờ BGK thử ký):** *Kênh Tư vấn Tâm lý Học đường Ẩn danh* (`https://du-an-tam-ly.vercel.app`) — Ứng dụng bảo vệ quyền riêng tư học sinh với token khôi phục băm SHA-256 và quy tắc bảo mật Firestore.
+3. **`UTE-PRJ-2026-03` (Chờ BGK thử ký):** *VisionArcade - Trò chơi Tương tác Cử chỉ Cục bộ* (`https://visionarcade.vercel.app`) — Xử lý thị giác máy tính 21 khớp tay cục bộ bằng MediaPipe kết hợp đồ họa WebGL2 Three.js.
+
+*(Ghi chú: Hai dự án `02` và `03` được chủ đích giữ trạng thái `PENDING` để Hội đồng trực tiếp kiểm thử thao tác ký duyệt Ed25519 tại `/verifier` mà không làm mất minh chứng đối chiếu.)*
+
+---
+
+## 4. Kiến trúc kỹ thuật, Cơ sở dữ liệu 11 bảng & Bảo mật OWASP
+- **Cơ sở dữ liệu PostgreSQL 16 (Prisma v6, 11 thực thể):** 7 bảng hồ sơ (`profile`, `educations`, `skills`, `projects`, `achievements`, `activities`, `posts`) và 4 bảng định danh/bảo mật (`users`, `verifications`, `audit_logs`, `revoked_tokens`).
+- **Kiểm soát an toàn thông tin (`K9`, `K13`):**
+  - Toàn bộ khóa bí mật (`JWT_SECRET`, `ED25519_PRIVATE_KEY_B64`, `DATABASE_URL`) nằm trong biến môi trường runtime; bật fail-closed trên production nếu thiếu cấu hình.
+  - Chuỗi nhật ký `audit_logs` nối băm `prevHash -> entryHash` (SHA-256) ngăn chỉnh sửa ngược.
+  - Không hiển thị số CCCD, địa chỉ nhà riêng hay mật khẩu người dùng thật.
+- **Kiểm thử tự động & CI/CD:** Tích hợp `npm test` (8 unit test mật mã, chống SSRF, rate-limit và toàn vẹn dữ liệu mẫu) cùng workflow `.github/workflows/ci.yml` kiểm tra `typecheck`, `lint` (`0` warnings), `test`, `docker compose config` và `next build` ở mỗi commit.
+
+---
+
+## 5. Hồ sơ triển khai (Theo Phụ lục 2 Thể lệ)
+| Hạng mục | Thông tin triển khai thực tế |
+| :--- | :--- |
+| **1. Nền tảng chạy ứng dụng** | Vercel Hobby Free (`https://phamhung08.id.vn`, HTTPS tự động) |
+| **2. Nền tảng cơ sở dữ liệu** | Neon PostgreSQL Free (`free_v3`, region Singapore `sin1`, không tự pause sau 7 ngày) |
+| **3. Hình thức triển khai** | Tự động deploy từ GitHub lên Vercel; đóng gói Docker tái lập (`Dockerfile`, `docker-compose.yml`, `docker-entrypoint.sh`); CI GitHub Actions |
+| **4. Runtime & Phiên bản** | Node.js 22 LTS, Next.js 15, React 19, Prisma ORM v6, PostgreSQL 16 |
+| **5. Biến môi trường cần thiết** | `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_DOMAIN_NAME`, `JWT_SECRET`, `ED25519_PRIVATE_KEY_B64`, `ED25519_PUBLIC_KEY_B64`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_VERIFIER_EMAIL`, `SEED_VERIFIER_PASSWORD` *(chỉ liệt kê tên biến, không ghi giá trị thật)* |
+| **6. Khởi tạo CSDL** | `npm run prisma:push` & `npm run prisma:seed` (tự động trong `docker-entrypoint.sh`) |
+| **7. Giới hạn & Cold start** | Vercel Hobby (timeout 10s, 100GB/tháng); Neon Free (0.5GB, wake < 5s, tải trang < 60s) |
+| **8. Khôi phục dữ liệu demo** | Đăng nhập `ADMIN` tại `/login` -> vào `/admin` -> bấm **"Khôi phục dữ liệu demo"** (`POST /api/admin/reset`) |
+
+---
+
+## 6. Cam kết Bản quyền, Trung thực Dữ liệu & Minh bạch AI (Mục 9 & Tiêu chí K7)
+Tôi xin cam kết trước Ban Tổ chức và Ban Giám khảo Cuộc thi e-Portfolio UTE Đà Nẵng × VNNIC 2026:
+1. Toàn bộ thông tin cá nhân, bậc năng lực số M3, 3 dự án kỹ thuật M4, chứng thực tên miền `.id.vn` và kết quả kiểm thử đều là sự thật, không ngụy tạo chứng chỉ hoặc dữ liệu giả.
+2. Mã nguồn dự án do thí sinh **Phạm Nguyễn Hưng** trực tiếp xây dựng, làm chủ kiến trúc và triển khai hoàn chỉnh cho Bảng A.
+3. Trong quá trình phát triển, thí sinh có sử dụng công cụ AI (Antigravity / Gemini) để hỗ trợ rà soát kiến trúc, chuẩn hóa giao diện WCAG AA, viết unit test tự động và rà soát tài liệu; mọi mã nguồn và kết quả đầu ra đều được thí sinh trực tiếp kiểm tra, chạy thử và chịu trách nhiệm hoàn toàn.
+
+*Đà Nẵng, ngày 18 tháng 12 năm 2026*  
+**Thí sinh thực hiện**  
+**Phạm Nguyễn Hưng** (`26115053126321` - Lớp `26T3`)

@@ -197,6 +197,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
 
             {showQr && qrUrl && (
               <div className="flex flex-col items-center gap-1 shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element -- Local QR data URL for print/modal */}
                 <img
                   src={qrUrl}
                   alt={`QR ${profile.domainName}`}
@@ -351,6 +352,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
               </p>
             </div>
             {showQr && qrUrl && (
+              /* eslint-disable-next-line @next/next/no-img-element -- Local QR data URL for print/modal */
               <img
                 src={qrUrl}
                 alt={`QR ${profile.domainName}`}
@@ -501,6 +503,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
 
             {showQr && qrUrl && (
               <div className="bg-white border border-[#dbe1ea] rounded-md p-2 inline-flex flex-col items-center gap-1">
+                {/* eslint-disable-next-line @next/next/no-img-element -- Local QR data URL for print/modal */}
                 <img
                   src={qrUrl}
                   alt={`QR ${profile.domainName}`}

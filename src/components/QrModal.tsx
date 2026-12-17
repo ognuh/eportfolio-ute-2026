@@ -100,6 +100,7 @@ export function QrModal({
 
         <div className="flex flex-col items-center gap-3 py-2">
           {qrDataUrl ? (
+            /* eslint-disable-next-line @next/next/no-img-element -- Local QR data URL for print/modal */
             <img
               src={qrDataUrl}
               alt={`Mã QR xác thực ${verifyCode}`}

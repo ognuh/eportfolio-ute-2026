@@ -121,6 +121,19 @@ export function VerifierClient({
         </Link>
       </header>
 
+      <div
+        className="rounded-lg border px-4 py-3 text-xs leading-relaxed"
+        style={{
+          backgroundColor: "var(--bg-surface)",
+          borderColor: "var(--border-hairline)",
+          color: "var(--ink-secondary)",
+        }}
+      >
+        <strong style={{ color: "var(--ink-primary)" }}>Ghi chú dành cho Hội đồng kiểm thử:</strong>{" "}
+        Các minh chứng trạng thái <code className="font-mono-tech font-semibold">PENDING</code> (<code className="font-mono-tech">UTE-PRJ-2026-02</code>, <code className="font-mono-tech">UTE-PRJ-2026-03</code>) được giữ sẵn trong hàng đợi để Ban Giám khảo trực tiếp bấm{" "}
+        <strong style={{ color: "var(--ink-primary)" }}>&quot;Ký xác thực Ed25519&quot;</strong> và đối chiếu biến đổi sang <code className="font-mono-tech">VALID</code> tại cổng công khai. Sau khi kiểm thử, có thể dùng nút <strong style={{ color: "var(--ink-primary)" }}>&quot;Khôi phục dữ liệu demo&quot;</strong> trong <code className="font-mono-tech">/admin</code> để đưa về trạng thái mặc định.
+      </div>
+
       {feedback && (
         <div
           role="status"
