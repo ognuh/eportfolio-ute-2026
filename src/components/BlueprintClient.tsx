@@ -448,7 +448,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                   {domainName}
                 </span>
                 <div
-                  className="font-mono-tech text-[10px] flex items-center gap-3"
+                  className="font-mono-tech text-[10px] hidden sm:flex items-center gap-3 shrink-0"
                   style={{ color: "var(--ink-muted)" }}
                 >
                   <span>Hồ sơ</span>
@@ -524,7 +524,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                       M1 và M2: Hồ sơ định danh & Học vấn K26
                     </span>
                     <span
-                      className="font-mono-tech text-[10px]"
+                      className="font-mono-tech text-[10px] whitespace-nowrap shrink-0"
                       style={{ color: "var(--accent-seal)" }}
                     >
                       did:web
@@ -542,7 +542,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                       M3: Biểu đồ Radar 6 miền (Thông tư 02/2025)
                     </span>
                     <span
-                      className="font-mono-tech text-[10px]"
+                      className="font-mono-tech text-[10px] whitespace-nowrap shrink-0"
                       style={{ color: "var(--ink-muted)" }}
                     >
                       3 / 4 / 6 / 6 / 6 / 7
@@ -560,7 +560,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                       M4: 3 Dự án công nghệ thật kèm sơ đồ kiến trúc
                     </span>
                     <span
-                      className="font-mono-tech text-[10px]"
+                      className="font-mono-tech text-[10px] whitespace-nowrap shrink-0"
                       style={{ color: "var(--ink-muted)" }}
                     >
                       PRJ 01..03
@@ -578,7 +578,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                       M5, M6 và M7: Chứng chỉ, Hoạt động & Nhật ký
                     </span>
                     <span
-                      className="font-mono-tech text-[10px]"
+                      className="font-mono-tech text-[10px] whitespace-nowrap shrink-0"
                       style={{ color: "var(--accent-seal)" }}
                     >
                       /verify/[code]
@@ -597,8 +597,8 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
         aria-labelledby="bp-section-2"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <ShieldSealIcon className="w-4 h-4 shrink-0 text-[var(--accent-seal)]" />
+          <div className="flex items-start sm:items-center gap-2">
+            <ShieldSealIcon className="w-4 h-4 shrink-0 mt-1 sm:mt-0 text-[var(--accent-seal)]" />
             <h2 id="bp-section-2" className="heading-section">
               2. Quy trình chứng thực 3 vai trò và Phát hiện sửa đổi (TAMPERED)
             </h2>
@@ -815,7 +815,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                 Hạ tầng triển khai và Kỷ luật bảo mật
               </span>
               <span
-                className="font-mono-tech text-[10px]"
+                className="font-mono-tech text-[10px] whitespace-nowrap shrink-0"
                 style={{ color: "var(--ink-muted)" }}
               >
                 K9 / K10 / K11 / K13
