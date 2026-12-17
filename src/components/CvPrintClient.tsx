@@ -16,7 +16,22 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
   const [template, setTemplate] = useState<CvTemplateId>("swiss");
   const [showQr, setShowQr] = useState<boolean>(true);
   const [qrUrl, setQrUrl] = useState<string>("");
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const { profile } = snapshot;
+
+  const handleCopyCvLink = async () => {
+    try {
+      const target =
+        typeof window !== "undefined"
+          ? window.location.href
+          : `https://${profile.domainName}/cv`;
+      await navigator.clipboard.writeText(target);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 1800);
+    } catch {
+      setCopiedLink(false);
+    }
+  };
 
   const isEn = locale === "en";
   const githubDisplay = profile.githubUrl.replace(/^https?:\/\//, "");
@@ -98,6 +113,19 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
+              onClick={handleCopyCvLink}
+              className="btn-secondary text-xs min-h-[44px] sm:min-h-[38px] py-1 px-2.5"
+            >
+              {copiedLink
+                ? isEn
+                  ? "Link copied"
+                  : "Đã chép link CV"
+                : isEn
+                  ? "Copy link"
+                  : "Sao chép link CV"}
+            </button>
+            <button
+              type="button"
               onClick={toggleLocale}
               className="btn-secondary text-xs min-h-[44px] sm:min-h-[38px] py-1 px-2.5"
             >
@@ -124,7 +152,11 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
           <div
             role="tablist"
             aria-label={isEn ? "CV layout templates" : "Chọn mẫu CV"}
-            className="flex flex-wrap items-center gap-1.5"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg border"
+            style={{
+              backgroundColor: "var(--bg-canvas)",
+              borderColor: "var(--border-hairline)",
+            }}
           >
             {templates.map((t) => {
               const active = template === t.id;
@@ -135,11 +167,10 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setTemplate(t.id)}
-                  className="min-h-[44px] sm:min-h-[36px] px-3 py-1 rounded-md border text-xs font-semibold transition-colors"
+                  className="min-h-[40px] sm:min-h-[34px] px-3 py-1 rounded-md text-xs font-semibold transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985]"
                   style={{
-                    backgroundColor: active ? "var(--btn-primary-bg)" : "var(--bg-canvas)",
-                    color: active ? "var(--btn-primary-fg)" : "var(--ink-primary)",
-                    borderColor: active ? "var(--btn-primary-bg)" : "var(--border-hairline)",
+                    backgroundColor: active ? "var(--btn-primary-bg)" : "transparent",
+                    color: active ? "var(--btn-primary-fg)" : "var(--ink-secondary)",
                   }}
                 >
                   {t.name}
@@ -148,17 +179,27 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
             })}
           </div>
 
-          <label className="inline-flex items-center gap-2 text-xs font-medium min-h-[44px] sm:min-h-[36px] shrink-0" style={{ color: "var(--ink-secondary)" }}>
-            <input
-              type="checkbox"
-              checked={showQr}
-              onChange={(e) => setShowQr(e.target.checked)}
-              className="w-4 h-4 accent-[#0f4c81]"
-            />
-            <span>{isEn ? "Include .id.vn QR" : "Kèm mã QR .id.vn"}</span>
-          </label>
+          <div className="flex flex-wrap items-center gap-4">
+            <span
+              className="hidden md:inline font-mono-tech text-[11px]"
+              style={{ color: "var(--ink-muted)" }}
+            >
+              {isEn ? "A4 (210x297mm) | Bilingual" : "Khổ A4 (210x297mm) | Song ngữ VI/EN"}
+            </span>
+            <label className="inline-flex items-center gap-2 text-xs font-medium min-h-[44px] sm:min-h-[36px] shrink-0" style={{ color: "var(--ink-secondary)" }}>
+              <input
+                type="checkbox"
+                checked={showQr}
+                onChange={(e) => setShowQr(e.target.checked)}
+                className="w-4 h-4 accent-[#0f4c81]"
+              />
+              <span>{isEn ? "Include .id.vn QR" : "Kèm mã QR .id.vn"}</span>
+            </label>
+          </div>
         </div>
       </div>
+
+      <div key={`${template}-${locale}`} className="cv-sheet-enter">
 
       {/* ================= TEMPLATE 1: MINIMALIST EDITORIAL ================= */}
       {template === "swiss" && (
@@ -626,6 +667,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
           </div>
         </article>
       )}
+      </div>
     </div>
   );
 }

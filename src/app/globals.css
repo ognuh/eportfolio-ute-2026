@@ -185,7 +185,7 @@
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .monograph-card:hover {
-    transform: translate3d(0, -2px, 0);
+    transform: translate3d(0, -3px, 0);
     box-shadow: var(--shadow-sheet);
   }
 }
@@ -291,8 +291,94 @@ html[data-theme-transitioning="true"] .monograph-card {
     }
   }
 
+  @keyframes staggerReveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes barStepIn {
+    from {
+      opacity: 0.25;
+      transform: scaleX(0.35);
+    }
+    to {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes cvSheetEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.992);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes mediaCrossFade {
+    from {
+      opacity: 0;
+      transform: scale(1.012);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes toastSlideUp {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
   .hero-reveal {
     animation: heroFadeIn var(--motion-reveal) var(--ease-out-expo) both;
+  }
+
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4,
+  .stagger-5 {
+    animation: staggerReveal var(--motion-reveal) var(--ease-out-expo) both;
+  }
+
+  .stagger-1 { animation-delay: 0ms; }
+  .stagger-2 { animation-delay: 55ms; }
+  .stagger-3 { animation-delay: 110ms; }
+  .stagger-4 { animation-delay: 165ms; }
+  .stagger-5 { animation-delay: 220ms; }
+
+  .bar-step-enter {
+    transform-origin: left center;
+    animation: barStepIn 260ms var(--ease-out-expo) both;
+  }
+
+  .cv-sheet-enter {
+    animation: cvSheetEnter 240ms var(--ease-out-expo) both;
+  }
+
+  .media-fade-enter {
+    animation: mediaCrossFade 220ms var(--ease-out-expo) both;
+  }
+
+  .toast-enter {
+    animation: toastSlideUp 200ms var(--ease-out-quart) both;
   }
 
   .page-enter {
@@ -505,6 +591,15 @@ html[data-theme-transitioning="true"] .monograph-card {
   }
 
   .hero-reveal,
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4,
+  .stagger-5,
+  .bar-step-enter,
+  .cv-sheet-enter,
+  .media-fade-enter,
+  .toast-enter,
   .page-enter,
   .tab-panel-enter,
   .overlay-enter,
@@ -531,6 +626,15 @@ html[data-theme-transitioning="true"] .monograph-card {
   }
   .scroll-reveal,
   .hero-reveal,
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4,
+  .stagger-5,
+  .bar-step-enter,
+  .cv-sheet-enter,
+  .media-fade-enter,
+  .toast-enter,
   .page-enter,
   .tab-panel-enter {
     animation: none !important;

@@ -114,6 +114,18 @@ export function DigitalCompetencySection({
     p.domainCodes.includes(selectedDomain)
   );
 
+  const highestDomain = useMemo(() => {
+    return chartData.reduce(
+      (best, cur) => (cur.score > best.score ? cur : best),
+      chartData[0]
+    );
+  }, [chartData]);
+
+  const advancedDomainCount = useMemo(
+    () => chartData.filter((d) => d.score >= 6).length,
+    [chartData]
+  );
+
   return (
     <section
       id="m3-nang-luc"
@@ -240,6 +252,52 @@ export function DigitalCompetencySection({
                   {locale === "vi" ? "Chuyên sâu" : "Specialized"}
                 </div>
               </div>
+
+              <div
+                className="grid grid-cols-2 gap-2.5 pt-3 border-t"
+                style={{ borderColor: "var(--border-hairline)" }}
+              >
+                <div
+                  className="rounded-md border px-3 py-2 space-y-0.5"
+                  style={{
+                    backgroundColor: "var(--bg-canvas)",
+                    borderColor: "var(--border-hairline)",
+                  }}
+                >
+                  <p
+                    className="font-mono-tech text-[10px] uppercase tracking-wider"
+                    style={{ color: "var(--ink-muted)" }}
+                  >
+                    {locale === "vi" ? "Mũi nhọn cao nhất" : "Peak domain"}
+                  </p>
+                  <p
+                    className="text-xs font-semibold truncate"
+                    style={{ color: "var(--accent-seal)" }}
+                  >
+                    {highestDomain?.label}: {highestDomain?.score}/8
+                  </p>
+                </div>
+                <div
+                  className="rounded-md border px-3 py-2 space-y-0.5"
+                  style={{
+                    backgroundColor: "var(--bg-canvas)",
+                    borderColor: "var(--border-hairline)",
+                  }}
+                >
+                  <p
+                    className="font-mono-tech text-[10px] uppercase tracking-wider"
+                    style={{ color: "var(--ink-muted)" }}
+                  >
+                    {locale === "vi" ? "Nâng cao (>= 6)" : "Advanced (>= 6)"}
+                  </p>
+                  <p
+                    className="font-mono-tech tabular-nums text-xs font-semibold"
+                    style={{ color: "var(--ink-primary)" }}
+                  >
+                    {advancedDomainCount}/6 {locale === "vi" ? "miền NLS" : "domains"}
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Right: Domain Selector Tabs & Skill Evidence */}
@@ -333,19 +391,25 @@ export function DigitalCompetencySection({
                           role="img"
                           aria-label={`${sk.proficiency} / 8`}
                         >
-                          {[1, 2, 3, 4, 5, 6, 7, 8].map((step) => (
-                            <span
-                              key={step}
-                              className="h-1.5 rounded-[2px] transition-colors duration-200"
-                              style={{
-                                transitionDelay: `${(step - 1) * 18}ms`,
-                                backgroundColor:
-                                  step <= sk.proficiency
+                          {[1, 2, 3, 4, 5, 6, 7, 8].map((step) => {
+                            const filled = step <= sk.proficiency;
+                            return (
+                              <span
+                                key={step}
+                                className={`h-1.5 rounded-[2px] transition-colors duration-200 ${
+                                  filled ? "bar-step-enter" : ""
+                                }`}
+                                style={{
+                                  animationDelay: filled
+                                    ? `${(step - 1) * 26}ms`
+                                    : undefined,
+                                  backgroundColor: filled
                                     ? "var(--accent-seal)"
                                     : "var(--bg-subtle)",
-                              }}
-                            />
-                          ))}
+                                }}
+                              />
+                            );
+                          })}
                         </div>
                         <p className="text-xs leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
                           {sk.evidenceNote}

@@ -41,6 +41,8 @@ export function DashboardClient({
   const { locale } = useAppContext();
   const [activeSection, setActiveSection] = useState<string>("m1-dinh-danh");
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [toastMsg, setToastMsg] = useState("");
+  const toastTimerRef = useRef<number | null>(null);
   const [qrState, setQrState] = useState<{
     open: boolean;
     title: string;
@@ -178,13 +180,34 @@ export function DashboardClient({
     quickNav.findIndex((item) => item.id === activeSection)
   );
 
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastMsg("");
+      toastTimerRef.current = null;
+    }, 2000);
+  };
+
   const handleCopyEmail = async (email: string) => {
     try {
       await navigator.clipboard.writeText(email);
       setCopiedEmail(true);
+      showToast(locale === "vi" ? `Đã sao chép: ${email}` : `Copied: ${email}`);
       setTimeout(() => setCopiedEmail(false), 1800);
     } catch {
       setCopiedEmail(false);
+    }
+  };
+
+  const handleCopyDid = async () => {
+    try {
+      await navigator.clipboard.writeText(didWeb);
+      showToast(locale === "vi" ? `Đã sao chép DID: ${didWeb}` : `Copied DID: ${didWeb}`);
+    } catch {
+      // Ignore clipboard failure
     }
   };
 
@@ -313,48 +336,64 @@ export function DashboardClient({
               </div>
 
               {/* Live Scrollspy Index M1 -> M7 */}
-              <nav
-                aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
-                className="relative border-l"
-                style={{ borderColor: "var(--border-hairline)" }}
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[1px] top-1.5 h-6 w-[2px] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  style={{
-                    backgroundColor: "var(--accent-seal)",
-                    transform: `translate3d(0, ${activeNavIndex * 36}px, 0)`,
-                  }}
-                />
-                {quickNav.map((item) => {
-                  const isActive = activeSection === item.id;
-                  return (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      onClick={() => setActiveSection(item.id)}
-                      aria-current={isActive ? "location" : undefined}
-                      className="group relative h-9 flex items-center gap-2.5 pl-4 pr-2 text-xs transition-colors duration-150"
-                      style={{
-                        color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
-                        fontWeight: isActive ? 600 : 500,
-                      }}
-                    >
-                      <span
-                        className="font-mono-tech text-[11px] font-semibold w-6 shrink-0 transition-colors duration-150"
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-[11px] pl-4 pr-2">
+                  <span
+                    className="font-mono-tech uppercase tracking-wider font-semibold"
+                    style={{ color: "var(--ink-muted)" }}
+                  >
+                    {locale === "vi" ? "Mục lục hồ sơ" : "Dossier Index"}
+                  </span>
+                  <span
+                    className="font-mono-tech tabular-nums font-semibold"
+                    style={{ color: "var(--accent-seal)" }}
+                  >
+                    0{activeNavIndex + 1} / 07
+                  </span>
+                </div>
+                <nav
+                  aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
+                  className="relative border-l"
+                  style={{ borderColor: "var(--border-hairline)" }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[1px] top-1.5 h-6 w-[2px] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      backgroundColor: "var(--accent-seal)",
+                      transform: `translate3d(0, ${activeNavIndex * 36}px, 0)`,
+                    }}
+                  />
+                  {quickNav.map((item) => {
+                    const isActive = activeSection === item.id;
+                    return (
+                      <a
+                        key={item.id}
+                        href={`#${item.id}`}
+                        onClick={() => setActiveSection(item.id)}
+                        aria-current={isActive ? "location" : undefined}
+                        className="group relative h-9 flex items-center gap-2.5 pl-4 pr-2 text-xs transition-colors duration-150"
                         style={{
-                          color: isActive ? "var(--accent-seal)" : "var(--ink-muted)",
+                          color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
+                          fontWeight: isActive ? 600 : 500,
                         }}
                       >
-                        {item.code}
-                      </span>
-                      <span className="truncate group-hover:underline underline-offset-4">
-                        {item.label}
-                      </span>
-                    </a>
-                  );
-                })}
-              </nav>
+                        <span
+                          className="font-mono-tech text-[11px] font-semibold w-6 shrink-0 transition-colors duration-150"
+                          style={{
+                            color: isActive ? "var(--accent-seal)" : "var(--ink-muted)",
+                          }}
+                        >
+                          {item.code}
+                        </span>
+                        <span className="truncate group-hover:underline underline-offset-4">
+                          {item.label}
+                        </span>
+                      </a>
+                    );
+                  })}
+                </nav>
+              </div>
 
               {/* Real Snapshot Telemetry Strip */}
               <div
@@ -435,6 +474,14 @@ export function DashboardClient({
                 >
                   did.json
                 </a>
+                <button
+                  type="button"
+                  onClick={handleCopyDid}
+                  className="font-mono-tech text-[11px] font-medium hover:underline underline-offset-4"
+                  style={{ color: "var(--ink-muted)" }}
+                >
+                  {locale === "vi" ? "Chép DID" : "Copy DID"}
+                </button>
               </div>
             </div>
           </aside>
@@ -445,9 +492,9 @@ export function DashboardClient({
             <section
               id="m1-dinh-danh"
               aria-labelledby="m1-heading"
-              className="scroll-mt-24 space-y-7 hero-reveal"
+              className="scroll-mt-24 space-y-7"
             >
-              <div className="flex items-start gap-4 max-w-3xl">
+              <div className="stagger-1 flex items-start gap-4 max-w-3xl">
                 <CandidateAvatar
                   avatarUrl={profile.avatarUrl}
                   monogram={monogram}
@@ -464,13 +511,13 @@ export function DashboardClient({
                   >
                     M1 / {locale === "vi" ? "Định danh số & Hồ sơ mở đầu" : "Digital Identity & Overview"}
                   </p>
-                  <h1 id="m1-heading" className="heading-hero" style={{ color: "var(--ink-primary)" }}>
+                  <h1 id="m1-heading" className="stagger-2 heading-hero" style={{ color: "var(--ink-primary)" }}>
                     {profile.fullName}
                   </h1>
-                  <p className="text-base sm:text-lg font-semibold" style={{ color: "var(--accent-seal)" }}>
+                  <p className="stagger-2 text-base sm:text-lg font-semibold" style={{ color: "var(--accent-seal)" }}>
                     {profile.specialization}
                   </p>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                  <p className="stagger-2 text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
                     {profile.faculty}, {profile.university} ({locale === "vi" ? `Lớp ${profile.className}` : `Class ${profile.className}`}, MSSV {profile.studentId}, {profile.location})
                   </p>
                 </div>
@@ -479,7 +526,7 @@ export function DashboardClient({
               {/* 2x2 Swiss Hairline Specification Matrix (Zero Truncation) */}
               <div
                 aria-label={locale === "vi" ? "Thông số định danh số .id.vn" : ".id.vn digital identity specifications"}
-                className="grid grid-cols-1 sm:grid-cols-2 rounded-lg border overflow-hidden"
+                className="stagger-3 grid grid-cols-1 sm:grid-cols-2 rounded-lg border overflow-hidden"
                 style={{
                   backgroundColor: "var(--bg-surface)",
                   borderColor: "var(--border-hairline)",
@@ -539,7 +586,7 @@ export function DashboardClient({
 
               {/* Summary & Career Objective (Optimal Reading Measure) */}
               <div
-                className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pt-6 border-t"
+                className="stagger-4 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pt-6 border-t"
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="md:col-span-7 space-y-2">
@@ -574,7 +621,7 @@ export function DashboardClient({
 
               {/* Clean Single-Row Contact & Reference Strip */}
               <div
-                className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 border-t text-xs font-medium"
+                className="stagger-5 flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 border-t text-xs font-medium"
                 style={{ borderColor: "var(--border-hairline)", color: "var(--ink-secondary)" }}
               >
                 <button
@@ -907,6 +954,7 @@ export function DashboardClient({
                               <ProjectPreviewImage
                                 slug={project.slug}
                                 title={locale === "vi" ? project.titleVi : project.titleEn}
+                                locale={locale}
                               />
 
                               <ProjectArchitectureVisual
@@ -1291,6 +1339,22 @@ export function DashboardClient({
         verifyCode={qrState.verifyCode}
         payloadHash={qrState.payloadHash}
       />
+
+      {toastMsg && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="toast-enter fixed bottom-5 right-5 z-40 rounded-lg border px-3.5 py-2.5 text-xs font-semibold"
+          style={{
+            backgroundColor: "var(--bg-canvas)",
+            borderColor: "var(--accent-seal)",
+            color: "var(--accent-seal)",
+            boxShadow: "var(--shadow-sheet)",
+          }}
+        >
+          {toastMsg}
+        </div>
+      )}
     </div>
   );
 }

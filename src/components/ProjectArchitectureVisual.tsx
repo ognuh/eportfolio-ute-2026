@@ -59,7 +59,7 @@ export function ProjectArchitectureVisual({
         }}
       >
         <div
-          className="p-3.5 sm:p-4 space-y-1 flex items-start justify-between gap-2"
+          className="p-3.5 sm:p-4 space-y-1 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]"
           style={{ borderColor: "var(--border-hairline)" }}
         >
           <div className="min-w-0 space-y-1">
@@ -85,7 +85,7 @@ export function ProjectArchitectureVisual({
         </div>
 
         <div
-          className="p-3.5 sm:p-4 space-y-1 flex items-start justify-between gap-2"
+          className="p-3.5 sm:p-4 space-y-1 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]"
           style={{ borderColor: "var(--border-hairline)" }}
         >
           <div className="min-w-0 space-y-1">
@@ -114,7 +114,7 @@ export function ProjectArchitectureVisual({
         </div>
 
         <div
-          className="p-3.5 sm:p-4 space-y-1"
+          className="p-3.5 sm:p-4 space-y-1 transition-colors duration-200 hover:bg-[var(--bg-surface)]"
           style={{ borderColor: "var(--border-hairline)" }}
         >
           <p
@@ -147,18 +147,18 @@ export function ProjectArchitectureVisual({
       ? [
           {
             tag: "01",
-            title: isVi ? "Client ẩn danh" : "Anon Client",
-            sub: "React + RAG",
+            title: isVi ? "Cổng ẩn danh" : "Anon Client",
+            sub: isVi ? "Mã phiên HS-*" : "HS-* room",
           },
           {
             tag: "02",
-            title: "SHA-256 Token",
-            sub: isVi ? "Băm khôi phục" : "Hashed token",
+            title: "AI Gemini + RAG",
+            sub: isVi ? "Sàng lọc & SHA-256" : "Triage & SHA-256",
           },
           {
             tag: "03",
-            title: "Firestore Rules",
-            sub: isVi ? "Unit test quyền" : "Rule checks",
+            title: isVi ? "Điều phối & SOP" : "Ops & SOP",
+            sub: isVi ? "Chuyển giám sát" : "Staff escalation",
           },
         ]
       : slug === "vision-arcade"
