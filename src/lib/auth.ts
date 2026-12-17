@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import crypto from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies, headers } from "next/headers";
@@ -134,6 +135,8 @@ export async function getCurrentSession(): Promise<SessionUser | null> {
   if (!token) return null;
   return verifySessionToken(token);
 }
+
+export const getCachedCurrentSession = cache(getCurrentSession);
 
 export async function setSessionCookie(user: SessionUser): Promise<void> {
   const token = await signSessionToken(user);

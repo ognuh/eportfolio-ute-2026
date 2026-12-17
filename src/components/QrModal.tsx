@@ -37,11 +37,16 @@ export function QrModal({
       .then(setQrDataUrl)
       .catch(() => setQrDataUrl(""));
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open, verifyCode, onClose]);
 
   if (!open) return null;
@@ -51,14 +56,14 @@ export function QrModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="qr-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="overlay-enter fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ backgroundColor: "rgba(15, 23, 42, 0.68)" }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
-        className="w-full max-w-md rounded-lg border p-6 space-y-4"
+        className="dialog-enter w-full max-w-md rounded-lg border p-6 space-y-4"
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-subtle)",

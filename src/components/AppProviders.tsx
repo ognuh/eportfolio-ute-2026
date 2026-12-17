@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/types/portfolio";
 import type { SessionUser } from "@/lib/auth";
 
@@ -27,21 +27,45 @@ export function AppProviders({
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [locale, setLocale] = useState<Locale>("vi");
   const [session, setSession] = useState<SessionUser | null>(initialSession);
+  const transitionTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const attrTheme = document.documentElement.getAttribute("data-theme");
     const savedTheme = window.localStorage.getItem("ep-theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-      setTheme(savedTheme);
-      document.documentElement.setAttribute("data-theme", savedTheme);
+    const resolvedTheme =
+      attrTheme === "dark" || attrTheme === "light"
+        ? attrTheme
+        : savedTheme === "dark" || savedTheme === "light"
+          ? savedTheme
+          : null;
+    if (resolvedTheme) {
+      setTheme(resolvedTheme);
+      document.documentElement.setAttribute("data-theme", resolvedTheme);
     }
+
     const savedLocale = window.localStorage.getItem("ep-locale");
     if (savedLocale === "vi" || savedLocale === "en") {
       setLocale(savedLocale);
       document.documentElement.lang = savedLocale;
     }
+
+    return () => {
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+    };
   }, []);
 
   const toggleTheme = () => {
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current);
+    }
+    document.documentElement.setAttribute("data-theme-transitioning", "true");
+    transitionTimerRef.current = window.setTimeout(() => {
+      document.documentElement.removeAttribute("data-theme-transitioning");
+      transitionTimerRef.current = null;
+    }, 220);
+
     setTheme((prev) => {
       const next: ThemeMode = prev === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);

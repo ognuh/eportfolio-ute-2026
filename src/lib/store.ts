@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
@@ -96,6 +97,43 @@ function generateVerifyCode(targetType: EvidenceTargetType): string {
   return `UTE-${short}-2026-${rand}`;
 }
 
+export interface SiteChromeMeta {
+  fullName: string;
+  domainName: string;
+  storageEngine: "postgresql" | "local-dev-json";
+}
+
+async function getSiteChromeMetaImpl(): Promise<SiteChromeMeta> {
+  if (isPostgresConfigured()) {
+    const prisma = getPrisma();
+    let profile = await prisma.profile.findUnique({
+      where: { id: "primary" },
+      select: { fullName: true, domainName: true },
+    });
+    if (!profile) {
+      await resetDemoDatabase();
+      profile = await prisma.profile.findUnique({
+        where: { id: "primary" },
+        select: { fullName: true, domainName: true },
+      });
+    }
+    return {
+      fullName: profile?.fullName || "Phạm Nguyễn Hưng",
+      domainName: profile?.domainName || "phamhung08.id.vn",
+      storageEngine: "postgresql",
+    };
+  }
+
+  const data = ensureLocalStore();
+  return {
+    fullName: data.profile.fullName,
+    domainName: data.profile.domainName,
+    storageEngine: "local-dev-json",
+  };
+}
+
+export const getSiteChromeMeta = cache(getSiteChromeMetaImpl);
+
 export async function getPortfolioSnapshot(): Promise<PortfolioSnapshot> {
   if (isPostgresConfigured()) {
     const prisma = getPrisma();
@@ -156,6 +194,8 @@ export async function getPortfolioSnapshot(): Promise<PortfolioSnapshot> {
     storageEngine: "local-dev-json",
   };
 }
+
+export const getCachedPortfolioSnapshot = cache(getPortfolioSnapshot);
 
 export async function authenticateUser(
   email: string,

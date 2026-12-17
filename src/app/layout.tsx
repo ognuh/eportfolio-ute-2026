@@ -4,8 +4,10 @@ import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getCurrentSession } from "@/lib/auth";
-import { getPortfolioSnapshot } from "@/lib/store";
+import { getCachedCurrentSession } from "@/lib/auth";
+import { getSiteChromeMeta } from "@/lib/store";
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ep-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}var l=localStorage.getItem("ep-locale");if(l==="vi"||l==="en"){document.documentElement.lang=l;}}catch(e){}})();`;
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -37,9 +39,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [session, snapshot] = await Promise.all([
-    getCurrentSession(),
-    getPortfolioSnapshot(),
+  const [session, chromeMeta] = await Promise.all([
+    getCachedCurrentSession(),
+    getSiteChromeMeta(),
   ]);
 
   return (
@@ -48,22 +50,25 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${beVietnamPro.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen flex flex-col antialiased">
         <a href="#main-content" className="skip-link">
           Bỏ qua đến nội dung chính
         </a>
         <AppProviders initialSession={session}>
           <SiteHeader
-            domainName={snapshot.profile.domainName}
-            ownerName={snapshot.profile.fullName}
+            domainName={chromeMeta.domainName}
+            ownerName={chromeMeta.fullName}
           />
           <main id="main-content" className="flex-1 w-full">
             {children}
           </main>
           <SiteFooter
-            domainName={snapshot.profile.domainName}
-            ownerName={snapshot.profile.fullName}
-            storageEngine={snapshot.storageEngine}
+            domainName={chromeMeta.domainName}
+            ownerName={chromeMeta.fullName}
+            storageEngine={chromeMeta.storageEngine}
           />
         </AppProviders>
       </body>

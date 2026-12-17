@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { getPortfolioSnapshot } from "@/lib/store";
+import { getSiteChromeMeta } from "@/lib/store";
 import { getDidWebId } from "@/lib/crypto";
 import { BlueprintClient } from "@/components/BlueprintClient";
 
@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default async function BlueprintPage() {
-  const snapshot = await getPortfolioSnapshot();
-  const didWeb = getDidWebId(snapshot.profile.domainName);
+  const chromeMeta = await getSiteChromeMeta();
+  const didWeb = getDidWebId(chromeMeta.domainName);
   return (
     <BlueprintClient
-      domainName={snapshot.profile.domainName}
+      domainName={chromeMeta.domainName}
       didWeb={didWeb}
     />
   );

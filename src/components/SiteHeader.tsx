@@ -83,6 +83,11 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           borderColor: "var(--border-hairline)",
         }}
       >
+        <div
+          aria-hidden="true"
+          className="scroll-progress-bar no-print absolute bottom-0 left-0 right-0 h-[2px] pointer-events-none"
+          style={{ backgroundColor: "var(--accent-seal)" }}
+        />
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
           {/* Clean typographic domain wordmark */}
           <Link
@@ -114,20 +119,22 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className="relative min-h-[44px] px-3 inline-flex items-center text-sm transition-colors whitespace-nowrap"
+                  className="group relative min-h-[44px] px-3 inline-flex items-center text-sm transition-colors duration-150 whitespace-nowrap hover:text-[var(--ink-primary)]"
                   style={{
                     color: active ? "var(--ink-primary)" : "var(--ink-muted)",
                     fontWeight: active ? 600 : 500,
                   }}
                 >
                   {item.label}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-0 left-3 right-3 h-[2px]"
-                      style={{ backgroundColor: "var(--accent-seal)" }}
-                    />
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute bottom-0 left-3 right-3 h-[2px] origin-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      active
+                        ? "scale-x-100 opacity-100"
+                        : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-45"
+                    }`}
+                    style={{ backgroundColor: "var(--accent-seal)" }}
+                  />
                 </Link>
               );
             })}
@@ -217,7 +224,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             id="mobile-nav-drawer"
             role="dialog"
             aria-label={locale === "vi" ? "Trình đơn di động" : "Mobile navigation"}
-            className="lg:hidden border-t px-4 py-4 space-y-3"
+            className="drawer-enter lg:hidden border-t px-4 py-4 space-y-3"
             style={{
               backgroundColor: "var(--bg-canvas)",
               borderColor: "var(--border-hairline)",

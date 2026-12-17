@@ -18,7 +18,7 @@ function FlowArrowSvg() {
     <svg
       aria-hidden="true"
       viewBox="0 0 16 12"
-      className="w-3.5 h-2.5 shrink-0"
+      className="w-3.5 h-2.5 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
       fill="none"
       style={{ color: "var(--accent-seal)" }}
     >

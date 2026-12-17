@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { PortfolioSnapshot } from "@/types/portfolio";
 import { useAppContext } from "@/components/AppProviders";
@@ -46,6 +46,7 @@ export function DashboardClient({
     verifyCode: string;
     payloadHash?: string;
   }>({ open: false, title: "", verifyCode: "" });
+  const mobileNavRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   const { verifications, activities, profile } = snapshot;
 
@@ -97,38 +98,84 @@ export function DashboardClient({
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    let rafId = 0;
-    const updateActive = () => {
-      rafId = 0;
-      const offset = 160;
-      let current: string = SECTION_IDS[0];
+    const visibleSet = new Set<string>();
+    const pickVisible = () => {
       for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top;
-        if (top <= offset) {
-          current = id;
+        if (visibleSet.has(id)) {
+          setActiveSection((prev) => (prev === id ? prev : id));
+          return;
         }
       }
-      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visibleSet.add(entry.target.id);
+          } else {
+            visibleSet.delete(entry.target.id);
+          }
+        }
+        if (visibleSet.size > 0) {
+          pickVisible();
+        }
+      },
+      {
+        rootMargin: "-16% 0px -62% 0px",
+        threshold: [0, 0.1, 0.25],
+      }
+    );
+
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    let rafId = 0;
+    const handleEdgeScroll = () => {
+      rafId = 0;
+      if (window.scrollY < 32) {
+        setActiveSection((prev) => (prev === SECTION_IDS[0] ? prev : SECTION_IDS[0]));
+        return;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 36) {
+        const lastId = SECTION_IDS[SECTION_IDS.length - 1];
+        setActiveSection((prev) => (prev === lastId ? prev : lastId));
+      }
     };
 
     const onScroll = () => {
       if (!rafId) {
-        rafId = window.requestAnimationFrame(updateActive);
+        rafId = window.requestAnimationFrame(handleEdgeScroll);
       }
     };
 
-    updateActive();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
 
     return () => {
+      observer.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || window.innerWidth >= 1024) return;
+    const el = mobileNavRefs.current[activeSection];
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({
+      behavior: reduced ? "auto" : "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [activeSection]);
+
+  const activeNavIndex = Math.max(
+    0,
+    quickNav.findIndex((item) => item.id === activeSection)
+  );
 
   const handleCopyEmail = async (email: string) => {
     try {
@@ -169,10 +216,13 @@ export function DashboardClient({
                 return (
                   <a
                     key={item.id}
+                    ref={(el) => {
+                      mobileNavRefs.current[item.id] = el;
+                    }}
                     href={`#${item.id}`}
                     onClick={() => setActiveSection(item.id)}
                     aria-current={isActive ? "location" : undefined}
-                    className="relative min-h-[44px] px-2.5 inline-flex items-center gap-1.5 text-xs whitespace-nowrap transition-colors shrink-0"
+                    className="relative min-h-[44px] px-2.5 inline-flex items-center gap-1.5 text-xs whitespace-nowrap transition-colors duration-150 shrink-0"
                     style={{
                       color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
                       fontWeight: isActive ? 600 : 500,
@@ -187,13 +237,13 @@ export function DashboardClient({
                       {item.code}
                     </span>
                     <span>{item.label}</span>
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute bottom-0 left-2.5 right-2.5 h-[2px]"
-                        style={{ backgroundColor: "var(--accent-seal)" }}
-                      />
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute bottom-0 left-2.5 right-2.5 h-[2px] origin-center transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+                      }`}
+                      style={{ backgroundColor: "var(--accent-seal)" }}
+                    />
                   </a>
                 );
               })}
@@ -264,9 +314,17 @@ export function DashboardClient({
               {/* Live Scrollspy Index M1 -> M7 */}
               <nav
                 aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
-                className="space-y-0.5 border-l"
+                className="relative border-l"
                 style={{ borderColor: "var(--border-hairline)" }}
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[1px] top-1.5 h-6 w-[2px] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    backgroundColor: "var(--accent-seal)",
+                    transform: `translate3d(0, ${activeNavIndex * 36}px, 0)`,
+                  }}
+                />
                 {quickNav.map((item) => {
                   const isActive = activeSection === item.id;
                   return (
@@ -275,21 +333,14 @@ export function DashboardClient({
                       href={`#${item.id}`}
                       onClick={() => setActiveSection(item.id)}
                       aria-current={isActive ? "location" : undefined}
-                      className="group relative flex items-center gap-2.5 pl-4 pr-2 py-2 text-xs transition-colors"
+                      className="group relative h-9 flex items-center gap-2.5 pl-4 pr-2 text-xs transition-colors duration-150"
                       style={{
                         color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
                         fontWeight: isActive ? 600 : 500,
                       }}
                     >
                       <span
-                        aria-hidden="true"
-                        className="absolute -left-[1px] top-1 bottom-1 w-[2px] transition-colors"
-                        style={{
-                          backgroundColor: isActive ? "var(--accent-seal)" : "transparent",
-                        }}
-                      />
-                      <span
-                        className="font-mono-tech text-[11px] font-semibold w-6 shrink-0"
+                        className="font-mono-tech text-[11px] font-semibold w-6 shrink-0 transition-colors duration-150"
                         style={{
                           color: isActive ? "var(--accent-seal)" : "var(--ink-muted)",
                         }}
@@ -564,7 +615,7 @@ export function DashboardClient({
             </section>
 
             {/* M2: Học vấn (Open Architectural Timeline) */}
-            <section id="m2-hoc-van" aria-labelledby="m2-heading" className="scroll-mt-24 space-y-6">
+            <section id="m2-hoc-van" aria-labelledby="m2-heading" className="scroll-mt-24 scroll-reveal space-y-6">
               <div
                 className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
                 style={{ borderColor: "var(--border-hairline)" }}
@@ -643,7 +694,7 @@ export function DashboardClient({
             />
 
             {/* M4: Dự án & Sản phẩm (Asymmetric Flagship + 2-Column Showcase) */}
-            <section id="m4-du-an" aria-labelledby="m4-heading" className="scroll-mt-24 space-y-7">
+            <section id="m4-du-an" aria-labelledby="m4-heading" className="scroll-mt-24 scroll-reveal space-y-7">
               <div
                 className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
                 style={{ borderColor: "var(--border-hairline)" }}
@@ -682,7 +733,7 @@ export function DashboardClient({
                       <article
                         key={project.id}
                         id={`project-${project.slug}`}
-                        className="rounded-lg border p-6 sm:p-7 space-y-6"
+                        className="group rounded-lg border p-6 sm:p-7 space-y-6 transition-colors duration-200 hover:border-[var(--border-control)]"
                         style={{
                           backgroundColor: "var(--bg-surface)",
                           borderColor: "var(--border-hairline)",
@@ -834,7 +885,7 @@ export function DashboardClient({
                           <article
                             key={project.id}
                             id={`project-${project.slug}`}
-                            className="monograph-card p-6 flex flex-col justify-between gap-5"
+                            className="group monograph-card p-6 flex flex-col justify-between gap-5"
                           >
                             <div className="space-y-4">
                               <div className="flex items-start justify-between gap-3">
@@ -956,7 +1007,7 @@ export function DashboardClient({
             </section>
 
             {/* M5: Thành tích & Chứng chỉ (Swiss Certificate Ledger) */}
-            <section id="m5-chung-chi" aria-labelledby="m5-heading" className="scroll-mt-24 space-y-5">
+            <section id="m5-chung-chi" aria-labelledby="m5-heading" className="scroll-mt-24 scroll-reveal space-y-5">
               <div
                 className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
                 style={{ borderColor: "var(--border-hairline)" }}
@@ -1061,7 +1112,7 @@ export function DashboardClient({
             </section>
 
             {/* M6: Hoạt động & Kinh nghiệm (Open Read.cv Yearly Ledger) */}
-            <section id="m6-hoat-dong" aria-labelledby="m6-heading" className="scroll-mt-24 space-y-6">
+            <section id="m6-hoat-dong" aria-labelledby="m6-heading" className="scroll-mt-24 scroll-reveal space-y-6">
               <div
                 className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
                 style={{ borderColor: "var(--border-hairline)" }}
@@ -1145,7 +1196,7 @@ export function DashboardClient({
             </section>
 
             {/* M7: Blog, Nhật ký phát triển (Editorial Reading Cards) */}
-            <section id="m7-nhat-ky" aria-labelledby="m7-heading" className="scroll-mt-24 space-y-6">
+            <section id="m7-nhat-ky" aria-labelledby="m7-heading" className="scroll-mt-24 scroll-reveal space-y-6">
               <div
                 className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
                 style={{ borderColor: "var(--border-hairline)" }}

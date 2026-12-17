@@ -1,13 +1,13 @@
 import React from "react";
 import { redirect } from "next/navigation";
-import { getCurrentSession } from "@/lib/auth";
-import { getPortfolioSnapshot } from "@/lib/store";
+import { getCachedCurrentSession } from "@/lib/auth";
+import { getCachedPortfolioSnapshot } from "@/lib/store";
 import { AdminClient } from "@/components/AdminClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  const session = await getCurrentSession();
+  const session = await getCachedCurrentSession();
   if (!session) {
     redirect("/login");
   }
@@ -15,6 +15,6 @@ export default async function AdminPage() {
     redirect("/verifier");
   }
 
-  const snapshot = await getPortfolioSnapshot();
+  const snapshot = await getCachedPortfolioSnapshot();
   return <AdminClient initialSnapshot={snapshot} />;
 }

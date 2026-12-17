@@ -40,12 +40,15 @@ export function CommandPalette({
       setCopiedMsg("");
       return;
     }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const t = setTimeout(() => inputRef.current?.focus(), 20);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      document.body.style.overflow = prevOverflow;
       clearTimeout(t);
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -187,14 +190,14 @@ export function CommandPalette({
       role="dialog"
       aria-modal="true"
       aria-label={isEn ? "Quick navigation palette" : "Bảng điều hướng nhanh"}
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4"
+      className="overlay-enter fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 backdrop-blur-[2px]"
       style={{ backgroundColor: "rgba(14, 17, 22, 0.56)" }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
-        className="w-full max-w-lg rounded-xl border overflow-hidden"
+        className="dialog-enter w-full max-w-lg rounded-xl border overflow-hidden"
         style={{
           backgroundColor: "var(--bg-canvas)",
           borderColor: "var(--border-subtle)",

@@ -48,6 +48,11 @@ export function CandidateAvatar({
         <img
           src={cleanUrl!}
           alt={altText}
+          width={80}
+          height={80}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           onError={() => setFailed(true)}
           className="w-full h-full object-cover object-top block"
         />

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   PolarAngleAxis,
   PolarGrid,
@@ -49,6 +49,37 @@ export function DigitalCompetencySection({
 }: DigitalCompetencySectionProps) {
   const { theme } = useAppContext();
   const [selectedDomain, setSelectedDomain] = useState<number>(4);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const count = DIGITAL_DOMAINS.length;
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      nextIdx = (idx + 1) % count;
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      nextIdx = (idx - 1 + count) % count;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = count - 1;
+    }
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const targetDomain = DIGITAL_DOMAINS[nextIdx];
+      setSelectedDomain(targetDomain.code);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
 
   const isDark = theme === "dark";
   const gridStroke = isDark ? "#25252c" : "#e4e7ec";
@@ -87,7 +118,7 @@ export function DigitalCompetencySection({
     <section
       id="m3-nang-luc"
       aria-labelledby="m3-heading"
-      className="scroll-mt-24 space-y-5"
+      className="scroll-mt-24 scroll-reveal space-y-5"
     >
       <div
         className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
@@ -122,7 +153,7 @@ export function DigitalCompetencySection({
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 xl:gap-8 items-start">
             {/* Left: Unified Theme-Aware Radar Chart */}
             <div
-              className="xl:col-span-5 rounded-lg border p-5 space-y-4"
+              className="isolated-widget xl:col-span-5 rounded-lg border p-5 space-y-4"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-hairline)",
@@ -167,7 +198,9 @@ export function DigitalCompetencySection({
                       fill={radarColor}
                       fillOpacity={isDark ? 0.22 : 0.16}
                       strokeWidth={2.2}
-                      isAnimationActive={false}
+                      isAnimationActive={!reducedMotion}
+                      animationDuration={420}
+                      animationEasing="ease-out"
                     />
                     <Tooltip
                       contentStyle={{
@@ -216,19 +249,25 @@ export function DigitalCompetencySection({
                 aria-label={locale === "vi" ? "Chọn miền năng lực số" : "Select digital domain"}
                 className="grid grid-cols-2 sm:grid-cols-3 gap-2"
               >
-                {DIGITAL_DOMAINS.map((d) => {
+                {DIGITAL_DOMAINS.map((d, idx) => {
                   const active = selectedDomain === d.code;
                   const dScore =
                     chartData.find((c) => c.domainCode === d.code)?.score || 0;
                   return (
                     <button
                       key={d.code}
+                      ref={(el) => {
+                        tabRefs.current[idx] = el;
+                      }}
                       type="button"
                       role="tab"
                       aria-selected={active}
+                      tabIndex={active ? 0 : -1}
                       onClick={() => setSelectedDomain(d.code)}
-                      onMouseEnter={() => setSelectedDomain(d.code)}
-                      className="min-h-[44px] px-2.5 sm:px-3 py-2 rounded-lg border text-left transition-all duration-150 flex items-center justify-between gap-1.5 sm:gap-2"
+                      onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                      className={`min-h-[44px] px-2.5 sm:px-3 py-2 rounded-lg border text-left transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-between gap-1.5 sm:gap-2 active:scale-[0.985] ${
+                        active ? "" : "hover:border-[var(--border-control)] hover:bg-[var(--bg-surface)]"
+                      }`}
                       style={{
                         backgroundColor: active ? "var(--bg-seal)" : "var(--bg-canvas)",
                         color: active ? "var(--ink-primary)" : "var(--ink-secondary)",
@@ -252,7 +291,7 @@ export function DigitalCompetencySection({
                 })}
               </div>
 
-              <div role="tabpanel" className="space-y-4 pt-1">
+              <div key={selectedDomain} role="tabpanel" className="tab-panel-enter space-y-4 pt-1">
                 <div className="space-y-1.5">
                   <h3 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
                     {locale === "vi"
@@ -297,8 +336,9 @@ export function DigitalCompetencySection({
                           {[1, 2, 3, 4, 5, 6, 7, 8].map((step) => (
                             <span
                               key={step}
-                              className="h-1.5 rounded-[2px] transition-colors"
+                              className="h-1.5 rounded-[2px] transition-colors duration-200"
                               style={{
+                                transitionDelay: `${(step - 1) * 18}ms`,
                                 backgroundColor:
                                   step <= sk.proficiency
                                     ? "var(--accent-seal)"

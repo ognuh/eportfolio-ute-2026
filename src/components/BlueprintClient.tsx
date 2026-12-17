@@ -294,7 +294,9 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedLayer(tab.id)}
-                className="px-3.5 py-2 text-xs font-medium rounded-md border transition-colors min-h-[40px]"
+                className={`px-3.5 py-2 text-xs font-medium rounded-md border transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[40px] active:scale-[0.985] ${
+                  active ? "" : "hover:border-[var(--border-control)] hover:bg-[var(--bg-surface)]"
+                }`}
                 style={{
                   backgroundColor: active
                     ? "var(--bg-seal)"
@@ -320,6 +322,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
         </span>
       </div>
 
+      <div key={selectedLayer} className="tab-panel-enter space-y-7 print:space-y-4">
       {/* Block 1: Sitemap & Wireframe */}
       <section
         className={`${showSitemap ? "block" : "hidden print:block"} space-y-4 print:break-inside-avoid`}
@@ -873,6 +876,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             Xuất CV chuẩn A4
           </Link>
         </div>
+      </div>
       </div>
     </div>
   );
