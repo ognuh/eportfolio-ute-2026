@@ -81,6 +81,7 @@ export function createSeedBundle(): SeedBundle {
     linkedinUrl: "https://cvso.danhba.id.vn/cv/phamhung08",
     location: "Đà Nẵng, Việt Nam",
     avatarLabel: "PNH",
+    avatarUrl: "/avatar.jpg",
     isPlaceholder: false,
   };
 
@@ -118,13 +119,13 @@ export function createSeedBundle(): SeedBundle {
     },
     {
       id: "skill-d2",
-      name: "Quản trị danh tính số (.id.vn, did:web) và quản lý mã nguồn trên GitHub",
-      category: "Định danh & Hợp tác",
+      name: "Quản trị danh tính số (.id.vn, did:web), làm việc nhóm Git/GitHub và đọc hiểu tài liệu kỹ thuật tiếng Anh",
+      category: "Định danh, Hợp tác & Ngoại ngữ",
       domainCode: 2,
       proficiency: 4,
       levelLabel: "Bậc 4 (Trung cấp)",
       evidenceNote:
-        "Hoàn tất eKYC tên miền phamhung08.id.vn, cấu hình DNS/HTTPS trên Vercel và quản lý lịch sử mã nguồn trên GitHub.",
+        "Hoàn tất eKYC tên miền phamhung08.id.vn, làm việc theo nhánh Git/Pull Request trên GitHub và đọc hiểu trực tiếp tài liệu tiếng Anh (Next.js, W3C DID, Firebase, MediaPipe).",
       evidenceRef: "eportfolio-verifiable-identity",
       sortOrder: 2,
     },

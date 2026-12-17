@@ -78,7 +78,30 @@ export function VerifyDetailClient({
       </div>
 
       {/* Primary Integrity Verdict */}
-      <section className="dossier-panel p-6 space-y-5">
+      <section
+        className="dossier-panel p-6 space-y-5"
+        style={
+          integrityState === "TAMPERED"
+            ? {
+                borderColor: "var(--alert-crimson)",
+                borderTopWidth: "3px",
+              }
+            : undefined
+        }
+      >
+        {integrityState === "TAMPERED" && (
+          <div
+            role="alert"
+            className="p-4 rounded-lg border text-xs sm:text-sm font-semibold"
+            style={{
+              backgroundColor: "var(--bg-alert)",
+              borderColor: "var(--alert-crimson)",
+              color: "var(--alert-crimson)",
+            }}
+          >
+            CẢNH BÁO TOÀN VẸN (TAMPERED): Dữ liệu hiện tại trong CSDL không khớp với mã băm SHA-256 đã được ký số Ed25519. Minh chứng này đã bị chỉnh sửa sau khi ký duyệt.
+          </div>
+        )}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-2">
             <VerificationBadge status={integrityState} locale="vi" />

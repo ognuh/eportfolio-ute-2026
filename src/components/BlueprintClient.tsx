@@ -69,11 +69,11 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               role="tab"
               aria-selected={active}
               onClick={() => setSelectedLayer(tab.id as "sitemap" | "erd" | "crypto")}
-              className="min-h-[44px] px-4 py-2 rounded-md border text-sm font-semibold"
+              className="min-h-[44px] px-4 py-2 rounded-lg border text-sm font-semibold transition-colors"
               style={{
-                backgroundColor: active ? "var(--brand-primary)" : "var(--bg-surface)",
-                color: active ? "var(--brand-on-primary)" : "var(--ink-primary)",
-                borderColor: active ? "var(--brand-primary)" : "var(--border-control)",
+                backgroundColor: active ? "var(--btn-primary-bg)" : "var(--bg-canvas)",
+                color: active ? "var(--btn-primary-fg)" : "var(--ink-primary)",
+                borderColor: active ? "var(--btn-primary-bg)" : "var(--border-hairline)",
               }}
             >
               {tab.label}
@@ -181,7 +181,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                   [M1] Thẻ hồ sơ đầu trang (Giới thiệu & Định danh .id.vn)
                 </p>
                 <p style={{ color: "var(--ink-secondary)" }}>
-                  Avatar chữ cái PNH, Họ tên (Phạm Nguyễn Hưng), MSSV (26115053126321), Lớp 26T3, Khoa Công nghệ số, Tóm tắt & Mục tiêu nghề nghiệp, Nút xuất CV PDF, Liên hệ, cùng khung thông số {didWeb} (Ed25519 + SHA-256).
+                  Ảnh chân dung thật của thí sinh (bo góc 10px, fallback monogram PNH), Họ tên (Phạm Nguyễn Hưng), MSSV (26115053126321), Lớp 26T3, Khoa Công nghệ số, Tóm tắt & Mục tiêu nghề nghiệp, Nút xuất CV PDF, Liên hệ, cùng khung thông số {didWeb} (Ed25519 + SHA-256).
                 </p>
               </div>
 
@@ -343,7 +343,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                 <strong style={{ color: "var(--ink-primary)" }}>Ứng dụng Public:</strong> Next.js 15 (App Router, TypeScript) triển khai trên Vercel/Cloud gắn trực tiếp tên miền https://{domainName} có chứng chỉ HTTPS tự động (thời gian tải dưới 2 giây).
               </li>
               <li>
-                <strong style={{ color: "var(--ink-primary)" }}>Cơ sở dữ liệu Public:</strong> PostgreSQL (Neon/Supabase) kết nối qua Prisma ORM, không lưu mật khẩu hay chuỗi kết nối trên GitHub (K9).
+                <strong style={{ color: "var(--ink-primary)" }}>Cơ sở dữ liệu Public:</strong> Neon PostgreSQL (gói Free) kết nối qua Prisma ORM, không lưu mật khẩu hay chuỗi kết nối trên GitHub (K9).
               </li>
               <li>
                 <strong style={{ color: "var(--ink-primary)" }}>Container hóa tái lập (K11):</strong> Đóng gói Dockerfile (standalone) + docker-compose.yml (App + PostgreSQL 16) + .env.example + seed dữ liệu mẫu, khởi chạy bằng một lệnh <code className="font-mono-tech">docker compose up</code>.

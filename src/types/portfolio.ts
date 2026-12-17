@@ -147,6 +147,7 @@ export interface ProfileRecord {
   linkedinUrl: string;
   location: string;
   avatarLabel: string;
+  avatarUrl: string | null;
   isPlaceholder: boolean;
 }
 

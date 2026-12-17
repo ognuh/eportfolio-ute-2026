@@ -15,48 +15,33 @@ async function main() {
 
   const bundle = createSeedBundle();
 
-  await prisma.$transaction(async (tx) => {
-    for (const u of bundle.users) {
-      await tx.user.create({ data: u });
-    }
-    await tx.profile.create({ data: bundle.profile });
-    for (const e of bundle.educations) {
-      await tx.education.create({ data: e });
-    }
-    for (const s of bundle.skills) {
-      await tx.skill.create({ data: s });
-    }
-    for (const p of bundle.projects) {
-      await tx.project.create({ data: p });
-    }
-    for (const a of bundle.achievements) {
-      await tx.achievement.create({ data: a });
-    }
-    for (const act of bundle.activities) {
-      await tx.activity.create({ data: act });
-    }
-    for (const post of bundle.posts) {
-      await tx.post.create({ data: post });
-    }
-    for (const v of bundle.verifications) {
-      await tx.verification.create({
-        data: {
+  await prisma.$transaction(
+    async (tx) => {
+      await tx.user.createMany({ data: bundle.users });
+      await tx.profile.create({ data: bundle.profile });
+      await tx.education.createMany({ data: bundle.educations });
+      await tx.skill.createMany({ data: bundle.skills });
+      await tx.project.createMany({ data: bundle.projects });
+      await tx.achievement.createMany({ data: bundle.achievements });
+      await tx.activity.createMany({ data: bundle.activities });
+      await tx.post.createMany({ data: bundle.posts });
+      await tx.verification.createMany({
+        data: bundle.verifications.map((v) => ({
           ...v,
           verifiedAt: v.verifiedAt ? new Date(v.verifiedAt) : null,
           createdAt: new Date(v.createdAt),
           updatedAt: new Date(v.updatedAt),
-        },
+        })),
       });
-    }
-    for (const log of bundle.auditLogs) {
-      await tx.auditLog.create({
-        data: {
+      await tx.auditLog.createMany({
+        data: bundle.auditLogs.map((log) => ({
           ...log,
           createdAt: new Date(log.createdAt),
-        },
+        })),
       });
-    }
-  });
+    },
+    { timeout: 25000, maxWait: 10000 }
+  );
 
   console.log("[seed] Seeded initial e-Portfolio 2026 records successfully.");
 }

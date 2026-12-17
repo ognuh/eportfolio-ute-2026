@@ -31,7 +31,7 @@ services:
     environment:
       DATABASE_URL: ${DATABASE_URL:-postgresql://eportfolio:eportfolio_dev_pass@postgres:5432/eportfolio?schema=public}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
-      NEXT_PUBLIC_DOMAIN_NAME: ${NEXT_PUBLIC_DOMAIN_NAME:-phamhung.id.vn}
+      NEXT_PUBLIC_DOMAIN_NAME: ${NEXT_PUBLIC_DOMAIN_NAME:-phamhung08.id.vn}
       NODE_ENV: production
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]

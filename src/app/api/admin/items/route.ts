@@ -27,6 +27,35 @@ const entitySchema = z.enum([
   "POST",
 ]);
 
+function isSafeHttpUrl(raw: string): boolean {
+  try {
+    const u = new URL(raw);
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+const httpUrlSchema = z
+  .string()
+  .refine(isSafeHttpUrl, "URL phải bắt đầu bằng https:// hoặc http://");
+
+const optionalHttpUrlSchema = httpUrlSchema.nullable().optional().or(z.literal(""));
+
+const avatarUrlSchema = z
+  .string()
+  .max(300)
+  .refine((val) => {
+    if (!val) return true;
+    if (val.startsWith("/") && !val.startsWith("//") && !val.includes("..")) {
+      return true;
+    }
+    return isSafeHttpUrl(val);
+  }, "Đường dẫn ảnh phải là /avatar.jpg hoặc URL https:// hợp lệ.")
+  .nullable()
+  .optional()
+  .or(z.literal(""));
+
 function normalizeSlug(raw: string): string {
   return raw
     .toLowerCase()
@@ -68,14 +97,21 @@ export async function POST(req: NextRequest) {
           careerGoalVi: z.string().min(10).max(1000),
           careerGoalEn: z.string().min(10).max(1000),
           email: z.string().email(),
-          githubUrl: z.string().url(),
-          linkedinUrl: z.string().url(),
+          githubUrl: httpUrlSchema,
+          linkedinUrl: httpUrlSchema,
           location: z.string().min(2).max(120),
           avatarLabel: z.string().min(1).max(4).default("PH"),
+          avatarUrl: avatarUrlSchema,
           isPlaceholder: z.boolean().default(false),
         });
         const validated = schema.parse(data);
-        const saved = await updateProfile(validated, session);
+        const saved = await updateProfile(
+          {
+            ...validated,
+            avatarUrl: validated.avatarUrl || null,
+          },
+          session
+        );
         return NextResponse.json({ item: saved });
       }
       case "EDUCATION": {
@@ -124,9 +160,9 @@ export async function POST(req: NextRequest) {
           tools: z.array(z.string().min(1)).min(1),
           resultVi: z.string().min(10).max(1000),
           resultEn: z.string().min(10).max(1000),
-          repoUrl: z.string().url().nullable().optional().or(z.literal("")),
-          demoUrl: z.string().url().nullable().optional().or(z.literal("")),
-          evidenceUrl: z.string().url().nullable().optional().or(z.literal("")),
+          repoUrl: optionalHttpUrlSchema,
+          demoUrl: optionalHttpUrlSchema,
+          evidenceUrl: optionalHttpUrlSchema,
           domainCodes: z.array(z.number().int().min(1).max(6)).min(1),
           isPlaceholder: z.boolean().default(false),
           requestVerification: z.boolean().optional(),
@@ -151,7 +187,7 @@ export async function POST(req: NextRequest) {
           titleEn: z.string().min(3).max(200),
           issuer: z.string().min(2).max(160),
           issuedDate: z.string().min(4).max(30),
-          credentialUrl: z.string().url().nullable().optional().or(z.literal("")),
+          credentialUrl: optionalHttpUrlSchema,
           fileHash: z.string().max(128).nullable().optional().or(z.literal("")),
           descriptionVi: z.string().min(5).max(1000),
           descriptionEn: z.string().min(5).max(1000),
@@ -182,7 +218,7 @@ export async function POST(req: NextRequest) {
           roleEn: z.string().min(2).max(120),
           summaryVi: z.string().min(5).max(800),
           summaryEn: z.string().min(5).max(800),
-          evidenceUrl: z.string().url().nullable().optional().or(z.literal("")),
+          evidenceUrl: optionalHttpUrlSchema,
           isPlaceholder: z.boolean().default(false),
           requestVerification: z.boolean().optional(),
         });

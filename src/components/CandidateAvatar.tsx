@@ -1,0 +1,72 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import type { Locale } from "@/types/portfolio";
+
+interface CandidateAvatarProps {
+  avatarUrl?: string | null;
+  monogram: string;
+  fullName: string;
+  locale?: Locale;
+  sizeClass?: string;
+  textSizeClass?: string;
+  className?: string;
+}
+
+export function CandidateAvatar({
+  avatarUrl,
+  monogram,
+  fullName,
+  locale = "vi",
+  sizeClass = "w-12 h-12",
+  textSizeClass = "text-xs",
+  className = "",
+}: CandidateAvatarProps) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [avatarUrl]);
+
+  const cleanUrl = avatarUrl?.trim();
+  const showImage = Boolean(cleanUrl && !failed);
+  const altText =
+    locale === "vi"
+      ? `Ảnh chân dung ${fullName}`
+      : `Portrait of ${fullName}`;
+
+  if (showImage) {
+    return (
+      <div
+        className={`${sizeClass} rounded-[10px] border overflow-hidden shrink-0 ${className}`.trim()}
+        style={{
+          backgroundColor: "var(--bg-surface)",
+          borderColor: "var(--border-hairline)",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={cleanUrl!}
+          alt={altText}
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover object-top block"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      role="img"
+      aria-label={altText}
+      className={`${sizeClass} rounded-[10px] border flex items-center justify-center font-mono-tech ${textSizeClass} font-bold tracking-tight shrink-0 ${className}`.trim()}
+      style={{
+        backgroundColor: "var(--bg-surface)",
+        borderColor: "var(--border-hairline)",
+        color: "var(--ink-primary)",
+      }}
+    >
+      {monogram}
+    </div>
+  );
+}

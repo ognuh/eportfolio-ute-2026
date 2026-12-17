@@ -1,7 +1,7 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth";
-import { getPortfolioSnapshot, inspectVerificationByCode } from "@/lib/store";
+import { evaluateVerificationOnSnapshot, getPortfolioSnapshot } from "@/lib/store";
 import { VerifierClient } from "@/components/VerifierClient";
 
 export const dynamic = "force-dynamic";
@@ -16,16 +16,16 @@ export default async function VerifierPage() {
   }
 
   const snapshot = await getPortfolioSnapshot();
-  const enriched = await Promise.all(
-    snapshot.verifications.map(async (v) => {
-      const check = await inspectVerificationByCode(v.verifyCode);
-      const fallbackState = v.status === "VERIFIED" ? ("VALID" as const) : v.status;
-      return {
-        ...v,
-        integrityState: check?.integrityState ?? fallbackState,
-      };
-    })
-  );
+  const enriched = snapshot.verifications.map((v) => {
+    const check = evaluateVerificationOnSnapshot(snapshot, v.verifyCode);
+    const fallbackState = v.status === "VERIFIED" ? ("VALID" as const) : v.status;
+    return {
+      ...v,
+      integrityState: check?.integrityState ?? fallbackState,
+      hashMatches: check?.hashMatches ?? true,
+      recomputedHash: check?.recomputedHash ?? v.payloadHash,
+    };
+  });
 
   return (
     <VerifierClient

@@ -3,10 +3,30 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import type { PortfolioSnapshot } from "@/types/portfolio";
+import type {
+  AchievementRecord,
+  ActivityRecord,
+  EducationRecord,
+  PortfolioSnapshot,
+  PostRecord,
+  ProjectRecord,
+  SkillRecord,
+} from "@/types/portfolio";
 import { VerificationBadge } from "@/components/VerificationBadge";
+import { CandidateAvatar } from "@/components/CandidateAvatar";
 
 type AdminTab = "M1" | "M2" | "M3" | "M4" | "M5" | "M6" | "M7" | "AUDIT";
+
+const LEVEL_LABELS: Record<number, string> = {
+  1: "Bậc 1 (Cơ bản)",
+  2: "Bậc 2 (Cơ bản)",
+  3: "Bậc 3 (Trung cấp)",
+  4: "Bậc 4 (Trung cấp)",
+  5: "Bậc 5 (Nâng cao)",
+  6: "Bậc 6 (Nâng cao)",
+  7: "Bậc 7 (Chuyên sâu)",
+  8: "Bậc 8 (Chuyên sâu)",
+};
 
 export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSnapshot }) {
   const router = useRouter();
@@ -19,7 +39,26 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
   // M1 form state
   const [profileForm, setProfileForm] = useState(initialSnapshot.profile);
 
-  // M4 quick create/edit state
+  // M2 form state
+  const [eduEditId, setEduEditId] = useState<string | null>(null);
+  const [eduSchool, setEduSchool] = useState("");
+  const [eduProgram, setEduProgram] = useState("");
+  const [eduPeriod, setEduPeriod] = useState("");
+  const [eduGpaNote, setEduGpaNote] = useState("");
+  const [eduHighlight, setEduHighlight] = useState("");
+
+  // M3 form state
+  const [skillEditId, setSkillEditId] = useState<string | null>(null);
+  const [skillName, setSkillName] = useState("");
+  const [skillCategory, setSkillCategory] = useState("An toàn thông tin");
+  const [skillDomain, setSkillDomain] = useState(4);
+  const [skillLevel, setSkillLevel] = useState(6);
+  const [skillEvidence, setSkillEvidence] = useState("");
+
+  // M4 form state
+  const [projEditId, setProjEditId] = useState<string | null>(null);
+  const [projSlug, setProjSlug] = useState("");
+  const [projFeatured, setProjFeatured] = useState(false);
   const [projTitleVi, setProjTitleVi] = useState("");
   const [projPeriod, setProjPeriod] = useState("12/2026 - 01/2027");
   const [projProblemVi, setProjProblemVi] = useState("");
@@ -27,42 +66,182 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
   const [projTools, setProjTools] = useState("Next.js, PostgreSQL, Docker");
   const [projResultVi, setProjResultVi] = useState("");
   const [projRepoUrl, setProjRepoUrl] = useState("");
+  const [projDemoUrl, setProjDemoUrl] = useState("");
+  const [projEvidenceUrl, setProjEvidenceUrl] = useState("");
+  const [projDomainCodes, setProjDomainCodes] = useState("3, 4");
   const [projRequestVerify, setProjRequestVerify] = useState(true);
 
-  // M5 quick create state
+  // M5 form state
+  const [achEditId, setAchEditId] = useState<string | null>(null);
   const [achTitleVi, setAchTitleVi] = useState("");
   const [achIssuer, setAchIssuer] = useState("");
   const [achDate, setAchDate] = useState("2026-12");
   const [achUrl, setAchUrl] = useState("");
   const [achDesc, setAchDesc] = useState("");
+  const [achDomainCode, setAchDomainCode] = useState(4);
   const [achRequestVerify, setAchRequestVerify] = useState(true);
 
-  // M3 quick create state
-  const [skillName, setSkillName] = useState("");
-  const [skillCategory, setSkillCategory] = useState("An toàn thông tin");
-  const [skillDomain, setSkillDomain] = useState(4);
-  const [skillLevel, setSkillLevel] = useState(6);
-  const [skillEvidence, setSkillEvidence] = useState("");
-
-  // M2 quick create state
-  const [eduSchool, setEduSchool] = useState("");
-  const [eduProgram, setEduProgram] = useState("");
-  const [eduPeriod, setEduPeriod] = useState("");
-  const [eduHighlight, setEduHighlight] = useState("");
-
-  // M6 quick create state
+  // M6 form state
+  const [actEditId, setActEditId] = useState<string | null>(null);
   const [actYear, setActYear] = useState(2026);
   const [actCategory, setActCategory] = useState("Học thuật");
   const [actTitle, setActTitle] = useState("");
   const [actOrg, setActOrg] = useState("");
   const [actRole, setActRole] = useState("");
   const [actSummary, setActSummary] = useState("");
+  const [actRequestVerify, setActRequestVerify] = useState(true);
 
-  // M7 quick create state
+  // M7 form state
+  const [postEditId, setPostEditId] = useState<string | null>(null);
+  const [postSlug, setPostSlug] = useState("");
   const [postTitle, setPostTitle] = useState("");
   const [postExcerpt, setPostExcerpt] = useState("");
   const [postContent, setPostContent] = useState("");
   const [postTags, setPostTags] = useState("An toàn thông tin, e-Portfolio");
+
+  const clearEduForm = () => {
+    setEduEditId(null);
+    setEduSchool("");
+    setEduProgram("");
+    setEduPeriod("");
+    setEduGpaNote("");
+    setEduHighlight("");
+  };
+
+  const clearSkillForm = () => {
+    setSkillEditId(null);
+    setSkillName("");
+    setSkillCategory("An toàn thông tin");
+    setSkillDomain(4);
+    setSkillLevel(6);
+    setSkillEvidence("");
+  };
+
+  const clearProjectForm = () => {
+    setProjEditId(null);
+    setProjSlug("");
+    setProjFeatured(false);
+    setProjTitleVi("");
+    setProjPeriod("12/2026 - 01/2027");
+    setProjProblemVi("");
+    setProjRoleVi("");
+    setProjTools("Next.js, PostgreSQL, Docker");
+    setProjResultVi("");
+    setProjRepoUrl("");
+    setProjDemoUrl("");
+    setProjEvidenceUrl("");
+    setProjDomainCodes("3, 4");
+    setProjRequestVerify(true);
+  };
+
+  const clearAchForm = () => {
+    setAchEditId(null);
+    setAchTitleVi("");
+    setAchIssuer("");
+    setAchDate("2026-12");
+    setAchUrl("");
+    setAchDesc("");
+    setAchDomainCode(4);
+    setAchRequestVerify(true);
+  };
+
+  const clearActForm = () => {
+    setActEditId(null);
+    setActYear(2026);
+    setActCategory("Học thuật");
+    setActTitle("");
+    setActOrg("");
+    setActRole("");
+    setActSummary("");
+    setActRequestVerify(true);
+  };
+
+  const clearPostForm = () => {
+    setPostEditId(null);
+    setPostSlug("");
+    setPostTitle("");
+    setPostExcerpt("");
+    setPostContent("");
+    setPostTags("An toàn thông tin, e-Portfolio");
+  };
+
+  const startEditEducation = (item: EducationRecord) => {
+    setEduEditId(item.id);
+    setEduSchool(item.school);
+    setEduProgram(item.program);
+    setEduPeriod(item.period);
+    setEduGpaNote(item.gpaNote || "");
+    setEduHighlight(item.highlightsVi.join("\n"));
+    setStatusMsg("");
+    setErrorMsg("");
+  };
+
+  const startEditSkill = (item: SkillRecord) => {
+    setSkillEditId(item.id);
+    setSkillName(item.name);
+    setSkillCategory(item.category);
+    setSkillDomain(item.domainCode);
+    setSkillLevel(item.proficiency);
+    setSkillEvidence(item.evidenceNote);
+    setStatusMsg("");
+    setErrorMsg("");
+  };
+
+  const startEditProject = (item: ProjectRecord) => {
+    setProjEditId(item.id);
+    setProjSlug(item.slug);
+    setProjFeatured(item.featured);
+    setProjTitleVi(item.titleVi);
+    setProjPeriod(item.period);
+    setProjProblemVi(item.problemVi);
+    setProjRoleVi(item.roleVi);
+    setProjTools(item.tools.join(", "));
+    setProjResultVi(item.resultVi);
+    setProjRepoUrl(item.repoUrl || "");
+    setProjDemoUrl(item.demoUrl || "");
+    setProjEvidenceUrl(item.evidenceUrl || "");
+    setProjDomainCodes(item.domainCodes.join(", "));
+    setProjRequestVerify(item.verifyStatus !== "VERIFIED");
+    setStatusMsg("");
+    setErrorMsg("");
+  };
+
+  const startEditAchievement = (item: AchievementRecord) => {
+    setAchEditId(item.id);
+    setAchTitleVi(item.titleVi);
+    setAchIssuer(item.issuer);
+    setAchDate(item.issuedDate);
+    setAchUrl(item.credentialUrl || "");
+    setAchDesc(item.descriptionVi);
+    setAchDomainCode(item.domainCode);
+    setAchRequestVerify(item.verifyStatus !== "VERIFIED");
+    setStatusMsg("");
+    setErrorMsg("");
+  };
+
+  const startEditActivity = (item: ActivityRecord) => {
+    setActEditId(item.id);
+    setActYear(item.year);
+    setActCategory(item.category);
+    setActTitle(item.titleVi);
+    setActOrg(item.organization);
+    setActRole(item.roleVi);
+    setActSummary(item.summaryVi);
+    setActRequestVerify(item.verifyStatus !== "VERIFIED");
+    setStatusMsg("");
+    setErrorMsg("");
+  };
+
+  const startEditPost = (item: PostRecord) => {
+    setPostEditId(item.id);
+    setPostSlug(item.slug);
+    setPostTitle(item.titleVi);
+    setPostExcerpt(item.excerptVi);
+    setPostContent(item.contentVi);
+    setPostTags(item.tags.join(", "));
+    setStatusMsg("");
+    setErrorMsg("");
+  };
 
   const reloadSnapshot = async () => {
     const res = await fetch("/api/portfolio", { cache: "no-store" });
@@ -116,7 +295,7 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
         return;
       }
       await reloadSnapshot();
-      setStatusMsg("Đã xóa mục và cập nhật trang công khai.");
+      setStatusMsg("Đã xóa mục và đồng bộ trang công khai.");
     } catch {
       setErrorMsg("Lỗi kết nối khi xóa mục.");
     } finally {
@@ -135,40 +314,70 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
         setErrorMsg(json.error || "Không thể khôi phục dữ liệu demo.");
         return;
       }
+      clearEduForm();
+      clearSkillForm();
+      clearProjectForm();
+      clearAchForm();
+      clearActForm();
+      clearPostForm();
       await reloadSnapshot();
       setStatusMsg("Đã khôi phục toàn bộ dữ liệu demo mặc định.");
+    } catch {
+      setErrorMsg("Lỗi kết nối khi khôi phục dữ liệu demo.");
     } finally {
       setBusy(false);
     }
   };
 
-  const tabs: { id: AdminTab; label: string }[] = [
+  const tabs: { id: AdminTab; label: string; count?: number }[] = [
     { id: "M1", label: "M1 Định danh" },
-    { id: "M2", label: "M2 Học vấn" },
-    { id: "M3", label: "M3 Năng lực số" },
-    { id: "M4", label: "M4 Dự án" },
-    { id: "M5", label: "M5 Chứng chỉ" },
-    { id: "M6", label: "M6 Hoạt động" },
-    { id: "M7", label: "M7 Nhật ký" },
-    { id: "AUDIT", label: "Audit Log" },
+    { id: "M2", label: "M2 Học vấn", count: snapshot.educations.length },
+    { id: "M3", label: "M3 Năng lực số", count: snapshot.skills.length },
+    { id: "M4", label: "M4 Dự án", count: snapshot.projects.length },
+    { id: "M5", label: "M5 Chứng chỉ", count: snapshot.achievements.length },
+    { id: "M6", label: "M6 Hoạt động", count: snapshot.activities.length },
+    { id: "M7", label: "M7 Nhật ký", count: snapshot.posts.length },
+    { id: "AUDIT", label: "Audit Log", count: snapshot.auditLogs.length },
   ];
 
+  const monogram = profileForm.fullName
+    .trim()
+    .split(/\s+/)
+    .slice(0, 3)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join("");
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-5" style={{ borderColor: "var(--border-subtle)" }}>
-        <div className="space-y-1">
-          <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-            Bảng điều khiển Quản trị (Vai trò: ADMIN)
-          </p>
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <header
+        className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-5"
+        style={{ borderColor: "var(--border-hairline)" }}
+      >
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+              ADMIN CONSOLE / RBAC
+            </p>
+            <span
+              className="font-mono-tech text-[11px] px-2 py-0.5 rounded border"
+              style={{
+                backgroundColor: "var(--bg-surface)",
+                borderColor: "var(--border-hairline)",
+                color: "var(--ink-muted)",
+              }}
+            >
+              {snapshot.storageEngine}
+            </span>
+          </div>
           <h1 className="heading-section" style={{ color: "var(--ink-primary)" }}>
             Quản trị nội dung e-Portfolio M1 đến M7
           </h1>
-          <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
-            Mọi thao tác thêm, sửa, xóa tại đây đồng bộ trực tiếp ra trang công khai và ghi nhật ký kiểm toán.
+          <p className="text-xs sm:text-sm" style={{ color: "var(--ink-secondary)" }}>
+            Mọi thao tác thêm, sửa, xóa đồng bộ trực tiếp ra trang công khai và ghi vào nhật ký kiểm toán.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Link href="/" className="btn-secondary text-xs">
             Xem trang công khai
           </Link>
@@ -176,9 +385,9 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
             type="button"
             disabled={busy}
             onClick={handleResetDemo}
-            className="btn-secondary text-xs"
+            className="btn-seal text-xs"
           >
-            Khôi phục dữ liệu demo
+            {busy ? "Đang xử lý..." : "Khôi phục dữ liệu demo"}
           </button>
         </div>
       </header>
@@ -186,7 +395,7 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
       {statusMsg && (
         <div
           role="status"
-          className="p-3 rounded border text-xs font-semibold"
+          className="p-3.5 rounded-lg border text-xs font-semibold"
           style={{
             backgroundColor: "var(--bg-seal)",
             borderColor: "var(--accent-seal)",
@@ -200,7 +409,7 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
       {errorMsg && (
         <div
           role="alert"
-          className="p-3 rounded border text-xs font-semibold"
+          className="p-3.5 rounded-lg border text-xs font-semibold"
           style={{
             backgroundColor: "var(--bg-alert)",
             borderColor: "var(--alert-crimson)",
@@ -222,14 +431,21 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
               role="tab"
               aria-selected={active}
               onClick={() => setTab(t.id)}
-              className="min-h-[44px] px-3.5 py-2 rounded-md border text-xs font-semibold"
+              className="min-h-[44px] px-3.5 py-2 rounded-lg border text-xs font-semibold inline-flex items-center gap-2 transition-colors"
               style={{
-                backgroundColor: active ? "var(--brand-primary)" : "var(--bg-surface)",
-                color: active ? "var(--brand-on-primary)" : "var(--ink-primary)",
-                borderColor: active ? "var(--brand-primary)" : "var(--border-control)",
+                backgroundColor: active ? "var(--btn-primary-bg)" : "var(--bg-canvas)",
+                color: active ? "var(--btn-primary-fg)" : "var(--ink-primary)",
+                borderColor: active ? "var(--btn-primary-bg)" : "var(--border-hairline)",
               }}
             >
-              {t.label}
+              <span>{t.label}</span>
+              {typeof t.count === "number" && (
+                <span
+                  className="font-mono-tech text-[11px] tabular-nums opacity-80"
+                >
+                  ({t.count})
+                </span>
+              )}
             </button>
           );
         })}
@@ -242,47 +458,126 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
             e.preventDefault();
             await saveEntity("PROFILE", { ...profileForm }, "Đã lưu thông tin định danh M1.");
           }}
-          className="dossier-panel p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
+          className="dossier-panel p-6 space-y-5"
         >
-          <div>
-            <label htmlFor="m1-fullname" className="block text-xs font-semibold mb-1">Họ và tên</label>
-            <input id="m1-fullname" className="input-field" value={profileForm.fullName} onChange={(e) => setProfileForm({ ...profileForm, fullName: e.target.value })} />
-          </div>
-          <div>
-            <label htmlFor="m1-studentId" className="block text-xs font-semibold mb-1">Mã sinh viên</label>
-            <input id="m1-studentId" className="input-field" value={profileForm.studentId} onChange={(e) => setProfileForm({ ...profileForm, studentId: e.target.value })} />
-          </div>
-          <div>
-            <label htmlFor="m1-domain" className="block text-xs font-semibold mb-1">Tên miền .id.vn</label>
-            <input id="m1-domain" className="input-field font-mono-tech" value={profileForm.domainName} onChange={(e) => setProfileForm({ ...profileForm, domainName: e.target.value })} />
-          </div>
-          <div>
-            <label htmlFor="m1-spec" className="block text-xs font-semibold mb-1">Định hướng chuyên môn</label>
-            <input id="m1-spec" className="input-field" value={profileForm.specialization} onChange={(e) => setProfileForm({ ...profileForm, specialization: e.target.value })} />
-          </div>
-          <div className="md:col-span-2">
-            <label htmlFor="m1-summary" className="block text-xs font-semibold mb-1">Tóm tắt bản thân (Tiếng Việt)</label>
-            <textarea id="m1-summary" rows={3} className="input-field" value={profileForm.summaryVi} onChange={(e) => setProfileForm({ ...profileForm, summaryVi: e.target.value })} />
-          </div>
-          <div className="md:col-span-2">
-            <label htmlFor="m1-goal" className="block text-xs font-semibold mb-1">Mục tiêu nghề nghiệp (Tiếng Việt)</label>
-            <textarea id="m1-goal" rows={2} className="input-field" value={profileForm.careerGoalVi} onChange={(e) => setProfileForm({ ...profileForm, careerGoalVi: e.target.value })} />
-          </div>
-          <div className="md:col-span-2 flex items-center gap-2">
-            <input
-              id="m1-placeholder"
-              type="checkbox"
-              checked={profileForm.isPlaceholder}
-              onChange={(e) => setProfileForm({ ...profileForm, isPlaceholder: e.target.checked })}
+          <div className="flex flex-wrap items-center gap-4 pb-4 border-b" style={{ borderColor: "var(--border-hairline)" }}>
+            <CandidateAvatar
+              avatarUrl={profileForm.avatarUrl}
+              monogram={monogram || profileForm.avatarLabel}
+              fullName={profileForm.fullName}
+              sizeClass="w-16 h-16"
+              textSizeClass="text-sm"
             />
-            <label htmlFor="m1-placeholder" className="text-xs">
-              Hiển thị thông báo trạng thái dữ liệu mẫu Vòng 1 trên trang chủ
-            </label>
+            <div className="space-y-1 text-xs">
+              <p className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                Xem trước ảnh chân dung M1 (bo góc 10px, fallback monogram {monogram || "PNH"})
+              </p>
+              <p style={{ color: "var(--ink-muted)" }}>
+                Sử dụng ảnh nội bộ <code className="font-mono-tech">/avatar.jpg</code> hoặc đường dẫn HTTPS hợp lệ.
+              </p>
+            </div>
           </div>
-          <div className="md:col-span-2">
-            <button type="submit" disabled={busy} className="btn-primary text-sm">
-              Lưu thông tin M1
-            </button>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="m1-fullname" className="block text-xs font-semibold mb-1">Họ và tên</label>
+              <input
+                id="m1-fullname"
+                required
+                className="input-field"
+                value={profileForm.fullName}
+                onChange={(e) => setProfileForm({ ...profileForm, fullName: e.target.value })}
+              />
+            </div>
+            <div>
+              <label htmlFor="m1-studentId" className="block text-xs font-semibold mb-1">Mã sinh viên</label>
+              <input
+                id="m1-studentId"
+                required
+                className="input-field font-mono-tech"
+                value={profileForm.studentId}
+                onChange={(e) => setProfileForm({ ...profileForm, studentId: e.target.value })}
+              />
+            </div>
+            <div>
+              <label htmlFor="m1-domain" className="block text-xs font-semibold mb-1">Tên miền .id.vn</label>
+              <input
+                id="m1-domain"
+                required
+                className="input-field font-mono-tech"
+                value={profileForm.domainName}
+                onChange={(e) => setProfileForm({ ...profileForm, domainName: e.target.value })}
+              />
+            </div>
+            <div>
+              <label htmlFor="m1-spec" className="block text-xs font-semibold mb-1">Định hướng chuyên môn</label>
+              <input
+                id="m1-spec"
+                required
+                className="input-field"
+                value={profileForm.specialization}
+                onChange={(e) => setProfileForm({ ...profileForm, specialization: e.target.value })}
+              />
+            </div>
+            <div>
+              <label htmlFor="m1-avatar-url" className="block text-xs font-semibold mb-1">Đường dẫn ảnh chân dung M1</label>
+              <input
+                id="m1-avatar-url"
+                className="input-field font-mono-tech"
+                placeholder="/avatar.jpg"
+                value={profileForm.avatarUrl || ""}
+                onChange={(e) => setProfileForm({ ...profileForm, avatarUrl: e.target.value || null })}
+              />
+            </div>
+            <div>
+              <label htmlFor="m1-email" className="block text-xs font-semibold mb-1">Email liên hệ</label>
+              <input
+                id="m1-email"
+                type="email"
+                required
+                className="input-field"
+                value={profileForm.email}
+                onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="m1-summary" className="block text-xs font-semibold mb-1">Tóm tắt bản thân (Tiếng Việt)</label>
+              <textarea
+                id="m1-summary"
+                required
+                rows={3}
+                className="input-field"
+                value={profileForm.summaryVi}
+                onChange={(e) => setProfileForm({ ...profileForm, summaryVi: e.target.value })}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="m1-goal" className="block text-xs font-semibold mb-1">Mục tiêu nghề nghiệp (Tiếng Việt)</label>
+              <textarea
+                id="m1-goal"
+                required
+                rows={2}
+                className="input-field"
+                value={profileForm.careerGoalVi}
+                onChange={(e) => setProfileForm({ ...profileForm, careerGoalVi: e.target.value })}
+              />
+            </div>
+            <div className="md:col-span-2 flex items-center gap-2">
+              <input
+                id="m1-placeholder"
+                type="checkbox"
+                checked={profileForm.isPlaceholder}
+                onChange={(e) => setProfileForm({ ...profileForm, isPlaceholder: e.target.checked })}
+              />
+              <label htmlFor="m1-placeholder" className="text-xs" style={{ color: "var(--ink-secondary)" }}>
+                Đánh dấu trạng thái dữ liệu mẫu (khuyến nghị giữ tắt trên production)
+              </label>
+            </div>
+            <div className="md:col-span-2">
+              <button type="submit" disabled={busy} className="btn-primary text-sm">
+                {busy ? "Đang lưu..." : "Lưu thông tin M1"}
+              </button>
+            </div>
           </div>
         </form>
       )}
@@ -293,28 +588,39 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
           <form
             onSubmit={async (e) => {
               e.preventDefault();
+              const highlights = eduHighlight
+                .split("\n")
+                .map((s) => s.trim())
+                .filter(Boolean);
+              const existing = snapshot.educations.find((item) => item.id === eduEditId);
               const ok = await saveEntity(
                 "EDUCATION",
                 {
+                  ...(eduEditId ? { id: eduEditId } : {}),
                   school: eduSchool,
                   program: eduProgram,
                   period: eduPeriod,
-                  gpaNote: null,
-                  highlightsVi: [eduHighlight],
-                  highlightsEn: [eduHighlight],
-                  sortOrder: snapshot.educations.length + 1,
+                  gpaNote: eduGpaNote || null,
+                  highlightsVi: highlights,
+                  highlightsEn: existing ? existing.highlightsEn : highlights,
+                  sortOrder: existing ? existing.sortOrder : snapshot.educations.length + 1,
                 },
-                "Đã thêm mục học vấn M2."
+                eduEditId ? "Đã cập nhật mục học vấn M2." : "Đã thêm mục học vấn M2."
               );
-              if (ok) {
-                setEduSchool("");
-                setEduProgram("");
-                setEduPeriod("");
-                setEduHighlight("");
-              }
+              if (ok) clearEduForm();
             }}
-            className="dossier-panel p-5 grid grid-cols-1 md:grid-cols-2 gap-4"
+            className="dossier-panel p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
+            <div className="md:col-span-2 flex items-center justify-between gap-2">
+              <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+                {eduEditId ? "Chỉnh sửa mục Học vấn (M2)" : "Thêm mục Học vấn mới (M2)"}
+              </h2>
+              {eduEditId && (
+                <button type="button" onClick={clearEduForm} className="btn-ghost text-xs">
+                  Hủy sửa
+                </button>
+              )}
+            </div>
             <div>
               <label htmlFor="m2-school" className="block text-xs font-semibold mb-1">Trường / Cơ sở đào tạo</label>
               <input id="m2-school" required className="input-field" value={eduSchool} onChange={(e) => setEduSchool(e.target.value)} />
@@ -328,28 +634,43 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
               <input id="m2-period" required className="input-field" placeholder="2026 - Nay" value={eduPeriod} onChange={(e) => setEduPeriod(e.target.value)} />
             </div>
             <div>
-              <label htmlFor="m2-hl" className="block text-xs font-semibold mb-1">Học phần / Đồ án tiêu biểu</label>
-              <input id="m2-hl" required className="input-field" value={eduHighlight} onChange={(e) => setEduHighlight(e.target.value)} />
+              <label htmlFor="m2-gpa" className="block text-xs font-semibold mb-1">Ghi chú khóa / lớp (tùy chọn)</label>
+              <input id="m2-gpa" className="input-field" value={eduGpaNote} onChange={(e) => setEduGpaNote(e.target.value)} />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="m2-hl" className="block text-xs font-semibold mb-1">Học phần / Đồ án tiêu biểu (mỗi dòng 1 ý)</label>
+              <textarea id="m2-hl" required rows={2} className="input-field" value={eduHighlight} onChange={(e) => setEduHighlight(e.target.value)} />
             </div>
             <div className="md:col-span-2">
               <button type="submit" disabled={busy} className="btn-primary text-sm">
-                Thêm học vấn M2
+                {busy ? "Đang lưu..." : eduEditId ? "Lưu cập nhật M2" : "Thêm học vấn M2"}
               </button>
             </div>
           </form>
 
-          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-subtle)" }}>
-            {snapshot.educations.map((e) => (
-              <div key={e.id} className="p-4 flex items-center justify-between gap-3">
-                <div className="text-sm">
-                  <p className="font-semibold">{e.school}</p>
-                  <p className="text-xs" style={{ color: "var(--ink-muted)" }}>{e.program} ({e.period})</p>
+          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
+            {snapshot.educations.length === 0 ? (
+              <p className="p-6 text-sm" style={{ color: "var(--ink-muted)" }}>
+                Chưa có mục học vấn nào trong cơ sở dữ liệu.
+              </p>
+            ) : (
+              snapshot.educations.map((e) => (
+                <div key={e.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderColor: "var(--border-hairline)" }}>
+                  <div className="text-sm space-y-0.5">
+                    <p className="font-semibold" style={{ color: "var(--ink-primary)" }}>{e.school}</p>
+                    <p className="text-xs" style={{ color: "var(--ink-muted)" }}>{e.program} ({e.period})</p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button type="button" disabled={busy} onClick={() => startEditEducation(e)} className="btn-secondary text-xs">
+                      Sửa
+                    </button>
+                    <button type="button" disabled={busy} onClick={() => deleteEntity("EDUCATION", e.id)} className="btn-secondary text-xs">
+                      Xóa
+                    </button>
+                  </div>
                 </div>
-                <button type="button" disabled={busy} onClick={() => deleteEntity("EDUCATION", e.id)} className="btn-secondary text-xs">
-                  Xóa
-                </button>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       )}
@@ -360,37 +681,36 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              const labelMap: Record<number, string> = {
-                1: "Bậc 1 (Cơ bản)",
-                2: "Bậc 2 (Cơ bản)",
-                3: "Bậc 3 (Trung cấp)",
-                4: "Bậc 4 (Trung cấp)",
-                5: "Bậc 5 (Nâng cao)",
-                6: "Bậc 6 (Nâng cao)",
-                7: "Bậc 7 (Chuyên sâu)",
-                8: "Bậc 8 (Chuyên sâu)",
-              };
+              const existing = snapshot.skills.find((item) => item.id === skillEditId);
               const ok = await saveEntity(
                 "SKILL",
                 {
+                  ...(skillEditId ? { id: skillEditId } : {}),
                   name: skillName,
                   category: skillCategory,
                   domainCode: skillDomain,
                   proficiency: skillLevel,
-                  levelLabel: labelMap[skillLevel] || `Bậc ${skillLevel}`,
+                  levelLabel: LEVEL_LABELS[skillLevel] || `Bậc ${skillLevel}`,
                   evidenceNote: skillEvidence,
-                  evidenceRef: null,
-                  sortOrder: snapshot.skills.length + 1,
+                  evidenceRef: existing ? existing.evidenceRef : null,
+                  sortOrder: existing ? existing.sortOrder : snapshot.skills.length + 1,
                 },
-                "Đã thêm kỹ năng M3."
+                skillEditId ? "Đã cập nhật kỹ năng M3." : "Đã thêm kỹ năng M3."
               );
-              if (ok) {
-                setSkillName("");
-                setSkillEvidence("");
-              }
+              if (ok) clearSkillForm();
             }}
-            className="dossier-panel p-5 grid grid-cols-1 md:grid-cols-2 gap-4"
+            className="dossier-panel p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
+            <div className="md:col-span-2 flex items-center justify-between gap-2">
+              <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+                {skillEditId ? "Chỉnh sửa kỹ năng M3" : "Thêm kỹ năng M3 (Thông tư 02/2025)"}
+              </h2>
+              {skillEditId && (
+                <button type="button" onClick={clearSkillForm} className="btn-ghost text-xs">
+                  Hủy sửa
+                </button>
+              )}
+            </div>
             <div>
               <label htmlFor="m3-name" className="block text-xs font-semibold mb-1">Tên kỹ năng</label>
               <input id="m3-name" required className="input-field" value={skillName} onChange={(e) => setSkillName(e.target.value)} />
@@ -420,23 +740,36 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
             </div>
             <div className="md:col-span-2">
               <button type="submit" disabled={busy} className="btn-primary text-sm">
-                Thêm kỹ năng M3
+                {busy ? "Đang lưu..." : skillEditId ? "Lưu cập nhật M3" : "Thêm kỹ năng M3"}
               </button>
             </div>
           </form>
 
-          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-subtle)" }}>
-            {snapshot.skills.map((s) => (
-              <div key={s.id} className="p-4 flex items-center justify-between gap-3">
-                <div className="text-sm">
-                  <p className="font-semibold">Miền {s.domainCode}: {s.name} ({s.proficiency}/8)</p>
-                  <p className="text-xs" style={{ color: "var(--ink-muted)" }}>{s.evidenceNote}</p>
+          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
+            {snapshot.skills.length === 0 ? (
+              <p className="p-6 text-sm" style={{ color: "var(--ink-muted)" }}>
+                Chưa có kỹ năng nào trong khung năng lực số.
+              </p>
+            ) : (
+              snapshot.skills.map((s) => (
+                <div key={s.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderColor: "var(--border-hairline)" }}>
+                  <div className="text-sm space-y-0.5">
+                    <p className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                      Miền {s.domainCode}: {s.name} ({s.proficiency}/8)
+                    </p>
+                    <p className="text-xs" style={{ color: "var(--ink-muted)" }}>{s.evidenceNote}</p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button type="button" disabled={busy} onClick={() => startEditSkill(s)} className="btn-secondary text-xs">
+                      Sửa
+                    </button>
+                    <button type="button" disabled={busy} onClick={() => deleteEntity("SKILL", s.id)} className="btn-secondary text-xs">
+                      Xóa
+                    </button>
+                  </div>
                 </div>
-                <button type="button" disabled={busy} onClick={() => deleteEntity("SKILL", s.id)} className="btn-secondary text-xs">
-                  Xóa
-                </button>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       )}
@@ -447,39 +780,52 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
           <form
             onSubmit={async (e) => {
               e.preventDefault();
+              const existing = snapshot.projects.find((item) => item.id === projEditId);
+              const parsedDomains = projDomainCodes
+                .split(",")
+                .map((n) => Number(n.trim()))
+                .filter((n) => Number.isInteger(n) && n >= 1 && n <= 6);
               const ok = await saveEntity(
                 "PROJECT",
                 {
+                  ...(projEditId ? { id: projEditId } : {}),
+                  ...(projSlug ? { slug: projSlug } : {}),
                   titleVi: projTitleVi,
-                  titleEn: projTitleVi,
-                  featured: false,
+                  titleEn: existing ? existing.titleEn : projTitleVi,
+                  featured: projFeatured,
                   period: projPeriod,
                   problemVi: projProblemVi,
-                  problemEn: projProblemVi,
+                  problemEn: existing ? existing.problemEn : projProblemVi,
                   roleVi: projRoleVi,
-                  roleEn: projRoleVi,
+                  roleEn: existing ? existing.roleEn : projRoleVi,
                   tools: projTools.split(",").map((t) => t.trim()).filter(Boolean),
                   resultVi: projResultVi,
-                  resultEn: projResultVi,
+                  resultEn: existing ? existing.resultEn : projResultVi,
                   repoUrl: projRepoUrl || null,
-                  demoUrl: null,
-                  evidenceUrl: projRepoUrl || null,
-                  domainCodes: [3, 4],
+                  demoUrl: projDemoUrl || null,
+                  evidenceUrl: projEvidenceUrl || projRepoUrl || null,
+                  domainCodes: parsedDomains.length ? parsedDomains : [3, 4],
                   isPlaceholder: false,
                   requestVerification: projRequestVerify,
                 },
-                "Đã thêm dự án M4 thành công và cập nhật ra Dashboard."
+                projEditId
+                  ? "Đã cập nhật dự án M4 và đồng bộ ra Dashboard."
+                  : "Đã thêm dự án M4 thành công và đồng bộ ra Dashboard."
               );
-              if (ok) {
-                setProjTitleVi("");
-                setProjProblemVi("");
-                setProjRoleVi("");
-                setProjResultVi("");
-                setProjRepoUrl("");
-              }
+              if (ok) clearProjectForm();
             }}
-            className="dossier-panel p-5 grid grid-cols-1 md:grid-cols-2 gap-4"
+            className="dossier-panel p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
+            <div className="md:col-span-2 flex items-center justify-between gap-2">
+              <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+                {projEditId ? "Chỉnh sửa dự án M4" : "Thêm dự án mới (M4)"}
+              </h2>
+              {projEditId && (
+                <button type="button" onClick={clearProjectForm} className="btn-ghost text-xs">
+                  Hủy sửa
+                </button>
+              )}
+            </div>
             <div>
               <label htmlFor="m4-title" className="block text-xs font-semibold mb-1">Tên dự án</label>
               <input id="m4-title" required className="input-field" value={projTitleVi} onChange={(e) => setProjTitleVi(e.target.value)} />
@@ -493,7 +839,7 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
               <textarea id="m4-problem" required rows={2} className="input-field" value={projProblemVi} onChange={(e) => setProjProblemVi(e.target.value)} />
             </div>
             <div>
-              <label htmlFor="m4-role" className="block text-xs font-semibold mb-1">Vai trò của bạn</label>
+              <label htmlFor="m4-role" className="block text-xs font-semibold mb-1">Vai trò thực hiện</label>
               <input id="m4-role" required className="input-field" value={projRoleVi} onChange={(e) => setProjRoleVi(e.target.value)} />
             </div>
             <div>
@@ -505,37 +851,65 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
               <textarea id="m4-result" required rows={2} className="input-field" value={projResultVi} onChange={(e) => setProjResultVi(e.target.value)} />
             </div>
             <div>
-              <label htmlFor="m4-repo" className="block text-xs font-semibold mb-1">Link GitHub / Minh chứng (tùy chọn)</label>
+              <label htmlFor="m4-repo" className="block text-xs font-semibold mb-1">Link GitHub (tùy chọn)</label>
               <input id="m4-repo" type="url" className="input-field" placeholder="https://github.com/..." value={projRepoUrl} onChange={(e) => setProjRepoUrl(e.target.value)} />
             </div>
-            <div className="flex items-center gap-2 pt-4">
-              <input id="m4-verify" type="checkbox" checked={projRequestVerify} onChange={(e) => setProjRequestVerify(e.target.checked)} />
-              <label htmlFor="m4-verify" className="text-xs">Gửi vào hàng đợi Người xác thực (Verifier) để ký Ed25519</label>
+            <div>
+              <label htmlFor="m4-evidence" className="block text-xs font-semibold mb-1">Link Minh chứng trực tiếp (tùy chọn)</label>
+              <input id="m4-evidence" type="url" className="input-field" placeholder="https://..." value={projEvidenceUrl} onChange={(e) => setProjEvidenceUrl(e.target.value)} />
+            </div>
+            <div className="md:col-span-2 flex items-start gap-2 pt-1">
+              <input
+                id="m4-verify"
+                type="checkbox"
+                checked={projRequestVerify}
+                onChange={(e) => setProjRequestVerify(e.target.checked)}
+                className="mt-0.5"
+              />
+              <label htmlFor="m4-verify" className="text-xs leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                Gửi vào hàng đợi Người xác thực (Verifier) để ký Ed25519 (bỏ chọn khi sửa bản ghi đã ký để kiểm chứng phát hiện TAMPERED trên /verify/[code]).
+              </label>
             </div>
             <div className="md:col-span-2">
               <button type="submit" disabled={busy} className="btn-primary text-sm">
-                Thêm dự án M4
+                {busy ? "Đang lưu..." : projEditId ? "Lưu cập nhật M4" : "Thêm dự án M4"}
               </button>
             </div>
           </form>
 
-          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-subtle)" }}>
-            {snapshot.projects.map((p) => (
-              <div key={p.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold">{p.titleVi}</span>
-                    <VerificationBadge status={p.verifyStatus} locale="vi" />
+          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
+            {snapshot.projects.length === 0 ? (
+              <p className="p-6 text-sm" style={{ color: "var(--ink-muted)" }}>
+                Chưa có dự án nào trong M4.
+              </p>
+            ) : (
+              snapshot.projects.map((p) => (
+                <div key={p.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderColor: "var(--border-hairline)" }}>
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold" style={{ color: "var(--ink-primary)" }}>{p.titleVi}</span>
+                      <VerificationBadge status={p.verifyStatus} locale="vi" />
+                    </div>
+                    <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
+                      {p.period} | {p.tools.join(", ")} {p.verifyCode ? `| ${p.verifyCode}` : ""}
+                    </p>
                   </div>
-                  <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                    {p.period} | {p.tools.join(", ")} {p.verifyCode ? `| ${p.verifyCode}` : ""}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {p.verifyCode && (
+                      <Link href={`/verify/${encodeURIComponent(p.verifyCode)}`} className="btn-ghost text-xs">
+                        Kiểm tra
+                      </Link>
+                    )}
+                    <button type="button" disabled={busy} onClick={() => startEditProject(p)} className="btn-secondary text-xs">
+                      Sửa
+                    </button>
+                    <button type="button" disabled={busy} onClick={() => deleteEntity("PROJECT", p.id)} className="btn-secondary text-xs">
+                      Xóa
+                    </button>
+                  </div>
                 </div>
-                <button type="button" disabled={busy} onClick={() => deleteEntity("PROJECT", p.id)} className="btn-secondary text-xs shrink-0">
-                  Xóa
-                </button>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       )}
@@ -546,32 +920,39 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
           <form
             onSubmit={async (e) => {
               e.preventDefault();
+              const existing = snapshot.achievements.find((item) => item.id === achEditId);
               const ok = await saveEntity(
                 "ACHIEVEMENT",
                 {
+                  ...(achEditId ? { id: achEditId } : {}),
                   titleVi: achTitleVi,
-                  titleEn: achTitleVi,
+                  titleEn: existing ? existing.titleEn : achTitleVi,
                   issuer: achIssuer,
                   issuedDate: achDate,
                   credentialUrl: achUrl || null,
-                  fileHash: null,
+                  fileHash: existing ? existing.fileHash : null,
                   descriptionVi: achDesc,
-                  descriptionEn: achDesc,
-                  domainCode: 4,
+                  descriptionEn: existing ? existing.descriptionEn : achDesc,
+                  domainCode: achDomainCode,
                   isPlaceholder: false,
                   requestVerification: achRequestVerify,
                 },
-                "Đã thêm chứng chỉ/thành tích M5."
+                achEditId ? "Đã cập nhật chứng chỉ/thành tích M5." : "Đã thêm chứng chỉ/thành tích M5."
               );
-              if (ok) {
-                setAchTitleVi("");
-                setAchIssuer("");
-                setAchUrl("");
-                setAchDesc("");
-              }
+              if (ok) clearAchForm();
             }}
-            className="dossier-panel p-5 grid grid-cols-1 md:grid-cols-2 gap-4"
+            className="dossier-panel p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
+            <div className="md:col-span-2 flex items-center justify-between gap-2">
+              <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+                {achEditId ? "Chỉnh sửa chứng chỉ M5" : "Thêm chứng chỉ / thành tích M5"}
+              </h2>
+              {achEditId && (
+                <button type="button" onClick={clearAchForm} className="btn-ghost text-xs">
+                  Hủy sửa
+                </button>
+              )}
+            </div>
             <div>
               <label htmlFor="m5-title" className="block text-xs font-semibold mb-1">Tên chứng chỉ / Giải thưởng</label>
               <input id="m5-title" required className="input-field" value={achTitleVi} onChange={(e) => setAchTitleVi(e.target.value)} />
@@ -582,7 +963,7 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
             </div>
             <div>
               <label htmlFor="m5-date" className="block text-xs font-semibold mb-1">Thời gian cấp (YYYY-MM)</label>
-              <input id="m5-date" required className="input-field" value={achDate} onChange={(e) => setAchDate(e.target.value)} />
+              <input id="m5-date" required className="input-field font-mono-tech" value={achDate} onChange={(e) => setAchDate(e.target.value)} />
             </div>
             <div>
               <label htmlFor="m5-url" className="block text-xs font-semibold mb-1">Link đối chiếu nguồn cấp chính thức</label>
@@ -594,30 +975,50 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
             </div>
             <div className="md:col-span-2 flex items-center gap-2">
               <input id="m5-verify" type="checkbox" checked={achRequestVerify} onChange={(e) => setAchRequestVerify(e.target.checked)} />
-              <label htmlFor="m5-verify" className="text-xs">Gửi vào hàng đợi Người xác thực để ký Ed25519</label>
+              <label htmlFor="m5-verify" className="text-xs" style={{ color: "var(--ink-secondary)" }}>
+                Gửi vào hàng đợi Người xác thực để ký Ed25519
+              </label>
             </div>
             <div className="md:col-span-2">
               <button type="submit" disabled={busy} className="btn-primary text-sm">
-                Thêm chứng chỉ M5
+                {busy ? "Đang lưu..." : achEditId ? "Lưu cập nhật M5" : "Thêm chứng chỉ M5"}
               </button>
             </div>
           </form>
 
-          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-subtle)" }}>
-            {snapshot.achievements.map((a) => (
-              <div key={a.id} className="p-4 flex items-center justify-between gap-3">
-                <div className="text-sm space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold">{a.titleVi}</span>
-                    <VerificationBadge status={a.verifyStatus} locale="vi" />
+          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
+            {snapshot.achievements.length === 0 ? (
+              <p className="p-6 text-sm" style={{ color: "var(--ink-muted)" }}>
+                Chưa có chứng chỉ hoặc thành tích nào trong M5.
+              </p>
+            ) : (
+              snapshot.achievements.map((a) => (
+                <div key={a.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderColor: "var(--border-hairline)" }}>
+                  <div className="text-sm space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold" style={{ color: "var(--ink-primary)" }}>{a.titleVi}</span>
+                      <VerificationBadge status={a.verifyStatus} locale="vi" />
+                    </div>
+                    <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
+                      {a.issuer} ({a.issuedDate}) {a.verifyCode ? `| ${a.verifyCode}` : ""}
+                    </p>
                   </div>
-                  <p className="text-xs" style={{ color: "var(--ink-muted)" }}>{a.issuer} ({a.issuedDate})</p>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {a.verifyCode && (
+                      <Link href={`/verify/${encodeURIComponent(a.verifyCode)}`} className="btn-ghost text-xs">
+                        Kiểm tra
+                      </Link>
+                    )}
+                    <button type="button" disabled={busy} onClick={() => startEditAchievement(a)} className="btn-secondary text-xs">
+                      Sửa
+                    </button>
+                    <button type="button" disabled={busy} onClick={() => deleteEntity("ACHIEVEMENT", a.id)} className="btn-secondary text-xs">
+                      Xóa
+                    </button>
+                  </div>
                 </div>
-                <button type="button" disabled={busy} onClick={() => deleteEntity("ACHIEVEMENT", a.id)} className="btn-secondary text-xs">
-                  Xóa
-                </button>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       )}
@@ -628,36 +1029,43 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
           <form
             onSubmit={async (e) => {
               e.preventDefault();
+              const existing = snapshot.activities.find((item) => item.id === actEditId);
               const ok = await saveEntity(
                 "ACTIVITY",
                 {
+                  ...(actEditId ? { id: actEditId } : {}),
                   year: actYear,
                   category: actCategory,
                   titleVi: actTitle,
-                  titleEn: actTitle,
+                  titleEn: existing ? existing.titleEn : actTitle,
                   organization: actOrg,
                   roleVi: actRole,
-                  roleEn: actRole,
+                  roleEn: existing ? existing.roleEn : actRole,
                   summaryVi: actSummary,
-                  summaryEn: actSummary,
-                  evidenceUrl: null,
+                  summaryEn: existing ? existing.summaryEn : actSummary,
+                  evidenceUrl: existing ? existing.evidenceUrl : null,
                   isPlaceholder: false,
-                  requestVerification: true,
+                  requestVerification: actRequestVerify,
                 },
-                "Đã thêm hoạt động M6."
+                actEditId ? "Đã cập nhật hoạt động M6." : "Đã thêm hoạt động M6."
               );
-              if (ok) {
-                setActTitle("");
-                setActOrg("");
-                setActRole("");
-                setActSummary("");
-              }
+              if (ok) clearActForm();
             }}
-            className="dossier-panel p-5 grid grid-cols-1 md:grid-cols-2 gap-4"
+            className="dossier-panel p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
+            <div className="md:col-span-2 flex items-center justify-between gap-2">
+              <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+                {actEditId ? "Chỉnh sửa hoạt động M6" : "Thêm hoạt động mới (M6)"}
+              </h2>
+              {actEditId && (
+                <button type="button" onClick={clearActForm} className="btn-ghost text-xs">
+                  Hủy sửa
+                </button>
+              )}
+            </div>
             <div>
               <label htmlFor="m6-year" className="block text-xs font-semibold mb-1">Năm</label>
-              <input id="m6-year" type="number" className="input-field" value={actYear} onChange={(e) => setActYear(Number(e.target.value))} />
+              <input id="m6-year" type="number" className="input-field font-mono-tech" value={actYear} onChange={(e) => setActYear(Number(e.target.value))} />
             </div>
             <div>
               <label htmlFor="m6-cat" className="block text-xs font-semibold mb-1">Nhóm hoạt động</label>
@@ -679,25 +1087,52 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
               <label htmlFor="m6-sum" className="block text-xs font-semibold mb-1">Tóm tắt kết quả</label>
               <input id="m6-sum" required className="input-field" value={actSummary} onChange={(e) => setActSummary(e.target.value)} />
             </div>
+            <div className="md:col-span-2 flex items-center gap-2">
+              <input id="m6-verify" type="checkbox" checked={actRequestVerify} onChange={(e) => setActRequestVerify(e.target.checked)} />
+              <label htmlFor="m6-verify" className="text-xs" style={{ color: "var(--ink-secondary)" }}>
+                Gửi vào hàng đợi Người xác thực để ký Ed25519
+              </label>
+            </div>
             <div className="md:col-span-2">
               <button type="submit" disabled={busy} className="btn-primary text-sm">
-                Thêm hoạt động M6
+                {busy ? "Đang lưu..." : actEditId ? "Lưu cập nhật M6" : "Thêm hoạt động M6"}
               </button>
             </div>
           </form>
 
-          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-subtle)" }}>
-            {snapshot.activities.map((act) => (
-              <div key={act.id} className="p-4 flex items-center justify-between gap-3">
-                <div className="text-sm">
-                  <p className="font-semibold">[{act.year}] {act.titleVi}</p>
-                  <p className="text-xs" style={{ color: "var(--ink-muted)" }}>{act.organization} | {act.roleVi}</p>
+          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
+            {snapshot.activities.length === 0 ? (
+              <p className="p-6 text-sm" style={{ color: "var(--ink-muted)" }}>
+                Chưa có hoạt động nào trong M6.
+              </p>
+            ) : (
+              snapshot.activities.map((act) => (
+                <div key={act.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderColor: "var(--border-hairline)" }}>
+                  <div className="text-sm space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold" style={{ color: "var(--ink-primary)" }}>[{act.year}] {act.titleVi}</span>
+                      <VerificationBadge status={act.verifyStatus} locale="vi" />
+                    </div>
+                    <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
+                      {act.organization} | {act.roleVi} {act.verifyCode ? `| ${act.verifyCode}` : ""}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {act.verifyCode && (
+                      <Link href={`/verify/${encodeURIComponent(act.verifyCode)}`} className="btn-ghost text-xs">
+                        Kiểm tra
+                      </Link>
+                    )}
+                    <button type="button" disabled={busy} onClick={() => startEditActivity(act)} className="btn-secondary text-xs">
+                      Sửa
+                    </button>
+                    <button type="button" disabled={busy} onClick={() => deleteEntity("ACTIVITY", act.id)} className="btn-secondary text-xs">
+                      Xóa
+                    </button>
+                  </div>
                 </div>
-                <button type="button" disabled={busy} onClick={() => deleteEntity("ACTIVITY", act.id)} className="btn-secondary text-xs">
-                  Xóa
-                </button>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       )}
@@ -708,29 +1143,38 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
           <form
             onSubmit={async (e) => {
               e.preventDefault();
+              const existing = snapshot.posts.find((item) => item.id === postEditId);
               const ok = await saveEntity(
                 "POST",
                 {
+                  ...(postEditId ? { id: postEditId } : {}),
+                  ...(postSlug ? { slug: postSlug } : {}),
                   titleVi: postTitle,
-                  titleEn: postTitle,
+                  titleEn: existing ? existing.titleEn : postTitle,
                   excerptVi: postExcerpt,
-                  excerptEn: postExcerpt,
+                  excerptEn: existing ? existing.excerptEn : postExcerpt,
                   contentVi: postContent,
-                  contentEn: postContent,
+                  contentEn: existing ? existing.contentEn : postContent,
                   tags: postTags.split(",").map((t) => t.trim()).filter(Boolean),
-                  publishedAt: new Date().toISOString().slice(0, 10),
+                  publishedAt: existing ? existing.publishedAt : new Date().toISOString().slice(0, 10),
                   isPlaceholder: false,
                 },
-                "Đã xuất bản bài viết M7."
+                postEditId ? "Đã cập nhật bài viết M7." : "Đã xuất bản bài viết M7."
               );
-              if (ok) {
-                setPostTitle("");
-                setPostExcerpt("");
-                setPostContent("");
-              }
+              if (ok) clearPostForm();
             }}
-            className="dossier-panel p-5 space-y-4"
+            className="dossier-panel p-6 space-y-4"
           >
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+                {postEditId ? "Chỉnh sửa bài viết M7" : "Viết bài mới cho Nhật ký M7"}
+              </h2>
+              {postEditId && (
+                <button type="button" onClick={clearPostForm} className="btn-ghost text-xs">
+                  Hủy sửa
+                </button>
+              )}
+            </div>
             <div>
               <label htmlFor="m7-title" className="block text-xs font-semibold mb-1">Tiêu đề bài viết</label>
               <input id="m7-title" required className="input-field" value={postTitle} onChange={(e) => setPostTitle(e.target.value)} />
@@ -748,41 +1192,55 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
               <input id="m7-tags" required className="input-field" value={postTags} onChange={(e) => setPostTags(e.target.value)} />
             </div>
             <button type="submit" disabled={busy} className="btn-primary text-sm">
-              Đăng bài viết M7
+              {busy ? "Đang lưu..." : postEditId ? "Lưu cập nhật M7" : "Đăng bài viết M7"}
             </button>
           </form>
 
-          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-subtle)" }}>
-            {snapshot.posts.map((p) => (
-              <div key={p.id} className="p-4 flex items-center justify-between gap-3">
-                <div className="text-sm">
-                  <p className="font-semibold">{p.titleVi}</p>
-                  <p className="text-xs" style={{ color: "var(--ink-muted)" }}>{p.publishedAt} | /{p.slug}</p>
+          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
+            {snapshot.posts.length === 0 ? (
+              <p className="p-6 text-sm" style={{ color: "var(--ink-muted)" }}>
+                Chưa có bài viết nào trong M7.
+              </p>
+            ) : (
+              snapshot.posts.map((p) => (
+                <div key={p.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderColor: "var(--border-hairline)" }}>
+                  <div className="text-sm space-y-0.5">
+                    <p className="font-semibold" style={{ color: "var(--ink-primary)" }}>{p.titleVi}</p>
+                    <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>{p.publishedAt} | /posts/{p.slug}</p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <Link href={`/posts/${encodeURIComponent(p.slug)}`} className="btn-ghost text-xs">
+                      Đọc
+                    </Link>
+                    <button type="button" disabled={busy} onClick={() => startEditPost(p)} className="btn-secondary text-xs">
+                      Sửa
+                    </button>
+                    <button type="button" disabled={busy} onClick={() => deleteEntity("POST", p.id)} className="btn-secondary text-xs">
+                      Xóa
+                    </button>
+                  </div>
                 </div>
-                <button type="button" disabled={busy} onClick={() => deleteEntity("POST", p.id)} className="btn-secondary text-xs">
-                  Xóa
-                </button>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       )}
 
       {/* Audit Log */}
       {tab === "AUDIT" && (
-        <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-subtle)" }}>
+        <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
           {snapshot.auditLogs.length === 0 ? (
-            <p className="p-5 text-sm" style={{ color: "var(--ink-muted)" }}>
+            <p className="p-6 text-sm" style={{ color: "var(--ink-muted)" }}>
               Chưa có nhật ký kiểm toán nào.
             </p>
           ) : (
             snapshot.auditLogs.map((log) => (
-              <div key={log.id} className="p-4 space-y-1 text-xs">
+              <div key={log.id} className="p-4 sm:p-5 space-y-1 text-xs" style={{ borderColor: "var(--border-hairline)" }}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-tech font-semibold" style={{ color: "var(--brand-primary)" }}>
+                  <span className="font-mono-tech font-semibold" style={{ color: "var(--accent-seal)" }}>
                     {log.action} ({log.actorRole})
                   </span>
-                  <span className="font-mono-tech" style={{ color: "var(--ink-muted)" }}>
+                  <span className="font-mono-tech tabular-nums" style={{ color: "var(--ink-muted)" }}>
                     {log.createdAt}
                   </span>
                 </div>

@@ -160,6 +160,10 @@ export async function authenticateUser(
   const normalized = email.trim().toLowerCase();
   if (isPostgresConfigured()) {
     const prisma = getPrisma();
+    const userCount = await prisma.user.count();
+    if (userCount === 0) {
+      await resetDemoDatabase();
+    }
     const user = await prisma.user.findUnique({ where: { email: normalized } });
     if (!user) return null;
     const valid = await bcrypt.compare(password, user.passwordHash);
@@ -881,8 +885,10 @@ export async function decideVerification(
   return updated;
 }
 
-export async function inspectVerificationByCode(verifyCode: string) {
-  const snapshot = await getPortfolioSnapshot();
+export function evaluateVerificationOnSnapshot(
+  snapshot: PortfolioSnapshot,
+  verifyCode: string
+) {
   const verification = snapshot.verifications.find(
     (v) => v.verifyCode.toUpperCase() === verifyCode.trim().toUpperCase()
   );
@@ -914,58 +920,65 @@ export async function inspectVerificationByCode(verifyCode: string) {
   };
 }
 
+export async function inspectVerificationByCode(verifyCode: string) {
+  const snapshot = await getPortfolioSnapshot();
+  return evaluateVerificationOnSnapshot(snapshot, verifyCode);
+}
+
 export async function resetDemoDatabase(actor?: SessionUser): Promise<void> {
   const bundle = createSeedBundle();
   if (isPostgresConfigured()) {
     const prisma = getPrisma();
-    await prisma.$transaction(async (tx) => {
-      await tx.auditLog.deleteMany();
-      await tx.verification.deleteMany();
-      await tx.post.deleteMany();
-      await tx.activity.deleteMany();
-      await tx.achievement.deleteMany();
-      await tx.project.deleteMany();
-      await tx.skill.deleteMany();
-      await tx.education.deleteMany();
-      await tx.profile.deleteMany();
-      await tx.user.deleteMany();
+    await prisma.$transaction(
+      async (tx) => {
+        await tx.auditLog.deleteMany();
+        await tx.verification.deleteMany();
+        await tx.post.deleteMany();
+        await tx.activity.deleteMany();
+        await tx.achievement.deleteMany();
+        await tx.project.deleteMany();
+        await tx.skill.deleteMany();
+        await tx.education.deleteMany();
+        await tx.profile.deleteMany();
+        await tx.user.deleteMany();
 
-      for (const u of bundle.users) await tx.user.create({ data: u });
-      await tx.profile.create({ data: bundle.profile });
-      for (const e of bundle.educations) await tx.education.create({ data: e });
-      for (const s of bundle.skills) await tx.skill.create({ data: s });
-      for (const p of bundle.projects) await tx.project.create({ data: p });
-      for (const a of bundle.achievements) await tx.achievement.create({ data: a });
-      for (const act of bundle.activities) await tx.activity.create({ data: act });
-      for (const post of bundle.posts) await tx.post.create({ data: post });
-      for (const v of bundle.verifications) {
-        await tx.verification.create({
-          data: {
+        await tx.user.createMany({ data: bundle.users });
+        await tx.profile.create({ data: bundle.profile });
+        await tx.education.createMany({ data: bundle.educations });
+        await tx.skill.createMany({ data: bundle.skills });
+        await tx.project.createMany({ data: bundle.projects });
+        await tx.achievement.createMany({ data: bundle.achievements });
+        await tx.activity.createMany({ data: bundle.activities });
+        await tx.post.createMany({ data: bundle.posts });
+        await tx.verification.createMany({
+          data: bundle.verifications.map((v) => ({
             ...v,
             verifiedAt: v.verifiedAt ? new Date(v.verifiedAt) : null,
             createdAt: new Date(v.createdAt),
             updatedAt: new Date(v.updatedAt),
-          },
+          })),
         });
-      }
-      for (const l of bundle.auditLogs) {
-        await tx.auditLog.create({
-          data: { ...l, createdAt: new Date(l.createdAt) },
+        await tx.auditLog.createMany({
+          data: bundle.auditLogs.map((l) => ({
+            ...l,
+            createdAt: new Date(l.createdAt),
+          })),
         });
-      }
-      if (actor) {
-        await tx.auditLog.create({
-          data: {
-            actorId: actor.userId,
-            actorName: actor.fullName,
-            actorRole: actor.role,
-            action: "DEMO_RESET",
-            target: "Toàn bộ CSDL",
-            detail: "Khôi phục dữ liệu mẫu mặc định cho Ban Giám khảo.",
-          },
-        });
-      }
-    });
+        if (actor) {
+          await tx.auditLog.create({
+            data: {
+              actorId: actor.userId,
+              actorName: actor.fullName,
+              actorRole: actor.role,
+              action: "DEMO_RESET",
+              target: "Toàn bộ CSDL",
+              detail: "Khôi phục dữ liệu mẫu mặc định cho Ban Giám khảo.",
+            },
+          });
+        }
+      },
+      { timeout: 25000, maxWait: 10000 }
+    );
     return;
   }
 

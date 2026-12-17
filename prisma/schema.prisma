@@ -57,6 +57,7 @@ model Profile {
   linkedinUrl   String
   location      String
   avatarLabel   String   @default("PH")
+  avatarUrl     String?
   isPlaceholder Boolean  @default(true)
   updatedAt     DateTime @updatedAt
 }

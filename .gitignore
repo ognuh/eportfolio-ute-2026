@@ -19,8 +19,12 @@ tsconfig.tsbuildinfo
 # Local fallback store & runtime data
 .data/
 *.log
+.agents/
+nguon/
 
 # OS / IDE
 .DS_Store
 Thumbs.db
 .vscode/
+
+.env*

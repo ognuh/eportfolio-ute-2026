@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { getPortfolioSnapshot, inspectVerificationByCode } from "@/lib/store";
+import { evaluateVerificationOnSnapshot, getPortfolioSnapshot } from "@/lib/store";
 import { getDidWebId } from "@/lib/crypto";
 import { VerifyIndexClient } from "@/components/VerifyIndexClient";
 
@@ -14,16 +14,14 @@ export const metadata: Metadata = {
 
 export default async function VerifyIndexPage() {
   const snapshot = await getPortfolioSnapshot();
-  const enriched = await Promise.all(
-    snapshot.verifications.map(async (v) => {
-      const check = await inspectVerificationByCode(v.verifyCode);
-      const fallbackState = v.status === "VERIFIED" ? ("VALID" as const) : v.status;
-      return {
-        ...v,
-        integrityState: check?.integrityState ?? fallbackState,
-      };
-    })
-  );
+  const enriched = snapshot.verifications.map((v) => {
+    const check = evaluateVerificationOnSnapshot(snapshot, v.verifyCode);
+    const fallbackState = v.status === "VERIFIED" ? ("VALID" as const) : v.status;
+    return {
+      ...v,
+      integrityState: check?.integrityState ?? fallbackState,
+    };
+  });
 
   return (
     <VerifyIndexClient

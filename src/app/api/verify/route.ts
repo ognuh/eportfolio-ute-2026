@@ -1,24 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentSession } from "@/lib/auth";
-import { decideVerification, getPortfolioSnapshot, inspectVerificationByCode } from "@/lib/store";
+import {
+  decideVerification,
+  evaluateVerificationOnSnapshot,
+  getPortfolioSnapshot,
+} from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
     const snapshot = await getPortfolioSnapshot();
-    const enriched = await Promise.all(
-      snapshot.verifications.map(async (v) => {
-        const result = await inspectVerificationByCode(v.verifyCode);
-        return {
-          ...v,
-          integrityState: result?.integrityState || v.status,
-          hashMatches: result?.hashMatches ?? false,
-          signatureValid: result?.signatureValid ?? false,
-        };
-      })
-    );
+    const enriched = snapshot.verifications.map((v) => {
+      const result = evaluateVerificationOnSnapshot(snapshot, v.verifyCode);
+      return {
+        ...v,
+        integrityState: result?.integrityState || v.status,
+        hashMatches: result?.hashMatches ?? false,
+        signatureValid: result?.signatureValid ?? false,
+        recomputedHash: result?.recomputedHash || v.payloadHash,
+      };
+    });
     return NextResponse.json({ verifications: enriched });
   } catch {
     return NextResponse.json(

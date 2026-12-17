@@ -6,6 +6,7 @@ import QRCode from "qrcode";
 import type { PortfolioSnapshot } from "@/types/portfolio";
 import { DIGITAL_DOMAINS } from "@/types/portfolio";
 import { useAppContext } from "@/components/AppProviders";
+import { CandidateAvatar } from "@/components/CandidateAvatar";
 import { DocumentIcon } from "@/components/Icons";
 
 type CvTemplateId = "swiss" | "ats" | "architectural";
@@ -19,6 +20,12 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
 
   const isEn = locale === "en";
   const githubDisplay = profile.githubUrl.replace(/^https?:\/\//, "");
+  const monogram = profile.fullName
+    .trim()
+    .split(/\s+/)
+    .slice(0, 3)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join("");
 
   useEffect(() => {
     const target = `https://${profile.domainName}`;
@@ -154,23 +161,34 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
       {template === "swiss" && (
         <article className="cv-sheet rounded-lg p-6 sm:p-11 space-y-7 text-[#0f1419]">
           <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-[#e5e7eb] pb-6">
-            <div className="space-y-1.5 max-w-xl">
-              <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#0f4c81] font-semibold">
-                {profile.domainName} / {profile.location}
-              </p>
-              <h2 className="text-[26px] sm:text-[34px] font-bold tracking-tight text-[#0f1419] leading-tight">
-                {profile.fullName}
-              </h2>
-              <p className="text-xs sm:text-sm font-semibold text-[#374151]">
-                {profile.specialization}
-              </p>
-              <p className="text-xs text-[#525c6a]">
-                {profile.faculty}, {profile.university} ({profile.className}, MSSV {profile.studentId})
-              </p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-mono-tech text-[11px] text-[#374151]">
-                <span>{profile.email}</span>
-                <span>https://{profile.domainName}</span>
-                <span>{githubDisplay}</span>
+            <div className="flex items-start gap-4 max-w-xl">
+              <CandidateAvatar
+                avatarUrl={profile.avatarUrl}
+                monogram={monogram}
+                fullName={profile.fullName}
+                locale={locale}
+                sizeClass="w-16 h-16 sm:w-20 sm:h-20"
+                textSizeClass="text-sm"
+                className="border-[#e5e7eb] bg-[#f7f8fa] text-[#0f1419]"
+              />
+              <div className="space-y-1.5 min-w-0">
+                <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#0f4c81] font-semibold">
+                  {profile.domainName} / {profile.location}
+                </p>
+                <h2 className="text-[26px] sm:text-[34px] font-bold tracking-tight text-[#0f1419] leading-tight">
+                  {profile.fullName}
+                </h2>
+                <p className="text-xs sm:text-sm font-semibold text-[#374151]">
+                  {profile.specialization}
+                </p>
+                <p className="text-xs text-[#525c6a]">
+                  {profile.faculty}, {profile.university} ({profile.className}, MSSV {profile.studentId})
+                </p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-mono-tech text-[11px] text-[#374151]">
+                  <span>{profile.email}</span>
+                  <span>https://{profile.domainName}</span>
+                  <span>{githubDisplay}</span>
+                </div>
               </div>
             </div>
 
@@ -444,16 +462,27 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
         <article className="cv-sheet rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 text-[#0f1419]">
           {/* Cool-Mist Architectural Sidebar */}
           <aside className="md:col-span-4 bg-[#f5f7fa] border-b md:border-b-0 md:border-r border-[#e5e7eb] p-6 sm:p-7 space-y-6">
-            <div className="space-y-1.5 border-b border-[#dbe1ea] pb-5">
-              <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0f4c81] font-semibold">
-                VNNIC .ID.VN IDENTITY
-              </p>
-              <h2 className="text-2xl font-bold leading-tight text-[#0f1419]">
-                {profile.fullName}
-              </h2>
-              <p className="text-xs font-semibold text-[#0f4c81]">
-                {profile.specialization}
-              </p>
+            <div className="space-y-3 border-b border-[#dbe1ea] pb-5">
+              <CandidateAvatar
+                avatarUrl={profile.avatarUrl}
+                monogram={monogram}
+                fullName={profile.fullName}
+                locale={locale}
+                sizeClass="w-20 h-20"
+                textSizeClass="text-base"
+                className="border-[#dbe1ea] bg-white text-[#0f1419]"
+              />
+              <div className="space-y-1.5">
+                <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#0f4c81] font-semibold">
+                  VNNIC .ID.VN IDENTITY
+                </p>
+                <h2 className="text-2xl font-bold leading-tight text-[#0f1419]">
+                  {profile.fullName}
+                </h2>
+                <p className="text-xs font-semibold text-[#0f4c81]">
+                  {profile.specialization}
+                </p>
+              </div>
             </div>
 
             <div className="space-y-1.5 text-[11px] text-[#374151]">

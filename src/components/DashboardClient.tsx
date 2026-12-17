@@ -6,6 +6,7 @@ import type { PortfolioSnapshot } from "@/types/portfolio";
 import { useAppContext } from "@/components/AppProviders";
 import { DigitalCompetencySection } from "@/components/DigitalCompetencySection";
 import { VerificationBadge } from "@/components/VerificationBadge";
+import { CandidateAvatar } from "@/components/CandidateAvatar";
 import { QrModal } from "@/components/QrModal";
 import {
   DocumentIcon,
@@ -218,18 +219,15 @@ export function DashboardClient({
             <div className="space-y-7">
               {/* Candidate Anchor Block */}
               <div className="space-y-3.5">
-                <div className="flex items-center gap-3">
-                  <div
-                    aria-hidden="true"
-                    className="w-10 h-10 rounded-lg border flex items-center justify-center font-mono-tech text-xs font-bold tracking-tight shrink-0"
-                    style={{
-                      backgroundColor: "var(--bg-surface)",
-                      borderColor: "var(--border-hairline)",
-                      color: "var(--ink-primary)",
-                    }}
-                  >
-                    {monogram}
-                  </div>
+                <div className="flex items-center gap-3.5">
+                  <CandidateAvatar
+                    avatarUrl={profile.avatarUrl}
+                    monogram={monogram}
+                    fullName={profile.fullName}
+                    locale={locale}
+                    sizeClass="w-14 h-14"
+                    textSizeClass="text-sm"
+                  />
                   <div className="min-w-0">
                     <p
                       className="text-sm font-bold tracking-tight truncate"
@@ -396,22 +394,33 @@ export function DashboardClient({
               aria-labelledby="m1-heading"
               className="scroll-mt-24 space-y-7 hero-reveal"
             >
-              <div className="space-y-3 max-w-3xl">
-                <p
-                  className="font-mono-tech text-xs font-semibold tracking-tight"
-                  style={{ color: "var(--accent-seal)" }}
-                >
-                  M1 / {locale === "vi" ? "Định danh số & Hồ sơ mở đầu" : "Digital Identity & Overview"}
-                </p>
-                <h1 id="m1-heading" className="heading-hero" style={{ color: "var(--ink-primary)" }}>
-                  {profile.fullName}
-                </h1>
-                <p className="text-base sm:text-lg font-semibold" style={{ color: "var(--accent-seal)" }}>
-                  {profile.specialization}
-                </p>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                  {profile.faculty}, {profile.university} ({locale === "vi" ? `Lớp ${profile.className}` : `Class ${profile.className}`}, MSSV {profile.studentId}, {profile.location})
-                </p>
+              <div className="flex items-start gap-4 max-w-3xl">
+                <CandidateAvatar
+                  avatarUrl={profile.avatarUrl}
+                  monogram={monogram}
+                  fullName={profile.fullName}
+                  locale={locale}
+                  sizeClass="w-16 h-16 sm:w-20 sm:h-20"
+                  textSizeClass="text-base"
+                  className="lg:hidden mt-1"
+                />
+                <div className="space-y-2.5 min-w-0">
+                  <p
+                    className="font-mono-tech text-xs font-semibold tracking-tight"
+                    style={{ color: "var(--accent-seal)" }}
+                  >
+                    M1 / {locale === "vi" ? "Định danh số & Hồ sơ mở đầu" : "Digital Identity & Overview"}
+                  </p>
+                  <h1 id="m1-heading" className="heading-hero" style={{ color: "var(--ink-primary)" }}>
+                    {profile.fullName}
+                  </h1>
+                  <p className="text-base sm:text-lg font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    {profile.specialization}
+                  </p>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                    {profile.faculty}, {profile.university} ({locale === "vi" ? `Lớp ${profile.className}` : `Class ${profile.className}`}, MSSV {profile.studentId}, {profile.location})
+                  </p>
+                </div>
               </div>
 
               {/* 2x2 Swiss Hairline Specification Matrix (Zero Truncation) */}
@@ -870,7 +879,7 @@ export function DashboardClient({
                                     </span>{" "}
                                     / {project.period}
                                   </p>
-                                  <h3 className="text-[17px] font-bold leading-snug tracking-tight md:min-h-[3rem]" style={{ color: "var(--ink-primary)" }}>
+                                  <h3 className="text-[17px] font-bold leading-snug tracking-tight md:min-h-[4.5rem]" style={{ color: "var(--ink-primary)" }}>
                                     {locale === "vi" ? project.titleVi : project.titleEn}
                                   </h3>
                                 </div>
