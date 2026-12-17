@@ -446,30 +446,30 @@ export function DashboardClient({
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs pt-1" style={{ color: "var(--ink-secondary)" }}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] pt-1" style={{ color: "var(--ink-secondary)" }}>
                 <button
                   type="button"
                   onClick={() => handleCopyEmail(profile.email)}
-                  className="font-medium hover:underline underline-offset-4"
+                  className="font-medium hover:underline underline-offset-4 whitespace-nowrap"
                   style={{ color: copiedEmail ? "var(--accent-seal)" : "var(--ink-primary)" }}
                 >
                   {copiedEmail
                     ? locale === "vi"
-                      ? "Đã sao chép email"
-                      : "Email copied"
+                      ? "Đã chép email"
+                      : "Copied"
                     : locale === "vi"
-                      ? "Sao chép email"
-                      : "Copy email"}
+                      ? "Chép email"
+                      : "Email"}
                 </button>
-                <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
+                <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4 whitespace-nowrap">
                   GitHub
                 </a>
-                <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
+                <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4 whitespace-nowrap">
                   CV Số
                 </a>
                 <a
                   href="/.well-known/did.json"
-                  className="font-mono-tech text-[11px] hover:underline underline-offset-4"
+                  className="font-mono-tech hover:underline underline-offset-4 whitespace-nowrap"
                   style={{ color: "var(--accent-seal)" }}
                 >
                   did.json
@@ -477,10 +477,10 @@ export function DashboardClient({
                 <button
                   type="button"
                   onClick={handleCopyDid}
-                  className="font-mono-tech text-[11px] font-medium hover:underline underline-offset-4"
+                  className="font-mono-tech font-medium hover:underline underline-offset-4 whitespace-nowrap"
                   style={{ color: "var(--ink-muted)" }}
                 >
-                  {locale === "vi" ? "Chép DID" : "Copy DID"}
+                  {locale === "vi" ? "Chép DID" : "DID"}
                 </button>
               </div>
             </div>

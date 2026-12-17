@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { CloseMarkIcon } from "@/components/Icons";
 import type { Locale } from "@/types/portfolio";
 
@@ -198,140 +199,143 @@ export function ProjectPreviewImage({
         </button>
       </div>
 
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title} (${isVi ? activeView.labelVi : activeView.labelEn})`}
-          className="overlay-enter fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-[2px]"
-          style={{ backgroundColor: "rgba(14, 17, 22, 0.72)" }}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setLightboxOpen(false);
-          }}
-        >
+      {lightboxOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="dialog-enter w-full max-w-5xl rounded-xl border overflow-hidden"
-            style={{
-              backgroundColor: "var(--bg-canvas)",
-              borderColor: "var(--border-subtle)",
-              boxShadow: "var(--shadow-overlay)",
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${title} (${isVi ? activeView.labelVi : activeView.labelEn})`}
+            className="overlay-enter fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 backdrop-blur-[2px]"
+            style={{ backgroundColor: "rgba(14, 17, 22, 0.72)" }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setLightboxOpen(false);
             }}
           >
             <div
-              className="px-4 py-3 border-b flex items-center justify-between gap-3"
+              className="dialog-enter w-full max-w-5xl rounded-xl border overflow-hidden"
               style={{
-                backgroundColor: "var(--bg-surface)",
-                borderColor: "var(--border-hairline)",
+                backgroundColor: "var(--bg-canvas)",
+                borderColor: "var(--border-subtle)",
+                boxShadow: "var(--shadow-overlay)",
               }}
             >
-              <div className="min-w-0">
-                <p
-                  className="text-sm font-bold truncate"
-                  style={{ color: "var(--ink-primary)" }}
-                >
-                  {title}
-                </p>
-                <p
-                  className="text-xs truncate"
-                  style={{ color: "var(--ink-muted)" }}
-                >
-                  {isVi ? activeView.captionVi : activeView.captionEn}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLightboxOpen(false)}
-                aria-label={isVi ? "Đóng xem ảnh" : "Close preview"}
-                className="min-h-[40px] min-w-[40px] rounded-md border inline-flex items-center justify-center hover:bg-[var(--bg-subtle)] shrink-0"
-                style={{
-                  borderColor: "var(--border-control)",
-                  color: "var(--ink-primary)",
-                }}
-              >
-                <CloseMarkIcon />
-              </button>
-            </div>
-
-            <div
-              className="p-3 sm:p-4 flex items-center justify-center max-h-[74vh] overflow-hidden"
-              style={{
-                backgroundColor:
-                  activeView.fitMode === "contain"
-                    ? "#f4f6f9"
-                    : "var(--bg-surface)",
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- Local verified project preview inside lightbox */}
-              <img
-                key={`modal-${activeView.src}`}
-                src={activeView.src}
-                alt={`${title} - ${isVi ? activeView.labelVi : activeView.labelEn}`}
-                className="media-fade-enter max-h-[68vh] w-auto max-w-full rounded border object-contain"
-                style={{ borderColor: "var(--border-hairline)" }}
-              />
-            </div>
-
-            {views.length > 1 && (
               <div
-                className="px-4 py-2.5 border-t flex items-center justify-between gap-3"
+                className="px-4 py-3 border-b flex items-center justify-between gap-3"
                 style={{
                   backgroundColor: "var(--bg-surface)",
                   borderColor: "var(--border-hairline)",
                 }}
               >
-                <div className="flex items-center gap-1.5">
-                  {views.map((v, idx) => (
-                    <button
-                      key={v.id}
-                      type="button"
-                      onClick={() => setActiveIdx(idx)}
-                      className="px-2.5 py-1 rounded text-xs font-semibold border transition-colors"
-                      style={{
-                        backgroundColor:
-                          idx === activeIdx
-                            ? "var(--bg-seal)"
-                            : "var(--bg-canvas)",
-                        color:
-                          idx === activeIdx
-                            ? "var(--accent-seal)"
-                            : "var(--ink-secondary)",
-                        borderColor:
-                          idx === activeIdx
-                            ? "var(--accent-seal)"
-                            : "var(--border-hairline)",
-                      }}
-                    >
-                      {isVi ? v.labelVi : v.labelEn}
-                    </button>
-                  ))}
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveIdx(
-                        (prev) => (prev - 1 + views.length) % views.length
-                      )
-                    }
-                    className="btn-secondary min-h-[36px] py-1 px-3 text-xs"
+                <div className="min-w-0">
+                  <p
+                    className="text-sm font-bold truncate"
+                    style={{ color: "var(--ink-primary)" }}
                   >
-                    {isVi ? "Trước" : "Prev"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveIdx((prev) => (prev + 1) % views.length)
-                    }
-                    className="btn-secondary min-h-[36px] py-1 px-3 text-xs"
+                    {title}
+                  </p>
+                  <p
+                    className="text-xs truncate"
+                    style={{ color: "var(--ink-muted)" }}
                   >
-                    {isVi ? "Sau" : "Next"}
-                  </button>
+                    {isVi ? activeView.captionVi : activeView.captionEn}
+                  </p>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(false)}
+                  aria-label={isVi ? "Đóng xem ảnh" : "Close preview"}
+                  className="min-h-[40px] min-w-[40px] rounded-md border inline-flex items-center justify-center hover:bg-[var(--bg-subtle)] shrink-0"
+                  style={{
+                    borderColor: "var(--border-control)",
+                    color: "var(--ink-primary)",
+                  }}
+                >
+                  <CloseMarkIcon />
+                </button>
               </div>
-            )}
-          </div>
-        </div>
-      )}
+
+              <div
+                className="p-3 sm:p-4 flex items-center justify-center max-h-[76vh] overflow-hidden"
+                style={{
+                  backgroundColor:
+                    activeView.fitMode === "contain"
+                      ? "#f4f6f9"
+                      : "var(--bg-surface)",
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- Local verified project preview inside lightbox */}
+                <img
+                  key={`modal-${activeView.src}`}
+                  src={activeView.src}
+                  alt={`${title} - ${isVi ? activeView.labelVi : activeView.labelEn}`}
+                  className="media-fade-enter max-h-[68vh] w-auto max-w-full rounded border object-contain"
+                  style={{ borderColor: "var(--border-hairline)" }}
+                />
+              </div>
+
+              {views.length > 1 && (
+                <div
+                  className="px-4 py-2.5 border-t flex items-center justify-between gap-3"
+                  style={{
+                    backgroundColor: "var(--bg-surface)",
+                    borderColor: "var(--border-hairline)",
+                  }}
+                >
+                  <div className="flex items-center gap-1.5">
+                    {views.map((v, idx) => (
+                      <button
+                        key={v.id}
+                        type="button"
+                        onClick={() => setActiveIdx(idx)}
+                        className="px-2.5 py-1 rounded text-xs font-semibold border transition-colors"
+                        style={{
+                          backgroundColor:
+                            idx === activeIdx
+                              ? "var(--bg-seal)"
+                              : "var(--bg-canvas)",
+                          color:
+                            idx === activeIdx
+                              ? "var(--accent-seal)"
+                              : "var(--ink-secondary)",
+                          borderColor:
+                            idx === activeIdx
+                              ? "var(--accent-seal)"
+                              : "var(--border-hairline)",
+                        }}
+                      >
+                        {isVi ? v.labelVi : v.labelEn}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveIdx(
+                          (prev) => (prev - 1 + views.length) % views.length
+                        )
+                      }
+                      className="btn-secondary min-h-[36px] py-1 px-3 text-xs"
+                    >
+                      {isVi ? "Trước" : "Prev"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveIdx((prev) => (prev + 1) % views.length)
+                      }
+                      className="btn-secondary min-h-[36px] py-1 px-3 text-xs"
+                    >
+                      {isVi ? "Sau" : "Next"}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

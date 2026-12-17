@@ -265,10 +265,10 @@ export function DigitalCompetencySection({
                   }}
                 >
                   <p
-                    className="font-mono-tech text-[10px] uppercase tracking-wider"
+                    className="font-mono-tech text-[10px] uppercase tracking-wider truncate"
                     style={{ color: "var(--ink-muted)" }}
                   >
-                    {locale === "vi" ? "Mũi nhọn cao nhất" : "Peak domain"}
+                    {locale === "vi" ? "Nổi bật nhất" : "Peak domain"}
                   </p>
                   <p
                     className="text-xs font-semibold truncate"
