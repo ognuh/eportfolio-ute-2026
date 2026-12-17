@@ -7,6 +7,7 @@ import { useAppContext } from "@/components/AppProviders";
 import { DigitalCompetencySection } from "@/components/DigitalCompetencySection";
 import { VerificationBadge } from "@/components/VerificationBadge";
 import { CandidateAvatar } from "@/components/CandidateAvatar";
+import { ProjectArchitectureVisual } from "@/components/ProjectArchitectureVisual";
 import { QrModal } from "@/components/QrModal";
 import {
   DocumentIcon,
@@ -710,50 +711,15 @@ export function DashboardClient({
                         </div>
 
                         {/* Live Cryptographic Pipeline Schematic (Engineering Artifact) */}
-                        <div
-                          aria-label={locale === "vi" ? "Sơ đồ chuỗi xác thực chữ ký số" : "Cryptographic verification pipeline"}
-                          className="grid grid-cols-1 md:grid-cols-3 rounded-lg border divide-y md:divide-y-0 md:divide-x overflow-hidden"
-                          style={{
-                            backgroundColor: "var(--bg-canvas)",
-                            borderColor: "var(--border-hairline)",
-                          }}
-                        >
-                          <div className="p-3.5 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
-                            <p className="font-mono-tech text-[10px] uppercase tracking-wider" style={{ color: "var(--accent-seal)" }}>
-                              01 / {locale === "vi" ? "Định danh .id.vn" : "Domain Anchor"}
-                            </p>
-                            <p className="font-mono-tech text-xs font-semibold truncate" style={{ color: "var(--ink-primary)" }}>
-                              https://{profile.domainName}
-                            </p>
-                            <p className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                              {locale === "vi" ? "Chủ thể xác thực eKYC" : "eKYC verified holder"}
-                            </p>
-                          </div>
-
-                          <div className="p-3.5 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
-                            <p className="font-mono-tech text-[10px] uppercase tracking-wider" style={{ color: "var(--accent-seal)" }}>
-                              02 / {locale === "vi" ? "Khóa công khai" : "Public Key Doc"}
-                            </p>
-                            <p className="font-mono-tech text-xs font-semibold truncate" style={{ color: "var(--ink-primary)" }}>
-                              /.well-known/did.json
-                            </p>
-                            <p className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                              Ed25519 ({keyFragment})
-                            </p>
-                          </div>
-
-                          <div className="p-3.5 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
-                            <p className="font-mono-tech text-[10px] uppercase tracking-wider" style={{ color: "var(--accent-seal)" }}>
-                              03 / {locale === "vi" ? "Đối chiếu toàn vẹn" : "Integrity Check"}
-                            </p>
-                            <p className="font-mono-tech text-xs font-semibold truncate" style={{ color: "var(--ink-primary)" }}>
-                              {project.verifyCode || "SHA-256"}
-                            </p>
-                            <p className="font-mono-tech text-[11px] truncate" style={{ color: "var(--ink-muted)" }}>
-                              {ver ? `SHA-256: ${ver.payloadHash.slice(0, 14)}...` : "SHA-256 + Ed25519"}
-                            </p>
-                          </div>
-                        </div>
+                        <ProjectArchitectureVisual
+                          slug={project.slug}
+                          locale={locale}
+                          domainName={profile.domainName}
+                          keyFragment={keyFragment}
+                          verifyCode={project.verifyCode}
+                          payloadHash={ver?.payloadHash}
+                          featured={project.featured}
+                        />
 
                         {/* 3-Column Editorial Case Study Analysis */}
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 text-sm">
@@ -879,21 +845,31 @@ export function DashboardClient({
                                     </span>{" "}
                                     / {project.period}
                                   </p>
-                                  <h3 className="text-[17px] font-bold leading-snug tracking-tight md:min-h-[4.5rem]" style={{ color: "var(--ink-primary)" }}>
+                                  <h3 className="text-[17px] font-bold leading-snug tracking-tight md:min-h-[4.625rem]" style={{ color: "var(--ink-primary)" }}>
                                     {locale === "vi" ? project.titleVi : project.titleEn}
                                   </h3>
                                 </div>
                                 <VerificationBadge status={project.verifyStatus} locale={locale} />
                               </div>
 
+                              <ProjectArchitectureVisual
+                                slug={project.slug}
+                                locale={locale}
+                                domainName={profile.domainName}
+                                keyFragment={keyFragment}
+                                verifyCode={project.verifyCode}
+                                payloadHash={ver?.payloadHash}
+                                featured={false}
+                              />
+
                               <div className="space-y-3 text-sm leading-relaxed">
-                                <p style={{ color: "var(--ink-secondary)" }}>
+                                <p className="md:min-h-[5.75rem]" style={{ color: "var(--ink-secondary)" }}>
                                   <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
                                     {locale === "vi" ? "Bài toán: " : "Context: "}
                                   </strong>
                                   {locale === "vi" ? project.problemVi : project.problemEn}
                                 </p>
-                                <p style={{ color: "var(--ink-secondary)" }}>
+                                <p className="md:min-h-[7.25rem]" style={{ color: "var(--ink-secondary)" }}>
                                   <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
                                     {locale === "vi" ? "Thực hiện: " : "Role: "}
                                   </strong>

@@ -1,39 +1,40 @@
 # DESIGN.md - e-Portfolio 2026 (Pham Nguyen Hung / phamhung08.id.vn)
 
 ## Design Read
-Reading this as: Pure Monochrome Design-Engineer Monograph & Verifiable CV (`phamhung08.id.vn`) combining the typographic restraint of `emilkowal.ski` / `tania.dev` with the crisp academic cobalt precision of `RenderCV` / `Awesome-CV`, structured sequentially `M1 -> M7` per UTE x VNNIC 2026 rubric, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
+Swiss-Editorial Design-Engineer Monograph & Verifiable CV (`phamhung08.id.vn`), combining crisp editorial restraint (Linear, Vercel, Read.cv, Stripe Press, Rauno Freiberg) with academic cryptographic precision (`did:web`, SHA-256, Ed25519), structured sequentially `M1 -> M7` per UTE x VNNIC 2026 rubric.
 
 ## Identity & Character
-- **Owner:** Phạm Nguyễn Hưng, MSSV `26115053126321`, lớp `26T3`, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật - ĐH Đà Nẵng.
+- **Owner:** Phạm Nguyễn Hưng, MSSV `26115053126321`, Lớp `26T3`, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật, ĐH Đà Nẵng.
 - **Track:** Bảng A (Tự phát triển Full-stack), định hướng Phát triển An toàn thông tin.
-- **Structural Width:** Reading-focused `max-w-4xl` (`~896px`) editorial column with hairline dividers, `Ctrl+K` / `Cmd+K` quick-command palette, and zero heavy box-wall clutter.
+- **Unified Grid Width:** `max-w-[1240px]` across `SiteHeader`, `SiteFooter`, Dashboard (`272px–300px` sticky identity/scrollspy rail + main monograph stream), `/verify`, `/blueprint`, `/admin`, `/verifier`, `/login`; `/cv` uses `max-w-[900px]` studio bar + A4 `#FFFFFF` paper sheet; `/posts/[slug]` uses `max-w-3xl` editorial reading measure (`max-w-[66ch]`).
 
-## Color Palette (True Monochrome + Institutional Cobalt Accent, WCAG AA Verified)
-### Light Mode (Default: Pure White Canvas + Carbon Ink + Cobalt)
-- Canvas: `#FFFFFF`
-- Subtle Surface: `#F7F8FA`
-- Tint Surface: `#EFF6FF`
-- Primary Ink: `#0F1419` (`18.51:1`)
-- Secondary Ink: `#374151` (`10.31:1`)
-- Muted Ink: `#525C6A` (`6.78:1`)
-- Primary CTA: `#0F1419` with `#FFFFFF` ink (`18.51:1`)
-- Cobalt Accent: `#0F4C81` (`8.86:1` on white, `8.14:1` on `#EFF6FF`)
-- Hairline Divider: `#E5E7EB`
-- Control Border: `#717984` (`4.40:1` non-text contrast)
+## Color Palette (WCAG AA Verified, Light & Dark)
+### Light Mode (Crisp Editorial Paper + Carbon Ink + Institutional Cobalt)
+- Canvas (`--bg-canvas`): `#FCFCFB`
+- Surface (`--bg-surface`): `#F4F5F7`
+- Subtle (`--bg-subtle`): `#EAECEF`
+- Seal Tint (`--bg-seal`): `#EDF4FC`
+- Primary Ink (`--ink-primary`): `#0E1116`
+- Secondary Ink (`--ink-secondary`): `#333B48`
+- Muted Ink (`--ink-muted`): `#555F6E`
+- Cobalt Accent (`--accent-seal`): `#0F4C81` (hover `#0B3A63`)
+- Hairline Divider (`--border-hairline`): `#E4E7EC`
+- Control Border (`--border-control`): `#737C8A`
 
-### Dark Mode (True Neutral Studio Charcoal + Sky Cobalt)
-- Canvas: `#111111`
-- Surface: `#19191B`
-- Subtle Surface: `#262629`
-- Tint Surface: `#172554`
-- Primary Ink: `#F3F4F6` (`17.16:1`)
-- Secondary Ink: `#D1D5DB` (`12.81:1`)
-- Muted Ink: `#9CA3AF` (`7.44:1` on `#111111`, `6.91:1` on `#19191B`)
-- Primary CTA: `#F3F4F6` with `#111111` ink (`17.16:1`)
-- Cobalt Accent: `#60A5FA` (`7.43:1` on `#111111`, `6.90:1` on `#19191B`, `5.78:1` on `#172554`)
-- Hairline Divider: `#2A2A2E`
-- Control Border: `#71717A` (`3.91:1` non-text contrast)
+### Dark Mode (Matte Studio Obsidian + Crisp Silver + Luminous Cobalt)
+- Canvas (`--bg-canvas`): `#0E0E10`
+- Surface (`--bg-surface`): `#16161A`
+- Subtle (`--bg-subtle`): `#222228`
+- Seal Tint (`--bg-seal`): `#15223B`
+- Primary Ink (`--ink-primary`): `#F4F4F6`
+- Secondary Ink (`--ink-secondary`): `#C9CED6`
+- Muted Ink (`--ink-muted`): `#8E95A2`
+- Cobalt Accent (`--accent-seal`): `#60A5FA` (hover `#93C5FD`)
+- Hairline Divider (`--border-hairline`): `#25252C`
+- Control Border (`--border-control`): `#6B7280`
 
-## Typography
-- **Unified Sans (`--font-sans`):** `Be Vietnam Pro` for high-legibility Vietnamese and English prose.
-- **Tabular & Cryptographic Mono (`--font-mono`):** `IBM Plex Mono` strictly for dates, M-codes, `did:web`, SHA-256 digests, and keyboard shortcut markers.
+## Typography & Tactile Motion
+- **Unified Sans (`--font-sans`):** `Be Vietnam Pro` (`clamp(2.2rem, 3.8vw, 3.15rem)` hero display, `1.3rem–1.6rem` section headings, `15px` body with `line-height: 1.65`).
+- **Tabular & Cryptographic Mono (`--font-mono`):** `IBM Plex Mono` with `font-variant-numeric: tabular-nums` for dates, M-codes, `x/8` competency levels, `did:web`, `UTE-*` verification codes, and SHA-256 digests.
+- **Tactile Motion:** `140ms–180ms cubic-bezier(0.22, 1, 0.36, 1)` transitions (`scale(0.985)` press feedback on buttons, crisp border elevation on cards), respecting `prefers-reduced-motion: reduce`.
+- **Visual Diagrams (`ProjectArchitectureVisual`):** Inline vector SVG/HTML flow schematics in M4 adapting automatically to Light/Dark CSS tokens with zero external assets or CSP violations.

@@ -51,8 +51,8 @@ export function DigitalCompetencySection({
   const [selectedDomain, setSelectedDomain] = useState<number>(4);
 
   const isDark = theme === "dark";
-  const gridStroke = isDark ? "#2a2a2e" : "#e5e7eb";
-  const tickColor = isDark ? "#d1d5db" : "#374151";
+  const gridStroke = isDark ? "#25252c" : "#e4e7ec";
+  const tickColor = isDark ? "#c9ced6" : "#333b48";
   const radarColor = isDark ? "#60a5fa" : "#0f4c81";
 
   const chartData = useMemo(() => {
@@ -76,6 +76,8 @@ export function DigitalCompetencySection({
 
   const activeDomainMeta =
     DIGITAL_DOMAINS.find((d) => d.code === selectedDomain) || DIGITAL_DOMAINS[0];
+  const activeDomainScore =
+    chartData.find((c) => c.domainCode === selectedDomain)?.score || 0;
   const activeSkills = skills.filter((s) => s.domainCode === selectedDomain);
   const linkedProjects = projects.filter((p) =>
     p.domainCodes.includes(selectedDomain)
@@ -126,22 +128,26 @@ export function DigitalCompetencySection({
                 borderColor: "var(--border-hairline)",
               }}
             >
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-semibold" style={{ color: "var(--ink-primary)" }}>
                   {locale === "vi" ? "Biểu đồ phân bố năng lực" : "Competency profile"}
                 </span>
-                <span className="font-mono-tech" style={{ color: "var(--ink-muted)" }}>
-                  1-8
+                <span
+                  className="font-mono-tech tabular-nums font-semibold"
+                  style={{ color: "var(--accent-seal)" }}
+                >
+                  {locale === "vi" ? `Miền ${selectedDomain}` : `D${selectedDomain}`}:{" "}
+                  {activeDomainScore}/8
                 </span>
               </div>
 
-              <div className="w-full h-[235px] sm:h-[245px]" aria-label="Biểu đồ Radar 6 miền năng lực số">
+              <div className="w-full h-[240px] sm:h-[250px]" aria-label="Biểu đồ Radar 6 miền năng lực số">
                 <ResponsiveContainer width="100%" height="100%" debounce={40}>
                   <RadarChart
                     cx="50%"
                     cy="50%"
-                    outerRadius="60%"
-                    margin={{ top: 8, right: 44, bottom: 8, left: 44 }}
+                    outerRadius="58%"
+                    margin={{ top: 10, right: 48, bottom: 10, left: 48 }}
                     data={chartData}
                   >
                     <PolarGrid stroke={gridStroke} strokeDasharray="3 3" />
@@ -165,10 +171,10 @@ export function DigitalCompetencySection({
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: isDark ? "#19191b" : "#ffffff",
-                        borderColor: isDark ? "#2a2a2e" : "#e5e7eb",
+                        backgroundColor: isDark ? "#16161a" : "#fcfcfb",
+                        borderColor: isDark ? "#25252c" : "#e4e7ec",
                         borderRadius: "8px",
-                        color: isDark ? "#f3f4f6" : "#0f1419",
+                        color: isDark ? "#f4f4f6" : "#0e1116",
                         fontSize: "12px",
                       }}
                       formatter={(value: number) => [
@@ -221,7 +227,8 @@ export function DigitalCompetencySection({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setSelectedDomain(d.code)}
-                      className="min-h-[44px] px-2.5 sm:px-3 py-2 rounded-lg border text-left transition-colors flex items-center justify-between gap-1.5 sm:gap-2"
+                      onMouseEnter={() => setSelectedDomain(d.code)}
+                      className="min-h-[44px] px-2.5 sm:px-3 py-2 rounded-lg border text-left transition-all duration-150 flex items-center justify-between gap-1.5 sm:gap-2"
                       style={{
                         backgroundColor: active ? "var(--bg-seal)" : "var(--bg-canvas)",
                         color: active ? "var(--ink-primary)" : "var(--ink-secondary)",
@@ -235,7 +242,7 @@ export function DigitalCompetencySection({
                           : COMPACT_RADAR_LABELS_EN[d.code]}
                       </span>
                       <span
-                        className="font-mono-tech text-[11px] font-semibold shrink-0"
+                        className="font-mono-tech tabular-nums text-[11px] font-semibold shrink-0"
                         style={{ color: active ? "var(--accent-seal)" : "var(--ink-muted)" }}
                       >
                         {dScore}/8
@@ -278,7 +285,7 @@ export function DigitalCompetencySection({
                           <span className="text-sm font-semibold" style={{ color: "var(--ink-primary)" }}>
                             {sk.name}
                           </span>
-                          <span className="font-mono-tech text-xs font-semibold shrink-0" style={{ color: "var(--accent-seal)" }}>
+                          <span className="font-mono-tech tabular-nums text-xs font-semibold shrink-0" style={{ color: "var(--accent-seal)" }}>
                             {sk.levelLabel} ({sk.proficiency}/8)
                           </span>
                         </div>

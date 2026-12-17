@@ -1,0 +1,244 @@
+"use client";
+
+import React from "react";
+import type { Locale } from "@/types/portfolio";
+
+interface ProjectArchitectureVisualProps {
+  slug: string;
+  locale: Locale;
+  domainName?: string;
+  keyFragment?: string;
+  verifyCode?: string | null;
+  payloadHash?: string;
+  featured?: boolean;
+}
+
+function FlowArrowSvg() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 12"
+      className="w-3.5 h-2.5 shrink-0"
+      fill="none"
+      style={{ color: "var(--accent-seal)" }}
+    >
+      <path
+        d="M1 6h12.5M10 2l4.5 4-4.5 4"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ProjectArchitectureVisual({
+  slug,
+  locale,
+  domainName = "phamhung08.id.vn",
+  keyFragment = "key-1",
+  verifyCode,
+  payloadHash,
+  featured = false,
+}: ProjectArchitectureVisualProps) {
+  const isVi = locale === "vi";
+
+  if (featured || slug === "eportfolio-verifiable-identity") {
+    return (
+      <div
+        aria-label={
+          isVi
+            ? "Sơ đồ chuỗi xác thực chữ ký số 3 bước"
+            : "Three-step cryptographic verification pipeline"
+        }
+        className="grid grid-cols-1 md:grid-cols-3 rounded-lg border divide-y md:divide-y-0 md:divide-x overflow-hidden"
+        style={{
+          backgroundColor: "var(--bg-canvas)",
+          borderColor: "var(--border-hairline)",
+        }}
+      >
+        <div
+          className="p-3.5 sm:p-4 space-y-1 flex items-start justify-between gap-2"
+          style={{ borderColor: "var(--border-hairline)" }}
+        >
+          <div className="min-w-0 space-y-1">
+            <p
+              className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider"
+              style={{ color: "var(--accent-seal)" }}
+            >
+              01 / {isVi ? "Định danh .id.vn" : "Domain Anchor"}
+            </p>
+            <p
+              className="font-mono-tech text-xs font-semibold truncate"
+              style={{ color: "var(--ink-primary)" }}
+            >
+              https://{domainName}
+            </p>
+            <p className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+              {isVi ? "Chủ thể xác thực eKYC" : "eKYC verified holder"}
+            </p>
+          </div>
+          <span className="hidden md:inline-flex pt-1">
+            <FlowArrowSvg />
+          </span>
+        </div>
+
+        <div
+          className="p-3.5 sm:p-4 space-y-1 flex items-start justify-between gap-2"
+          style={{ borderColor: "var(--border-hairline)" }}
+        >
+          <div className="min-w-0 space-y-1">
+            <p
+              className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider"
+              style={{ color: "var(--accent-seal)" }}
+            >
+              02 / {isVi ? "Khóa công khai" : "Public Key Doc"}
+            </p>
+            <p
+              className="font-mono-tech text-xs font-semibold truncate"
+              style={{ color: "var(--ink-primary)" }}
+            >
+              /.well-known/did.json
+            </p>
+            <p
+              className="font-mono-tech text-[11px] truncate"
+              style={{ color: "var(--ink-muted)" }}
+            >
+              Ed25519 ({keyFragment})
+            </p>
+          </div>
+          <span className="hidden md:inline-flex pt-1">
+            <FlowArrowSvg />
+          </span>
+        </div>
+
+        <div
+          className="p-3.5 sm:p-4 space-y-1"
+          style={{ borderColor: "var(--border-hairline)" }}
+        >
+          <p
+            className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider"
+            style={{ color: "var(--accent-seal)" }}
+          >
+            03 / {isVi ? "Đối chiếu toàn vẹn" : "Integrity Check"}
+          </p>
+          <p
+            className="font-mono-tech text-xs font-semibold truncate"
+            style={{ color: "var(--ink-primary)" }}
+          >
+            {verifyCode || "SHA-256"}
+          </p>
+          <p
+            className="font-mono-tech text-[11px] truncate"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            {payloadHash
+              ? `SHA-256: ${payloadHash.slice(0, 14)}...`
+              : "SHA-256 + Ed25519"}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const nodes =
+    slug === "tu-van-tam-ly-hoc-duong"
+      ? [
+          {
+            tag: "01",
+            title: isVi ? "Client ẩn danh" : "Anon Client",
+            sub: "React + RAG",
+          },
+          {
+            tag: "02",
+            title: "SHA-256 Token",
+            sub: isVi ? "Băm khôi phục" : "Hashed token",
+          },
+          {
+            tag: "03",
+            title: "Firestore Rules",
+            sub: isVi ? "Unit test quyền" : "Rule checks",
+          },
+        ]
+      : slug === "vision-arcade"
+        ? [
+            {
+              tag: "01",
+              title: isVi ? "Webcam cục bộ" : "Local Camera",
+              sub: isVi ? "Trên thiết bị" : "On-device",
+            },
+            {
+              tag: "02",
+              title: isVi ? "21 khớp tay" : "21 Landmarks",
+              sub: "MediaPipe",
+            },
+            {
+              tag: "03",
+              title: "WebGL2 Three.js",
+              sub: isVi ? "Đồ họa 60fps" : "Realtime 3D",
+            },
+          ]
+        : [
+            {
+              tag: "01",
+              title: isVi ? "Bài toán" : "Problem",
+              sub: isVi ? "Phân tích" : "Analysis",
+            },
+            {
+              tag: "02",
+              title: isVi ? "Triển khai" : "Build",
+              sub: isVi ? "Mã nguồn" : "Codebase",
+            },
+            {
+              tag: "03",
+              title: isVi ? "Kiểm chứng" : "Verify",
+              sub: "SHA-256",
+            },
+          ];
+
+  return (
+    <div
+      aria-label={
+        isVi ? "Sơ đồ luồng kiến trúc dự án" : "Project architecture flow"
+      }
+      className="rounded-lg border px-3 py-2.5 md:h-[74px] flex items-center"
+      style={{
+        backgroundColor: "var(--bg-surface)",
+        borderColor: "var(--border-hairline)",
+      }}
+    >
+      <div className="w-full grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-1.5">
+        {nodes.map((node, i) => (
+          <React.Fragment key={node.tag}>
+            <div className="min-w-0 space-y-0.5">
+              <p
+                className="font-mono-tech text-[9.5px] font-semibold leading-none"
+                style={{ color: "var(--accent-seal)" }}
+              >
+                {node.tag}
+              </p>
+              <p
+                className="text-[11px] font-semibold leading-tight"
+                style={{ color: "var(--ink-primary)" }}
+              >
+                {node.title}
+              </p>
+              <p
+                className="font-mono-tech text-[10px] leading-tight"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                {node.sub}
+              </p>
+            </div>
+            {i < nodes.length - 1 && (
+              <span className="hidden sm:inline-flex">
+                <FlowArrowSvg />
+              </span>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}

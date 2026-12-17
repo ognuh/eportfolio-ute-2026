@@ -80,14 +80,22 @@ export function VerifyDetailClient({
       {/* Primary Integrity Verdict */}
       <section
         className="dossier-panel p-6 space-y-5"
-        style={
-          integrityState === "TAMPERED"
+        style={{
+          borderLeftWidth: "3px",
+          borderLeftColor:
+            integrityState === "VALID"
+              ? "var(--accent-seal)"
+              : integrityState === "TAMPERED" || integrityState === "REJECTED"
+                ? "var(--alert-crimson)"
+                : integrityState === "PENDING"
+                  ? "var(--warn-amber)"
+                  : "var(--border-hairline)",
+          ...(integrityState === "TAMPERED"
             ? {
                 borderColor: "var(--alert-crimson)",
-                borderTopWidth: "3px",
               }
-            : undefined
-        }
+            : {}),
+        }}
       >
         {integrityState === "TAMPERED" && (
           <div
@@ -135,36 +143,38 @@ export function VerifyDetailClient({
           className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t text-xs"
           style={{ borderColor: "var(--border-subtle)" }}
         >
-          <div className="p-3 rounded border space-y-1" style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}>
+          <div className="p-3.5 rounded-lg border space-y-1.5" style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}>
             <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
               1. Đối chiếu SHA-256 (Đã ký vs Hiện tại)
             </dt>
             <dd className="font-semibold" style={{ color: hashMatches ? "var(--accent-seal)" : "var(--alert-crimson)" }}>
               {hashMatches ? "KHỚP (Nguyên vẹn)" : "KHÔNG KHỚP (Đã thay đổi)"}
             </dd>
-            <dd className="font-mono-tech break-all" style={{ color: "var(--ink-muted)" }}>
-              Đã ký: {verification.payloadHash}
+            <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Đã ký:</span>{" "}
+              {verification.payloadHash}
             </dd>
-            <dd className="font-mono-tech break-all" style={{ color: "var(--ink-muted)" }}>
-              Hiện tại: {recomputedHash}
+            <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Hiện tại:</span>{" "}
+              {recomputedHash}
             </dd>
           </div>
 
-          <div className="p-3 rounded border space-y-1" style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}>
+          <div className="p-3.5 rounded-lg border space-y-1.5" style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}>
             <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
               2. Xác minh chữ ký số Ed25519
             </dt>
             <dd className="font-semibold" style={{ color: signatureValid ? "var(--accent-seal)" : "var(--ink-muted)" }}>
               {signatureValid ? "HỢP LỆ (Ed25519 Verified)" : "Chưa có chữ ký hợp lệ"}
             </dd>
-            <dd className="font-mono-tech break-all" style={{ color: "var(--ink-muted)" }}>
+            <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
               Người ký: {verification.verifierName || "Chưa ký"}
             </dd>
-            <dd className="font-mono-tech break-all" style={{ color: "var(--ink-muted)" }}>
+            <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
               Thời điểm: {verification.verifiedAt || "Chưa có"}
             </dd>
             {verification.publicKeyId && (
-              <dd className="font-mono-tech break-all" style={{ color: "var(--accent-seal)" }}>
+              <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--accent-seal)" }}>
                 Khóa: {verification.publicKeyId}
               </dd>
             )}

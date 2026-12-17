@@ -28,6 +28,7 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
   const [copiedMsg, setCopiedMsg] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
   const isEn = locale === "en";
@@ -35,6 +36,7 @@ export function CommandPalette({
   useEffect(() => {
     if (!open) {
       setQuery("");
+      setActiveIndex(0);
       setCopiedMsg("");
       return;
     }
@@ -170,7 +172,15 @@ export function CommandPalette({
     );
   }, [actions, query]);
 
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query]);
+
   if (!open) return null;
+
+  const safeIndex = filtered.length
+    ? Math.min(activeIndex, filtered.length - 1)
+    : 0;
 
   return (
     <div
@@ -178,7 +188,7 @@ export function CommandPalette({
       aria-modal="true"
       aria-label={isEn ? "Quick navigation palette" : "Bảng điều hướng nhanh"}
       className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4"
-      style={{ backgroundColor: "rgba(15, 20, 25, 0.52)" }}
+      style={{ backgroundColor: "rgba(14, 17, 22, 0.56)" }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -205,9 +215,15 @@ export function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && filtered[0]) {
+              if (e.key === "ArrowDown" && filtered.length) {
                 e.preventDefault();
-                filtered[0].run();
+                setActiveIndex((prev) => (prev + 1) % filtered.length);
+              } else if (e.key === "ArrowUp" && filtered.length) {
+                e.preventDefault();
+                setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
+              } else if (e.key === "Enter" && filtered[safeIndex]) {
+                e.preventDefault();
+                filtered[safeIndex].run();
               }
             }}
             placeholder={
@@ -222,7 +238,7 @@ export function CommandPalette({
             type="button"
             onClick={onClose}
             aria-label={isEn ? "Close palette" : "Đóng bảng lệnh"}
-            className="min-h-[40px] min-w-[40px] rounded-md inline-flex items-center justify-center hover:bg-[var(--bg-subtle)]"
+            className="min-h-[40px] min-w-[40px] rounded-md inline-flex items-center justify-center transition-colors hover:bg-[var(--bg-subtle)]"
             style={{ color: "var(--ink-muted)" }}
           >
             <CloseMarkIcon />
@@ -239,36 +255,62 @@ export function CommandPalette({
               {isEn ? "No matching action found." : "Không tìm thấy mục phù hợp."}
             </div>
           ) : (
-            filtered.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={item.run}
-                className="w-full min-h-[44px] px-3 py-2 rounded-lg text-left flex items-center justify-between gap-3 transition-colors hover:bg-[var(--bg-subtle)]"
-              >
-                <div className="min-w-0">
-                  <span className="block text-sm font-medium truncate" style={{ color: "var(--ink-primary)" }}>
-                    {item.label}
+            filtered.map((item, idx) => {
+              const isSelected = idx === safeIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={item.run}
+                  className="relative w-full min-h-[44px] px-3 py-2 rounded-lg text-left flex items-center justify-between gap-3 transition-colors"
+                  style={{
+                    backgroundColor: isSelected ? "var(--bg-seal)" : "transparent",
+                  }}
+                >
+                  {isSelected && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-full"
+                      style={{ backgroundColor: "var(--accent-seal)" }}
+                    />
+                  )}
+                  <div className="min-w-0 flex items-center gap-2.5 pl-1">
+                    <span
+                      className="font-mono-tech text-[10px] uppercase tracking-wider shrink-0"
+                      style={{ color: isSelected ? "var(--accent-seal)" : "var(--ink-muted)" }}
+                    >
+                      {item.group}
+                    </span>
+                    <span
+                      className="block text-sm font-medium truncate"
+                      style={{ color: "var(--ink-primary)" }}
+                    >
+                      {item.label}
+                    </span>
+                  </div>
+                  <span
+                    className="font-mono-tech text-[11px] shrink-0"
+                    style={{ color: isSelected ? "var(--accent-seal)" : "var(--ink-muted)" }}
+                  >
+                    {item.hint}
                   </span>
-                </div>
-                <span className="font-mono-tech text-[11px] shrink-0" style={{ color: "var(--ink-muted)" }}>
-                  {item.hint}
-                </span>
-              </button>
-            ))
+                </button>
+              );
+            })
           )}
         </div>
 
         <div
-          className="px-4 py-2 border-t flex items-center justify-between text-[11px] font-mono-tech"
+          className="px-4 py-2 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-hairline)",
             color: "var(--ink-muted)",
           }}
         >
-          <span>Enter: {isEn ? "Run first" : "Mở mục đầu"}</span>
-          <span>Esc: {isEn ? "Close" : "Đóng"}</span>
+          <span>Up/Down: {isEn ? "Navigate" : "Di chuyển"}</span>
+          <span>Enter: {isEn ? "Open" : "Chọn"} | Esc: {isEn ? "Close" : "Đóng"}</span>
         </div>
       </div>
     </div>

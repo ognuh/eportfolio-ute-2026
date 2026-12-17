@@ -79,7 +79,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
         className="no-print sticky top-0 z-40 border-b backdrop-blur-md"
         style={{
           backgroundColor:
-            theme === "dark" ? "rgba(17, 17, 17, 0.9)" : "rgba(255, 255, 255, 0.92)",
+            theme === "dark" ? "rgba(14, 14, 16, 0.9)" : "rgba(252, 252, 251, 0.92)",
           borderColor: "var(--border-hairline)",
         }}
       >

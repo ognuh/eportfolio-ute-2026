@@ -80,10 +80,13 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
     <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
       {/* Compact Studio Control Bar (Hidden on Print) */}
       <div
-        className="no-print dossier-panel p-3.5 sm:p-5 space-y-3"
+        className="no-print dossier-panel p-4 sm:p-5 space-y-3.5"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="space-y-0.5 min-w-0">
+            <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--accent-seal)" }}>
+              {isEn ? "A4 Print Studio" : "Trình xuất bản CV chuẩn A4"}
+            </p>
             <h1 className="text-sm sm:text-base font-bold tracking-tight" style={{ color: "var(--ink-primary)" }}>
               {isEn ? "Curriculum Vitae (A4 PDF)" : "Hồ sơ in chuẩn A4 (CV)"}
             </h1>
