@@ -1,0 +1,199 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  VERIFIER
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum EvidenceTargetType {
+  PROJECT
+  ACHIEVEMENT
+  ACTIVITY
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String
+  fullName      String
+  title         String
+  role          UserRole
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  verifications Verification[]
+  auditLogs     AuditLog[]
+}
+
+model Profile {
+  id            String   @id @default("primary")
+  fullName      String
+  studentId     String
+  className     String
+  university    String
+  faculty       String
+  major         String
+  specialization String
+  domainName    String
+  summaryVi     String
+  summaryEn     String
+  careerGoalVi  String
+  careerGoalEn  String
+  email         String
+  githubUrl     String
+  linkedinUrl   String
+  location      String
+  avatarLabel   String   @default("PH")
+  isPlaceholder Boolean  @default(true)
+  updatedAt     DateTime @updatedAt
+}
+
+model Education {
+  id           String   @id @default(cuid())
+  school       String
+  program      String
+  period       String
+  gpaNote      String?
+  highlightsVi String[]
+  highlightsEn String[]
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Skill {
+  id            String   @id @default(cuid())
+  name          String
+  category      String
+  domainCode    Int
+  proficiency   Int
+  levelLabel    String
+  evidenceNote  String
+  evidenceRef   String?
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Project {
+  id            String             @id @default(cuid())
+  slug          String             @unique
+  titleVi       String
+  titleEn       String
+  featured      Boolean            @default(false)
+  period        String
+  problemVi     String
+  problemEn     String
+  roleVi        String
+  roleEn        String
+  tools         String[]
+  resultVi      String
+  resultEn      String
+  repoUrl       String?
+  demoUrl       String?
+  evidenceUrl   String?
+  domainCodes   Int[]
+  isPlaceholder Boolean            @default(true)
+  verifyStatus  VerificationStatus @default(UNVERIFIED)
+  verifyCode    String?            @unique
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+}
+
+model Achievement {
+  id            String             @id @default(cuid())
+  titleVi       String
+  titleEn       String
+  issuer        String
+  issuedDate    String
+  credentialUrl String?
+  fileHash      String?
+  descriptionVi String
+  descriptionEn String
+  domainCode    Int                @default(4)
+  isPlaceholder Boolean            @default(true)
+  verifyStatus  VerificationStatus @default(UNVERIFIED)
+  verifyCode    String?            @unique
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+}
+
+model Activity {
+  id            String             @id @default(cuid())
+  year          Int
+  category      String
+  titleVi       String
+  titleEn       String
+  organization  String
+  roleVi        String
+  roleEn        String
+  summaryVi     String
+  summaryEn     String
+  evidenceUrl   String?
+  isPlaceholder Boolean            @default(true)
+  verifyStatus  VerificationStatus @default(UNVERIFIED)
+  verifyCode    String?            @unique
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  titleVi     String
+  titleEn     String
+  excerptVi   String
+  excerptEn   String
+  contentVi   String
+  contentEn   String
+  tags        String[]
+  publishedAt String
+  isPlaceholder Boolean @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Verification {
+  id            String             @id @default(cuid())
+  verifyCode    String             @unique
+  targetType    EvidenceTargetType
+  targetId      String
+  targetTitle   String
+  status        VerificationStatus
+  payloadHash   String
+  signature     String?
+  publicKeyId   String?
+  verifierId    String?
+  verifierName  String?
+  verifierTitle String?
+  note          String?
+  verifiedAt    DateTime?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  verifier      User?              @relation(fields: [verifierId], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actorName String
+  actorRole String
+  action    String
+  target    String
+  detail    String
+  createdAt DateTime @default(now())
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+}

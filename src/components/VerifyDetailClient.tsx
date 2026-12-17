@@ -1,0 +1,200 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import QRCode from "qrcode";
+import { VerificationBadge } from "@/components/VerificationBadge";
+import type { VerificationRecord } from "@/types/portfolio";
+
+interface VerifyDetailClientProps {
+  verification: VerificationRecord;
+  integrityState: "VALID" | "TAMPERED" | "PENDING" | "REJECTED" | "UNVERIFIED";
+  hashMatches: boolean;
+  signatureValid: boolean;
+  recomputedHash: string;
+  credentialJsonLd: Record<string, unknown>;
+}
+
+export function VerifyDetailClient({
+  verification,
+  integrityState,
+  hashMatches,
+  signatureValid,
+  recomputedHash,
+  credentialJsonLd,
+}: VerifyDetailClientProps) {
+  const [qrUrl, setQrUrl] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const fullUrl =
+      typeof window !== "undefined"
+        ? window.location.href
+        : `https://phamhung.id.vn/verify/${verification.verifyCode}`;
+    QRCode.toDataURL(fullUrl, {
+      width: 180,
+      margin: 1,
+      color: { dark: "#0f172a", light: "#ffffff" },
+    })
+      .then(setQrUrl)
+      .catch(() => setQrUrl(""));
+  }, [verification.verifyCode]);
+
+  const handleDownloadJsonLd = () => {
+    const blob = new Blob([JSON.stringify(credentialJsonLd, null, 2)], {
+      type: "application/ld+json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${verification.verifyCode}-credential.jsonld`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleCopyJson = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(credentialJsonLd, null, 2));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Link
+          href="/verify"
+          className="min-h-[44px] inline-flex items-center text-sm font-semibold underline underline-offset-4"
+          style={{ color: "var(--brand-primary)" }}
+        >
+          Quay lại Cổng xác thực
+        </Link>
+        <code className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+          {verification.verifyCode}
+        </code>
+      </div>
+
+      {/* Primary Integrity Verdict */}
+      <section className="dossier-panel p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div className="space-y-2">
+            <VerificationBadge status={integrityState} locale="vi" />
+            <h1 className="heading-section" style={{ color: "var(--ink-primary)" }}>
+              {verification.targetTitle}
+            </h1>
+            <p className="text-sm" style={{ color: "var(--ink-secondary)" }}>
+              {integrityState === "VALID"
+                ? "Dữ liệu hiện tại khớp tuyệt đối với mã băm SHA-256 đã ký và chữ ký số Ed25519 hợp lệ theo tài liệu /.well-known/did.json."
+                : integrityState === "TAMPERED"
+                  ? "Cảnh báo: Nội dung bản ghi trong cơ sở dữ liệu đã bị thay đổi sau thời điểm Người xác thực ký số. Mã băm SHA-256 hiện tại không khớp với chữ ký lưu trữ."
+                  : integrityState === "PENDING"
+                    ? "Minh chứng đang chờ Người xác thực (Verifier) kiểm tra và ký xác nhận."
+                    : "Minh chứng chưa được ký xác thực hoặc đã bị từ chối."}
+            </p>
+          </div>
+          {qrUrl && (
+            <img
+              src={qrUrl}
+              alt={`Mã QR xác thực ${verification.verifyCode}`}
+              width={132}
+              height={132}
+              className="rounded border bg-white p-1.5 shrink-0"
+              style={{ borderColor: "var(--border-subtle)" }}
+            />
+          )}
+        </div>
+
+        {/* Cryptographic Verification Matrix */}
+        <dl
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t text-xs"
+          style={{ borderColor: "var(--border-subtle)" }}
+        >
+          <div className="p-3 rounded border space-y-1" style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}>
+            <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+              1. Đối chiếu SHA-256 (Đã ký vs Hiện tại)
+            </dt>
+            <dd className="font-semibold" style={{ color: hashMatches ? "var(--accent-seal)" : "var(--alert-crimson)" }}>
+              {hashMatches ? "KHỚP (Nguyên vẹn)" : "KHÔNG KHỚP (Đã thay đổi)"}
+            </dd>
+            <dd className="font-mono-tech break-all" style={{ color: "var(--ink-muted)" }}>
+              Đã ký: {verification.payloadHash}
+            </dd>
+            <dd className="font-mono-tech break-all" style={{ color: "var(--ink-muted)" }}>
+              Hiện tại: {recomputedHash}
+            </dd>
+          </div>
+
+          <div className="p-3 rounded border space-y-1" style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}>
+            <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+              2. Xác minh chữ ký số Ed25519
+            </dt>
+            <dd className="font-semibold" style={{ color: signatureValid ? "var(--accent-seal)" : "var(--ink-muted)" }}>
+              {signatureValid ? "HỢP LỆ (Ed25519 Verified)" : "Chưa có chữ ký hợp lệ"}
+            </dd>
+            <dd className="font-mono-tech break-all" style={{ color: "var(--ink-muted)" }}>
+              Người ký: {verification.verifierName || "Chưa ký"}
+            </dd>
+            <dd className="font-mono-tech break-all" style={{ color: "var(--ink-muted)" }}>
+              Thời điểm: {verification.verifiedAt || "Chưa có"}
+            </dd>
+            {verification.publicKeyId && (
+              <dd className="font-mono-tech break-all" style={{ color: "var(--accent-seal)" }}>
+                Khóa: {verification.publicKeyId}
+              </dd>
+            )}
+          </div>
+        </dl>
+
+        {verification.note && (
+          <div
+            className="p-3.5 rounded border text-xs"
+            style={{
+              backgroundColor: "var(--bg-canvas)",
+              borderColor: "var(--border-subtle)",
+              color: "var(--ink-secondary)",
+            }}
+          >
+            <strong style={{ color: "var(--ink-primary)" }}>Ghi chú xác thực: </strong>
+            {verification.note}
+          </div>
+        )}
+      </section>
+
+      {/* W3C Verifiable Credential JSON-LD Export */}
+      <section className="dossier-panel p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+              Chứng chỉ số W3C Verifiable Credential (Open Badges 3.0 JSON-LD)
+            </h2>
+            <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
+              Có thể tải xuống để lưu trữ hoặc kiểm chứng độc lập bằng khóa công khai tại /.well-known/did.json.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={handleCopyJson} className="btn-secondary text-xs">
+              {copied ? "Đã sao chép JSON" : "Sao chép JSON"}
+            </button>
+            <button type="button" onClick={handleDownloadJsonLd} className="btn-primary text-xs">
+              Tải tệp .jsonld
+            </button>
+          </div>
+        </div>
+
+        <pre
+          className="font-mono-tech text-xs p-4 rounded border overflow-x-auto max-h-80"
+          style={{
+            backgroundColor: "var(--bg-canvas)",
+            borderColor: "var(--border-subtle)",
+            color: "var(--ink-primary)",
+          }}
+        >
+          {JSON.stringify(credentialJsonLd, null, 2)}
+        </pre>
+      </section>
+    </div>
+  );
+}

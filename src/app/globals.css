@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f7f9fc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f7;
+  --bg-seal: #f0fdfa;
+  --bg-alert: #fef2f2;
+  --bg-warn: #fffbeb;
+
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+
+  --brand-primary: #0b3b60;
+  --brand-primary-hover: #082c48;
+  --brand-on-primary: #ffffff;
+
+  --accent-seal: #0f766e;
+  --accent-seal-hover: #0c5f58;
+  --accent-on-seal: #ffffff;
+
+  --alert-crimson: #b91c1c;
+  --warn-amber: #92400e;
+
+  --border-subtle: #cbd5e1;
+  --border-control: #64748b;
+
+  --shadow-overlay: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0c1322;
+  --bg-surface: #141f35;
+  --bg-subtle: #1b2944;
+  --bg-seal: #0d2b2b;
+  --bg-alert: #351519;
+  --bg-warn: #33250b;
+
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+
+  --brand-primary: #7dd3fc;
+  --brand-primary-hover: #bae6fd;
+  --brand-on-primary: #082f49;
+
+  --accent-seal: #2dd4bf;
+  --accent-seal-hover: #5eead4;
+  --accent-on-seal: #042f2e;
+
+  --alert-crimson: #fca5a5;
+  --warn-amber: #fde68a;
+
+  --border-subtle: #2a3b57;
+  --border-control: #7c8fa8;
+
+  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  /* R-39: Pointer cursor on all enabled interactive controls */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  /* R-32: High-contrast visible focus ring across both themes */
+  :focus-visible {
+    outline: 2px solid var(--accent-seal);
+    outline-offset: 2px;
+  }
+
+  code,
+  pre,
+  .font-mono-tech {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Fluid typographic hierarchy (antislop-layoutmobile) */
+.heading-hero {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.heading-section {
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.heading-sub {
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Base reusable surfaces & controls */
+.dossier-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background-color: var(--brand-primary);
+  color: var(--brand-on-primary);
+  border: 1px solid var(--brand-primary);
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background-color: var(--accent-seal);
+  color: var(--accent-on-seal);
+  border: 1px solid var(--accent-seal);
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.btn-seal:hover:not(:disabled) {
+  background-color: var(--accent-seal-hover);
+}
+
+.btn-seal:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.05rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-control);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+
+.input-field {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  border-radius: 4px;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-control);
+  font-size: 0.94rem;
+}
+
+.input-field:focus {
+  border-color: var(--accent-seal);
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--brand-primary);
+  color: var(--brand-on-primary);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: 6px;
+}
+
+/* Respect prefers-reduced-motion (R-39) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean print layout for /blueprint (Vòng 1 1-page PDF) and /cv (ATS PDF) */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .dossier-panel {
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  @page {
+    margin: 12mm;
+  }
+}
