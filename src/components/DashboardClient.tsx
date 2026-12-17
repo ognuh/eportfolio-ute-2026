@@ -80,10 +80,10 @@ export function DashboardClient({
         <div className="dossier-panel p-6 sm:p-8 lg:p-10 space-y-7">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
             {/* Identity Header */}
-            <div className="flex items-start gap-4 sm:gap-5 max-w-3xl">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5 max-w-3xl">
               <div
                 aria-hidden="true"
-                className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-mono-tech text-sm sm:text-base font-bold shrink-0 border"
+                className="hidden sm:flex w-16 h-16 rounded-full items-center justify-center font-mono-tech text-base font-bold shrink-0 border"
                 style={{
                   backgroundColor: "var(--bg-subtle)",
                   borderColor: "var(--border-hairline)",
@@ -94,9 +94,22 @@ export function DashboardClient({
               </div>
 
               <div className="space-y-1.5 min-w-0">
-                <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                  M1 / {locale === "vi" ? "Giới thiệu và định danh số" : "Profile & Digital Identity"}
-                </p>
+                <div className="flex items-center gap-2.5">
+                  <div
+                    aria-hidden="true"
+                    className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center font-mono-tech text-xs font-bold shrink-0 border"
+                    style={{
+                      backgroundColor: "var(--bg-subtle)",
+                      borderColor: "var(--border-hairline)",
+                      color: "var(--ink-primary)",
+                    }}
+                  >
+                    {profile.avatarLabel}
+                  </div>
+                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    M1 / {locale === "vi" ? "Giới thiệu và định danh số" : "Profile & Digital Identity"}
+                  </p>
+                </div>
                 <h1 id="m1-heading" className="heading-hero" style={{ color: "var(--ink-primary)" }}>
                   {profile.fullName}
                 </h1>
@@ -151,10 +164,10 @@ export function DashboardClient({
                 </div>
                 <div>
                   <div className="font-mono-tech text-base font-bold" style={{ color: "var(--accent-seal)" }}>
-                    {verifiedCount}
+                    {verifiedCount}/{verifications.length}
                   </div>
                   <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                    {locale === "vi" ? "Đã ký số" : "Signed"}
+                    {locale === "vi" ? "Mục đã ký số" : "Signed items"}
                   </div>
                 </div>
                 <div>

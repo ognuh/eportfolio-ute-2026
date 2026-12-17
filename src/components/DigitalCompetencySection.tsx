@@ -212,14 +212,14 @@ export function DigitalCompetencySection({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setSelectedDomain(d.code)}
-                      className="min-h-[44px] px-3 py-2 rounded-lg border text-left transition-colors flex items-center justify-between gap-2"
+                      className="min-h-[44px] px-2.5 sm:px-3 py-2 rounded-lg border text-left transition-colors flex items-center justify-between gap-1.5 sm:gap-2"
                       style={{
                         backgroundColor: active ? "var(--bg-seal)" : "var(--bg-canvas)",
                         color: active ? "var(--ink-primary)" : "var(--ink-secondary)",
                         borderColor: active ? "var(--accent-seal)" : "var(--border-hairline)",
                       }}
                     >
-                      <span className="text-xs font-semibold truncate">
+                      <span className="text-[11px] sm:text-xs font-semibold leading-snug">
                         {d.code}.{" "}
                         {locale === "vi"
                           ? COMPACT_RADAR_LABELS_VI[d.code]

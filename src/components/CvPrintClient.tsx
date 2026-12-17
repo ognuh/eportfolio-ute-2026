@@ -35,8 +35,8 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
       id: "swiss",
       name: isEn ? "Swiss Editorial (Read.cv)" : "Swiss Editorial (Read.cv)",
       desc: isEn
-        ? "Two-column left-date timeline, Newsreader typography, high whitespace."
-        : "Cột thời gian bên trái kiểu Read.cv, chữ Newsreader chuẩn tạp chí kỹ thuật.",
+        ? "Two-column left-date timeline, crisp editorial typography, generous whitespace."
+        : "Cột thời gian bên trái kiểu Read.cv, phân cấp chữ gọn gàng, nhiều khoảng thở.",
     },
     {
       id: "ats",
@@ -165,7 +165,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
                 {profile.specialization}
               </p>
               <p className="text-xs text-[#555e68]">
-                {profile.faculty}, {profile.university} ({profile.className})
+                {profile.faculty}, {profile.university} ({profile.className} | MSSV: {profile.studentId})
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-mono-tech text-[11px] text-[#3a4149]">
                 <span>{profile.email}</span>
@@ -323,7 +323,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
                 {profile.fullName}
               </h2>
               <p className="text-xs font-semibold text-[#3a4149]">
-                {profile.specialization} | {profile.faculty}, {profile.university} ({profile.className})
+                {profile.specialization} | {profile.faculty}, {profile.university} ({profile.className} | MSSV: {profile.studentId})
               </p>
               <p className="font-mono-tech text-[11px] text-[#3a4149]">
                 {profile.location} | {profile.email} | https://{profile.domainName} | {profile.githubUrl}
@@ -457,6 +457,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
                 {isEn ? "Contact & Identity" : "Liên hệ & Định danh"}
               </p>
               <p className="font-mono-tech break-all">{profile.domainName}</p>
+              <p className="font-mono-tech break-all">MSSV: {profile.studentId} ({profile.className})</p>
               <p className="font-mono-tech break-all">{profile.email}</p>
               <p>{profile.location}</p>
               <p className="font-mono-tech text-emerald-400 break-all">did:web:{profile.domainName}</p>
