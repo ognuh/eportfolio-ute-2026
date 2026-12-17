@@ -325,7 +325,7 @@ export function AdminClient({ initialSnapshot }: { initialSnapshot: PortfolioSna
             </div>
             <div>
               <label htmlFor="m2-period" className="block text-xs font-semibold mb-1">Thời gian</label>
-              <input id="m2-period" required className="input-field" placeholder="2022 - 2027" value={eduPeriod} onChange={(e) => setEduPeriod(e.target.value)} />
+              <input id="m2-period" required className="input-field" placeholder="2026 - Nay" value={eduPeriod} onChange={(e) => setEduPeriod(e.target.value)} />
             </div>
             <div>
               <label htmlFor="m2-hl" className="block text-xs font-semibold mb-1">Học phần / Đồ án tiêu biểu</label>

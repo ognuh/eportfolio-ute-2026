@@ -27,7 +27,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             Phác thảo cấu trúc e-Portfolio & Kiến trúc chứng thực mật mã
           </h1>
           <p className="text-sm" style={{ color: "var(--ink-secondary)" }}>
-            Thí sinh: Phạm Nguyễn Hưng (Lớp 26T3, Bảng A Cá nhân) | Định danh: https://{domainName} ({didWeb})
+            Thí sinh: Phạm Nguyễn Hưng (MSSV: 26115053126321, Lớp 26T3, Bảng A Cá nhân) | Định danh: https://{domainName} ({didWeb})
           </p>
         </div>
 

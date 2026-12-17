@@ -104,7 +104,7 @@ export function DashboardClient({
                   {profile.specialization}
                 </p>
                 <p className="text-xs sm:text-sm" style={{ color: "var(--ink-secondary)" }}>
-                  {profile.faculty}, {profile.university} ({profile.className}) · {profile.location}
+                  {profile.faculty}, {profile.university} · {locale === "vi" ? "Lớp" : "Class"} {profile.className} · MSSV: <span className="font-mono-tech">{profile.studentId}</span> · {profile.location}
                 </p>
               </div>
             </div>

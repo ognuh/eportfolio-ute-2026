@@ -61,7 +61,7 @@ export function createSeedBundle(): SeedBundle {
   const profile: ProfileRecord = {
     id: "primary",
     fullName: "Phạm Nguyễn Hưng",
-    studentId: "[Cập nhật MSSV thật trong Admin]",
+    studentId: "26115053126321",
     className: "26T3",
     university: "Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng",
     faculty: "Khoa Công nghệ số",
@@ -73,10 +73,10 @@ export function createSeedBundle(): SeedBundle {
     summaryEn:
       "Information Technology undergraduate focused on Information Security. Concentrating on web application security, applied cryptography for digital identity, and secure-by-design software engineering.",
     careerGoalVi:
-      "Mục tiêu thực tập tốt nghiệp học kỳ 226 ở vị trí Security Engineer Intern hoặc AppSec Analyst, sau đó phát triển theo hướng kiểm thử xâm nhập web và kiến trúc định danh số.",
+      "Mục tiêu học tập chuyên sâu An toàn thông tin và hướng tới thực tập ở vị trí Security Engineer Intern hoặc AppSec Analyst, phát triển theo hướng kiểm thử xâm nhập web và kiến trúc định danh số.",
     careerGoalEn:
-      "Targeting a Semester 226 graduation internship as a Security Engineer Intern or AppSec Analyst, advancing toward web security assessment and digital identity architecture.",
-    email: "lienhe@phamhung08.id.vn",
+      "Pursuing deep Information Security studies toward a Security Engineer Intern or AppSec Analyst internship, advancing into web security assessment and digital identity architecture.",
+    email: "phamnguyenhung.dev@gmail.com",
     githubUrl: "https://github.com/ognuh",
     linkedinUrl: "https://cvso.danhba.id.vn/cv/phamhung08",
     location: "Đà Nẵng, Việt Nam",
@@ -89,8 +89,8 @@ export function createSeedBundle(): SeedBundle {
       id: "edu-ute-1",
       school: "Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng",
       program: "Kỹ sư Công nghệ thông tin (Lớp 26T3)",
-      period: "2022 - 2027 (Dự kiến)",
-      gpaNote: "Đang chuẩn bị học phần Thực tập tốt nghiệp HK 226",
+      period: "2026 - Nay (Khóa K26)",
+      gpaNote: "Sinh viên Khóa K26 (Lớp 26T3), Khoa Công nghệ số",
       highlightsVi: [
         "Các học phần trọng tâm: An toàn thông tin, Mạng máy tính, Công nghệ Web, Hệ quản trị Cơ sở dữ liệu.",
         "Tham gia Workshop và cuộc thi Thiết kế hồ sơ năng lực số e-Portfolio 2026 do Khoa Công nghệ số và VNNIC phối hợp tổ chức.",
@@ -281,9 +281,9 @@ export function createSeedBundle(): SeedBundle {
       roleVi: "Sinh viên tham dự và đăng ký định danh .id.vn",
       roleEn: "Student participant and .id.vn identity registrant",
       summaryVi:
-        "Tham dự buổi hướng dẫn đăng ký tên miền quốc gia .id.vn (eKYC) và thiết kế hồ sơ năng lực số phục vụ học phần Thực tập tốt nghiệp HK 226.",
+        "Tham dự buổi hướng dẫn đăng ký tên miền quốc gia .id.vn (eKYC) và thiết kế hồ sơ năng lực số e-Portfolio 2026.",
       summaryEn:
-        "Attended the VNNIC .id.vn eKYC registration workshop and digital portfolio guidelines for Semester 226 graduation internship.",
+        "Attended the VNNIC .id.vn eKYC registration workshop and e-Portfolio 2026 digital identity design guidelines.",
       evidenceUrl: null,
       isPlaceholder: false,
       verifyStatus: "VERIFIED",
