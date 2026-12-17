@@ -93,48 +93,39 @@ export function DashboardClient({
   );
 
   useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      return;
-    }
+    if (typeof window === "undefined") return;
 
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    if (elements.length === 0) return;
-
-    const visibleRatios = new Map<string, number>();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          visibleRatios.set(
-            entry.target.id,
-            entry.isIntersecting ? entry.intersectionRatio : 0
-          );
+    let rafId = 0;
+    const updateActive = () => {
+      rafId = 0;
+      const offset = 160;
+      let current: string = SECTION_IDS[0];
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= offset) {
+          current = id;
         }
-
-        let topSection = "";
-        for (const id of SECTION_IDS) {
-          if ((visibleRatios.get(id) ?? 0) > 0) {
-            topSection = id;
-            break;
-          }
-        }
-        if (topSection) {
-          setActiveSection(topSection);
-        }
-      },
-      {
-        rootMargin: "-14% 0px -60% 0px",
-        threshold: [0, 0.1, 0.35],
       }
-    );
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
 
-    for (const el of elements) {
-      observer.observe(el);
-    }
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActive);
+      }
+    };
 
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const handleCopyEmail = async (email: string) => {
@@ -168,41 +159,51 @@ export function DashboardClient({
           borderColor: "var(--border-hairline)",
         }}
       >
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-1">
-            {quickNav.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  aria-current={isActive ? "location" : undefined}
-                  className="relative min-h-[44px] px-2.5 inline-flex items-center gap-1.5 text-xs whitespace-nowrap transition-colors shrink-0"
-                  style={{
-                    color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
-                    fontWeight: isActive ? 600 : 500,
-                  }}
-                >
-                  <span
-                    className="font-mono-tech text-[11px] font-semibold"
+        <div className="relative max-w-[1240px] mx-auto">
+          <div className="px-4 sm:px-6 pr-10 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-1">
+              {quickNav.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => setActiveSection(item.id)}
+                    aria-current={isActive ? "location" : undefined}
+                    className="relative min-h-[44px] px-2.5 inline-flex items-center gap-1.5 text-xs whitespace-nowrap transition-colors shrink-0"
                     style={{
-                      color: isActive ? "var(--accent-seal)" : "var(--ink-muted)",
+                      color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
+                      fontWeight: isActive ? 600 : 500,
                     }}
                   >
-                    {item.code}
-                  </span>
-                  <span>{item.label}</span>
-                  {isActive && (
                     <span
-                      aria-hidden="true"
-                      className="absolute bottom-0 left-2.5 right-2.5 h-[2px]"
-                      style={{ backgroundColor: "var(--accent-seal)" }}
-                    />
-                  )}
-                </a>
-              );
-            })}
+                      className="font-mono-tech text-[11px] font-semibold"
+                      style={{
+                        color: isActive ? "var(--accent-seal)" : "var(--ink-muted)",
+                      }}
+                    >
+                      {item.code}
+                    </span>
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-2.5 right-2.5 h-[2px]"
+                        style={{ backgroundColor: "var(--accent-seal)" }}
+                      />
+                    )}
+                  </a>
+                );
+              })}
+            </div>
           </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-0 bottom-0 w-10"
+            style={{
+              background: "linear-gradient(to left, var(--bg-canvas) 25%, transparent)",
+            }}
+          />
         </div>
       </nav>
 
@@ -273,6 +274,7 @@ export function DashboardClient({
                     <a
                       key={item.id}
                       href={`#${item.id}`}
+                      onClick={() => setActiveSection(item.id)}
                       aria-current={isActive ? "location" : undefined}
                       className="group relative flex items-center gap-2.5 pl-4 pr-2 py-2 text-xs transition-colors"
                       style={{
@@ -412,32 +414,38 @@ export function DashboardClient({
                 </p>
               </div>
 
-              {/* 4-Cell Swiss Hairline Specification Matrix */}
+              {/* 2x2 Swiss Hairline Specification Matrix (Zero Truncation) */}
               <div
                 aria-label={locale === "vi" ? "Thông số định danh số .id.vn" : ".id.vn digital identity specifications"}
-                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 rounded-lg border divide-y sm:divide-y-0 sm:divide-x overflow-hidden"
+                className="grid grid-cols-1 sm:grid-cols-2 rounded-lg border overflow-hidden"
                 style={{
                   backgroundColor: "var(--bg-surface)",
                   borderColor: "var(--border-hairline)",
                 }}
               >
-                <div className="p-4 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                <div
+                  className="p-4 space-y-1 border-b sm:border-r"
+                  style={{ borderColor: "var(--border-hairline)" }}
+                >
                   <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Tên miền quốc gia" : "National Domain"}
                   </p>
                   <p className="font-mono-tech text-xs font-semibold flex items-center gap-1.5" style={{ color: "var(--accent-seal)" }}>
                     <KeyFingerprintIcon className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{profile.domainName}</span>
+                    <span>{profile.domainName}</span>
                   </p>
                 </div>
 
-                <div className="p-4 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                <div
+                  className="p-4 space-y-1 border-b"
+                  style={{ borderColor: "var(--border-hairline)" }}
+                >
                   <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Định danh W3C" : "W3C Identifier"}
                   </p>
                   <a
                     href="/.well-known/did.json"
-                    className="block font-mono-tech text-xs font-medium truncate hover:underline underline-offset-4"
+                    className="block font-mono-tech text-xs font-medium break-all hover:underline underline-offset-4"
                     style={{ color: "var(--ink-primary)" }}
                     title={didWeb}
                   >
@@ -445,16 +453,19 @@ export function DashboardClient({
                   </a>
                 </div>
 
-                <div className="p-4 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                <div
+                  className="p-4 space-y-1 border-b sm:border-b-0 sm:border-r"
+                  style={{ borderColor: "var(--border-hairline)" }}
+                >
                   <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Chữ ký minh chứng" : "Cryptographic Proof"}
                   </p>
-                  <p className="font-mono-tech text-xs font-medium truncate" style={{ color: "var(--ink-primary)" }}>
+                  <p className="font-mono-tech text-xs font-medium break-all" style={{ color: "var(--ink-primary)" }}>
                     Ed25519 ({keyFragment})
                   </p>
                 </div>
 
-                <div className="p-4 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                <div className="p-4 space-y-1">
                   <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Toàn vẹn dữ liệu" : "Signed Records"}
                   </p>
@@ -487,42 +498,58 @@ export function DashboardClient({
                 </div>
               </div>
 
-              {/* Actions & Direct Contact Row */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <Link href="/cv" className="btn-primary">
-                    <DocumentIcon />
-                    <span>{locale === "vi" ? "Xem & In CV (A4)" : "Open & Print Resume"}</span>
-                  </Link>
-                  <Link href="/verify" className="btn-secondary">
-                    <ShieldSealIcon />
-                    <span>{locale === "vi" ? "Kiểm tra minh chứng" : "Verify Credentials"}</span>
-                  </Link>
-                  <Link href="/blueprint" className="btn-ghost text-xs">
-                    {locale === "vi" ? "Phác thảo Vòng 1" : "Round 1 Blueprint"}
-                  </Link>
-                </div>
+              {/* Mobile/Tablet Primary Actions (Hidden on lg+ since Left Sticky Rail carries them) */}
+              <div className="flex flex-wrap items-center gap-2.5 lg:hidden">
+                <Link href="/cv" className="btn-primary">
+                  <DocumentIcon />
+                  <span>{locale === "vi" ? "Xem & In CV (A4)" : "Open & Print Resume"}</span>
+                </Link>
+                <Link href="/verify" className="btn-secondary">
+                  <ShieldSealIcon />
+                  <span>{locale === "vi" ? "Kiểm tra minh chứng" : "Verify Credentials"}</span>
+                </Link>
+              </div>
 
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium" style={{ color: "var(--ink-secondary)" }}>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyEmail(profile.email)}
-                    className="min-h-[44px] sm:min-h-[36px] inline-flex items-center font-medium hover:underline underline-offset-4"
-                    style={{ color: copiedEmail ? "var(--accent-seal)" : "var(--ink-primary)" }}
-                  >
-                    {copiedEmail
-                      ? locale === "vi"
-                        ? "Đã sao chép email"
-                        : "Email copied"
-                      : profile.email}
-                  </button>
-                  <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
-                    GitHub
-                  </a>
-                  <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
-                    CV Số VNNIC
-                  </a>
-                </div>
+              {/* Clean Single-Row Contact & Reference Strip */}
+              <div
+                className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 border-t text-xs font-medium"
+                style={{ borderColor: "var(--border-hairline)", color: "var(--ink-secondary)" }}
+              >
+                <button
+                  type="button"
+                  onClick={() => handleCopyEmail(profile.email)}
+                  className="min-h-[44px] sm:min-h-[36px] inline-flex items-center font-medium whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+                  style={{ color: copiedEmail ? "var(--accent-seal)" : "var(--ink-primary)" }}
+                >
+                  {copiedEmail
+                    ? locale === "vi"
+                      ? "Đã sao chép email"
+                      : "Email copied"
+                    : profile.email}
+                </button>
+                <a
+                  href={profile.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="min-h-[36px] inline-flex items-center whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+                >
+                  GitHub
+                </a>
+                <a
+                  href={profile.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="min-h-[36px] inline-flex items-center whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+                >
+                  CV Số VNNIC
+                </a>
+                <Link
+                  href="/blueprint"
+                  className="min-h-[36px] inline-flex items-center whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+                  style={{ color: "var(--accent-seal)" }}
+                >
+                  {locale === "vi" ? "Phác thảo Vòng 1" : "Round 1 Blueprint"}
+                </Link>
               </div>
             </section>
 
@@ -764,7 +791,7 @@ export function DashboardClient({
                                   href={project.repoUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="font-semibold hover:underline underline-offset-4"
+                                  className="font-semibold underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
                                   style={{ color: "var(--ink-primary)" }}
                                 >
                                   {locale === "vi" ? "Mã nguồn GitHub" : "GitHub"}
@@ -775,8 +802,8 @@ export function DashboardClient({
                                   href={project.evidenceUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="font-semibold hover:underline underline-offset-4"
-                                  style={{ color: "var(--ink-primary)" }}
+                                  className="font-semibold underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+                                  style={{ color: "var(--accent-seal)" }}
                                 >
                                   {locale === "vi" ? "Minh chứng trực tiếp" : "Live deployment"}
                                 </a>
@@ -843,7 +870,7 @@ export function DashboardClient({
                                     </span>{" "}
                                     / {project.period}
                                   </p>
-                                  <h3 className="text-lg font-bold leading-snug tracking-tight" style={{ color: "var(--ink-primary)" }}>
+                                  <h3 className="text-[17px] font-bold leading-snug tracking-tight md:min-h-[3rem]" style={{ color: "var(--ink-primary)" }}>
                                     {locale === "vi" ? project.titleVi : project.titleEn}
                                   </h3>
                                 </div>

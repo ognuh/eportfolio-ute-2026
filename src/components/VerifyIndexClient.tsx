@@ -57,11 +57,11 @@ export function VerifyIndexClient({
 
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      <header className="space-y-2 max-w-3xl">
-        <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+      <header className="space-y-2.5 max-w-4xl">
+        <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
           Cổng xác thực mật mã học (W3C Verifiable Credentials & did:web)
         </p>
-        <h1 className="heading-hero" style={{ color: "var(--ink-primary)" }}>
+        <h1 className="heading-hero text-balance" style={{ color: "var(--ink-primary)" }}>
           Kiểm tra tính toàn vẹn minh chứng
         </h1>
         <p className="text-sm" style={{ color: "var(--ink-secondary)" }}>
@@ -115,16 +115,35 @@ export function VerifyIndexClient({
           <p className="text-xs" style={{ color: "var(--ink-secondary)" }}>
             Tệp được tính băm hoàn toàn cục bộ trên trình duyệt bằng Web Crypto API, không tải lên máy chủ.
           </p>
-          <div className="space-y-1.5">
-            <label htmlFor="sha256-file-input" className="block text-sm font-medium" style={{ color: "var(--ink-secondary)" }}>
+          <div className="space-y-2">
+            <span className="block text-sm font-medium" style={{ color: "var(--ink-secondary)" }}>
               Chọn tệp cần kiểm tra toàn vẹn
-            </label>
+            </span>
             <input
               id="sha256-file-input"
               type="file"
               onChange={handleFileCheck}
-              className="input-field text-xs"
+              className="sr-only"
             />
+            <label
+              htmlFor="sha256-file-input"
+              className="min-h-[44px] w-full px-3.5 py-2.5 rounded-lg border border-dashed flex items-center justify-between gap-3 text-xs transition-colors hover:bg-[var(--bg-subtle)]"
+              style={{
+                backgroundColor: "var(--bg-canvas)",
+                borderColor: "var(--border-control)",
+                color: "var(--ink-primary)",
+              }}
+            >
+              <span className="truncate font-medium">
+                {fileName || "Chọn tệp PDF hoặc ảnh từ máy để tính mã băm..."}
+              </span>
+              <span
+                className="font-mono-tech text-[11px] font-semibold shrink-0"
+                style={{ color: "var(--accent-seal)" }}
+              >
+                Chọn tệp
+              </span>
+            </label>
           </div>
           {hashComputing && (
             <p className="text-xs" style={{ color: "var(--ink-muted)" }}>

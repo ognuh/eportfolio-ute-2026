@@ -135,13 +135,13 @@ export function DigitalCompetencySection({
                 </span>
               </div>
 
-              <div className="w-full h-[270px] sm:h-[290px]" aria-label="Biểu đồ Radar 6 miền năng lực số">
+              <div className="w-full h-[235px] sm:h-[245px]" aria-label="Biểu đồ Radar 6 miền năng lực số">
                 <ResponsiveContainer width="100%" height="100%" debounce={40}>
                   <RadarChart
                     cx="50%"
                     cy="50%"
-                    outerRadius="58%"
-                    margin={{ top: 12, right: 44, bottom: 12, left: 44 }}
+                    outerRadius="60%"
+                    margin={{ top: 8, right: 44, bottom: 8, left: 44 }}
                     data={chartData}
                   >
                     <PolarGrid stroke={gridStroke} strokeDasharray="3 3" />
