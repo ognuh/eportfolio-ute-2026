@@ -364,7 +364,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               Kiểm tra trực tiếp cơ chế xác thực ngay bây giờ
             </p>
             <p style={{ color: "var(--ink-secondary)" }}>
-              Mở Cổng xác thực để xem chữ ký số Ed25519 thật trên các bản ghi mẫu và kiểm tra băm SHA-256 tệp PDF trực tiếp trên trình duyệt.
+              Mở Cổng xác thực để xem chữ ký số Ed25519 thật trên các bản ghi minh chứng và kiểm tra băm SHA-256 tệp PDF trực tiếp trên trình duyệt.
             </p>
           </div>
         </div>

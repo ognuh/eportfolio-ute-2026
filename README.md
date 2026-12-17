@@ -5,7 +5,7 @@
 ## 1. Giới thiệu sản phẩm
 - **Thí sinh:** Phạm Nguyễn Hưng (MSSV: `26115053126321`, Lớp `26T3`, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật, ĐH Đà Nẵng)
 - **Bảng thi:** Bảng A (Tự phát triển Full-stack, thi cá nhân)
-- **Định hướng chuyên môn:** An toàn thông tin (Information Security)
+- **Định hướng chuyên môn:** Phát triển An toàn thông tin
 - **Tên miền public (.id.vn):** `https://phamhung08.id.vn` *(đã xác thực eKYC tại Tino / VNNIC và gắn HTTPS trên Vercel)*
 - **Link Video thuyết minh (Vòng 2):** *(cập nhật trước hạn nộp Vòng 2 ngày 25/01/2027)*
 - **Các tính năng trọng tâm:**
