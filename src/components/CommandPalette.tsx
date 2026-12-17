@@ -280,7 +280,7 @@ export function CommandPalette({
                   )}
                   <div className="min-w-0 flex items-center gap-2.5 pl-1">
                     <span
-                      className="font-mono-tech text-[10px] uppercase tracking-wider shrink-0"
+                      className="label-eyebrow text-[10px] shrink-0"
                       style={{ color: isSelected ? "var(--accent-seal)" : "var(--ink-muted)" }}
                     >
                       {item.group}
@@ -305,15 +305,20 @@ export function CommandPalette({
         </div>
 
         <div
-          className="px-4 py-2 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech"
+          className="px-4 py-2 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-hairline)",
             color: "var(--ink-muted)",
           }}
         >
-          <span>Up/Down: {isEn ? "Navigate" : "Di chuyển"}</span>
-          <span>Enter: {isEn ? "Open" : "Chọn"} | Esc: {isEn ? "Close" : "Đóng"}</span>
+          <span>
+            <span className="font-mono-tech">Up/Down</span>: {isEn ? "Navigate" : "Di chuyển"}
+          </span>
+          <span>
+            <span className="font-mono-tech">Enter</span>: {isEn ? "Open" : "Chọn"} |{" "}
+            <span className="font-mono-tech">Esc</span>: {isEn ? "Close" : "Đóng"}
+          </span>
         </div>
       </div>
     </div>

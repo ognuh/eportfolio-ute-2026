@@ -49,7 +49,7 @@ export default async function PostDetailPage({
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="font-mono-tech text-[11px] font-medium"
+              className="text-[11px] font-medium"
               style={{ color: "var(--accent-seal)" }}
             >
               #{tag}

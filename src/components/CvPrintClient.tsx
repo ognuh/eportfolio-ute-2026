@@ -99,7 +99,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="space-y-0.5 min-w-0">
-            <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--accent-seal)" }}>
+            <p className="label-eyebrow text-[10px]" style={{ color: "var(--accent-seal)" }}>
               {isEn ? "A4 Print Studio" : "Trình xuất bản CV chuẩn A4"}
             </p>
             <h1 className="text-sm sm:text-base font-bold tracking-tight" style={{ color: "var(--ink-primary)" }}>
@@ -181,7 +181,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
 
           <div className="flex flex-wrap items-center gap-4">
             <span
-              className="hidden md:inline font-mono-tech text-[11px]"
+              className="hidden md:inline text-[11px] font-medium tabular-nums"
               style={{ color: "var(--ink-muted)" }}
             >
               {isEn ? "A4 (210x297mm) | Bilingual" : "Khổ A4 (210x297mm) | Song ngữ VI/EN"}
@@ -216,8 +216,8 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
                 className="border-[#e5e7eb] bg-[#f7f8fa] text-[#0f1419]"
               />
               <div className="space-y-1.5 min-w-0">
-                <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#0f4c81] font-semibold">
-                  {profile.domainName} / {profile.location}
+                <p className="label-eyebrow text-[#0f4c81]">
+                  <span className="font-mono-tech">{profile.domainName}</span> / {profile.location}
                 </p>
                 <h2 className="text-[26px] sm:text-[34px] font-bold tracking-tight text-[#0f1419] leading-tight">
                   {profile.fullName}
@@ -255,7 +255,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
 
           {/* Summary */}
           <section className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
-            <h3 className="sm:col-span-3 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#525c6a] pt-0.5">
+            <h3 className="sm:col-span-3 label-eyebrow text-[#525c6a] pt-0.5">
               {isEn ? "Profile" : "Tóm tắt"}
             </h3>
             <div className="sm:col-span-9 space-y-2 text-[13px] leading-relaxed text-[#262b30]">
@@ -271,7 +271,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
 
           {/* Education (M2) */}
           <section className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 pt-5 border-t border-[#e5e7eb]">
-            <h3 className="sm:col-span-3 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#525c6a] pt-0.5">
+            <h3 className="sm:col-span-3 label-eyebrow text-[#525c6a] pt-0.5">
               {isEn ? "Education" : "Học vấn"}
             </h3>
             <div className="sm:col-span-9 space-y-3">
@@ -294,7 +294,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
 
           {/* Projects (M4) */}
           <section className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 pt-5 border-t border-[#e5e7eb]">
-            <h3 className="sm:col-span-3 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#525c6a] pt-0.5">
+            <h3 className="sm:col-span-3 label-eyebrow text-[#525c6a] pt-0.5">
               {isEn ? "Selected Work" : "Dự án thực tế"}
             </h3>
             <div className="sm:col-span-9 space-y-5">
@@ -327,7 +327,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
 
           {/* Skills / Digital Domains (M3) */}
           <section className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 pt-5 border-t border-[#e5e7eb]">
-            <h3 className="sm:col-span-3 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#525c6a] pt-0.5">
+            <h3 className="sm:col-span-3 label-eyebrow text-[#525c6a] pt-0.5">
               {isEn ? "Competency" : "Năng lực số"}
             </h3>
             <div className="sm:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs">
@@ -351,7 +351,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
 
           {/* Credentials & Activities (M5 + M6) */}
           <section className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 pt-5 border-t border-[#e5e7eb]">
-            <h3 className="sm:col-span-3 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-[#525c6a] pt-0.5">
+            <h3 className="sm:col-span-3 label-eyebrow text-[#525c6a] pt-0.5">
               {isEn ? "Identity & Activities" : "Chứng thực & Hoạt động"}
             </h3>
             <div className="sm:col-span-9 space-y-2 text-xs text-[#374151]">
@@ -532,7 +532,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
             </div>
 
             <div className="space-y-1.5 text-[11px] text-[#374151]">
-              <p className="font-mono-tech text-[#525c6a] uppercase tracking-wider text-[10px] font-semibold">
+              <p className="label-eyebrow text-[#525c6a] text-[10px]">
                 {isEn ? "Contact & Identity" : "Liên hệ & Định danh"}
               </p>
               <p className="font-mono-tech font-medium text-[#0f1419] break-all">{profile.domainName}</p>
@@ -558,7 +558,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
             )}
 
             <div className="space-y-3 pt-4 border-t border-[#dbe1ea]">
-              <p className="font-mono-tech text-[#525c6a] uppercase tracking-wider text-[10px] font-semibold">
+              <p className="label-eyebrow text-[#525c6a] text-[10px]">
                 {isEn ? "6 Digital Domains (TT 02/2025)" : "6 Miền Năng Lực Số"}
               </p>
               <div className="space-y-2.5">
@@ -580,7 +580,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
             </div>
 
             <div className="space-y-2 pt-4 border-t border-[#dbe1ea] text-[11px]">
-              <p className="font-mono-tech text-[#525c6a] uppercase tracking-wider text-[10px] font-semibold">
+              <p className="label-eyebrow text-[#525c6a] text-[10px]">
                 {isEn ? "Education" : "Học vấn (M2)"}
               </p>
               {snapshot.educations.map((e) => (
@@ -596,7 +596,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
           {/* Clean Light Right Column */}
           <div className="md:col-span-8 p-6 sm:p-8 space-y-6 bg-white text-[#0f1419]">
             <section className="space-y-2">
-              <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0f4c81] border-b border-[#e5e7eb] pb-1">
+              <h3 className="label-eyebrow font-bold text-[#0f4c81] border-b border-[#e5e7eb] pb-1">
                 {isEn ? "Executive Profile" : "Hồ sơ tóm tắt"}
               </h3>
               <p className="text-xs leading-relaxed text-[#262b30]">
@@ -609,7 +609,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
             </section>
 
             <section className="space-y-3.5">
-              <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0f4c81] border-b border-[#e5e7eb] pb-1">
+              <h3 className="label-eyebrow font-bold text-[#0f4c81] border-b border-[#e5e7eb] pb-1">
                 {isEn ? "Selected Engineering Work (M4)" : "Dự án thực tế (M4)"}
               </h3>
               {snapshot.projects.map((p) => (
@@ -636,7 +636,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
             </section>
 
             <section className="space-y-2.5">
-              <h3 className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0f4c81] border-b border-[#e5e7eb] pb-1">
+              <h3 className="label-eyebrow font-bold text-[#0f4c81] border-b border-[#e5e7eb] pb-1">
                 {isEn ? "Verified Identity & Activities (M5/M6)" : "Định danh & Hoạt động (M5/M6)"}
               </h3>
               <div className="space-y-2.5 text-xs text-[#374151]">

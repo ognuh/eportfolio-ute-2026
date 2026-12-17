@@ -64,10 +64,11 @@ export function ProjectArchitectureVisual({
         >
           <div className="min-w-0 space-y-1">
             <p
-              className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider"
+              className="label-eyebrow text-[10px]"
               style={{ color: "var(--accent-seal)" }}
             >
-              01 / {isVi ? "Định danh .id.vn" : "Domain Anchor"}
+              <span className="font-mono-tech">01</span> /{" "}
+              {isVi ? "Định danh .id.vn" : "Domain Anchor"}
             </p>
             <p
               className="font-mono-tech text-xs font-semibold truncate"
@@ -90,10 +91,11 @@ export function ProjectArchitectureVisual({
         >
           <div className="min-w-0 space-y-1">
             <p
-              className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider"
+              className="label-eyebrow text-[10px]"
               style={{ color: "var(--accent-seal)" }}
             >
-              02 / {isVi ? "Khóa công khai" : "Public Key Doc"}
+              <span className="font-mono-tech">02</span> /{" "}
+              {isVi ? "Khóa công khai" : "Public Key Doc"}
             </p>
             <p
               className="font-mono-tech text-xs font-semibold truncate"
@@ -118,10 +120,11 @@ export function ProjectArchitectureVisual({
           style={{ borderColor: "var(--border-hairline)" }}
         >
           <p
-            className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider"
+            className="label-eyebrow text-[10px]"
             style={{ color: "var(--accent-seal)" }}
           >
-            03 / {isVi ? "Đối chiếu toàn vẹn" : "Integrity Check"}
+            <span className="font-mono-tech">03</span> /{" "}
+            {isVi ? "Đối chiếu toàn vẹn" : "Integrity Check"}
           </p>
           <p
             className="font-mono-tech text-xs font-semibold truncate"
@@ -225,7 +228,7 @@ export function ProjectArchitectureVisual({
                 {node.title}
               </p>
               <p
-                className="font-mono-tech text-[10px] leading-tight"
+                className="text-[10px] font-medium tabular-nums leading-tight"
                 style={{ color: "var(--ink-muted)" }}
               >
                 {node.sub}

@@ -119,8 +119,8 @@ export function QrModal({
           )}
 
           <div className="w-full space-y-1 text-xs">
-            <p className="font-mono-tech break-all" style={{ color: "var(--ink-secondary)" }}>
-              Mã: {verifyCode}
+            <p className="break-all" style={{ color: "var(--ink-secondary)" }}>
+              Mã: <span className="font-mono-tech font-semibold">{verifyCode}</span>
             </p>
             {payloadHash && (
               <p className="font-mono-tech break-all" style={{ color: "var(--ink-muted)" }}>

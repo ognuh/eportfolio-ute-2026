@@ -137,8 +137,9 @@ export function DigitalCompetencySection({
         style={{ borderColor: "var(--border-hairline)" }}
       >
         <div className="space-y-1">
-          <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-            M3 / {locale === "vi" ? "Kỹ năng và năng lực số" : "Skills and digital competency"}
+          <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+            <span className="font-mono-tech">M3</span> /{" "}
+            {locale === "vi" ? "Kỹ năng và năng lực số" : "Skills and digital competency"}
           </p>
           <h2 id="m3-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
             {locale === "vi"
@@ -147,7 +148,7 @@ export function DigitalCompetencySection({
           </h2>
         </div>
         <span
-          className="font-mono-tech text-xs shrink-0 whitespace-nowrap"
+          className="text-xs font-medium tabular-nums shrink-0 whitespace-nowrap"
           style={{ color: "var(--ink-muted)" }}
         >
           {locale === "vi" ? "Thang 8 bậc" : "8-level scale"}
@@ -176,11 +177,11 @@ export function DigitalCompetencySection({
                   {locale === "vi" ? "Biểu đồ phân bố năng lực" : "Competency profile"}
                 </span>
                 <span
-                  className="font-mono-tech tabular-nums font-semibold"
+                  className="tabular-nums font-semibold"
                   style={{ color: "var(--accent-seal)" }}
                 >
                   {locale === "vi" ? `Miền ${selectedDomain}` : `D${selectedDomain}`}:{" "}
-                  {activeDomainScore}/8
+                  <span className="font-mono-tech">{activeDomainScore}/8</span>
                 </span>
               </div>
 
@@ -265,7 +266,7 @@ export function DigitalCompetencySection({
                   }}
                 >
                   <p
-                    className="font-mono-tech text-[10px] uppercase tracking-wider truncate"
+                    className="label-eyebrow text-[10px] truncate"
                     style={{ color: "var(--ink-muted)" }}
                   >
                     {locale === "vi" ? "Nổi bật nhất" : "Peak domain"}
@@ -285,16 +286,17 @@ export function DigitalCompetencySection({
                   }}
                 >
                   <p
-                    className="font-mono-tech text-[10px] uppercase tracking-wider"
+                    className="label-eyebrow text-[10px]"
                     style={{ color: "var(--ink-muted)" }}
                   >
                     {locale === "vi" ? "Nâng cao (>= 6)" : "Advanced (>= 6)"}
                   </p>
                   <p
-                    className="font-mono-tech tabular-nums text-xs font-semibold"
+                    className="tabular-nums text-xs font-semibold"
                     style={{ color: "var(--ink-primary)" }}
                   >
-                    {advancedDomainCount}/6 {locale === "vi" ? "miền NLS" : "domains"}
+                    <span className="font-mono-tech">{advancedDomainCount}/6</span>{" "}
+                    {locale === "vi" ? "miền NLS" : "domains"}
                   </p>
                 </div>
               </div>
@@ -382,8 +384,9 @@ export function DigitalCompetencySection({
                           <span className="text-sm font-semibold" style={{ color: "var(--ink-primary)" }}>
                             {sk.name}
                           </span>
-                          <span className="font-mono-tech tabular-nums text-xs font-semibold shrink-0" style={{ color: "var(--accent-seal)" }}>
-                            {sk.levelLabel} ({sk.proficiency}/8)
+                          <span className="tabular-nums text-xs font-semibold shrink-0" style={{ color: "var(--accent-seal)" }}>
+                            {sk.levelLabel}{" "}
+                            <span className="font-mono-tech">({sk.proficiency}/8)</span>
                           </span>
                         </div>
                         <div
@@ -424,7 +427,7 @@ export function DigitalCompetencySection({
                     className="pt-3 border-t space-y-1.5"
                     style={{ borderColor: "var(--border-hairline)" }}
                   >
-                    <span className="block font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                    <span className="block label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                       {locale === "vi" ? "Minh chứng từ dự án" : "Linked projects"}
                     </span>
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">

@@ -151,13 +151,13 @@ export function VerifyDetailClient({
             <dd className="font-semibold" style={{ color: hashMatches ? "var(--accent-seal)" : "var(--alert-crimson)" }}>
               {hashMatches ? "KHỚP (Nguyên vẹn)" : "KHÔNG KHỚP (Đã thay đổi)"}
             </dd>
-            <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+            <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
               <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Đã ký:</span>{" "}
-              {verification.payloadHash}
+              <span className="font-mono-tech">{verification.payloadHash}</span>
             </dd>
-            <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+            <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
               <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Hiện tại:</span>{" "}
-              {recomputedHash}
+              <span className="font-mono-tech">{recomputedHash}</span>
             </dd>
           </div>
 
@@ -168,15 +168,22 @@ export function VerifyDetailClient({
             <dd className="font-semibold" style={{ color: signatureValid ? "var(--accent-seal)" : "var(--ink-muted)" }}>
               {signatureValid ? "HỢP LỆ (Ed25519 Verified)" : "Chưa có chữ ký hợp lệ"}
             </dd>
-            <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              Người ký: {verification.verifierName || "Chưa ký"}
+            <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Người ký:</span>{" "}
+              {verification.verifierName || "Chưa ký"}
             </dd>
-            <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              Thời điểm: {verification.verifiedAt || "Chưa có"}
+            <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Thời điểm:</span>{" "}
+              {verification.verifiedAt ? (
+                <span className="font-mono-tech">{verification.verifiedAt}</span>
+              ) : (
+                "Chưa có"
+              )}
             </dd>
             {verification.publicKeyId && (
-              <dd className="font-mono-tech text-[11px] break-all leading-relaxed" style={{ color: "var(--accent-seal)" }}>
-                Khóa: {verification.publicKeyId}
+              <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--accent-seal)" }}>
+                <span className="font-semibold">Khóa:</span>{" "}
+                <span className="font-mono-tech">{verification.publicKeyId}</span>
               </dd>
             )}
           </div>

@@ -134,10 +134,10 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-2 max-w-3xl">
             <p
-              className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em]"
+              className="label-eyebrow tracking-[0.12em]"
               style={{ color: "var(--accent-seal)" }}
             >
-              ROUND 1 BLUEPRINT (K3) / HỒ SƠ SƠ TUYỂN
+              <span className="font-mono-tech">ROUND 1 BLUEPRINT (K3)</span> / HỒ SƠ SƠ TUYỂN
             </p>
             <h1
               className="text-2xl sm:text-[2rem] font-bold tracking-tight leading-[1.2] text-balance"
@@ -180,7 +180,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             style={{ borderColor: "var(--border-hairline)" }}
           >
             <dt
-              className="font-mono-tech text-[10px] uppercase tracking-[0.08em]"
+              className="label-eyebrow text-[10px]"
               style={{ color: "var(--ink-muted)" }}
             >
               Thí sinh (Bảng A)
@@ -192,10 +192,11 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               Phạm Nguyễn Hưng
             </dd>
             <dd
-              className="font-mono-tech text-[11px] truncate"
+              className="text-[11px] tabular-nums truncate"
               style={{ color: "var(--ink-secondary)" }}
             >
-              MSSV 26115053126321 | Lớp 26T3
+              MSSV <span className="font-mono-tech">26115053126321</span> | Lớp{" "}
+              <span className="font-mono-tech">26T3</span>
             </dd>
           </div>
 
@@ -204,7 +205,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             style={{ borderColor: "var(--border-hairline)" }}
           >
             <dt
-              className="font-mono-tech text-[10px] uppercase tracking-[0.08em]"
+              className="label-eyebrow text-[10px]"
               style={{ color: "var(--ink-muted)" }}
             >
               Định hướng
@@ -216,10 +217,10 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               Phát triển An toàn thông tin
             </dd>
             <dd
-              className="font-mono-tech text-[11px] truncate"
+              className="text-[11px] tabular-nums truncate"
               style={{ color: "var(--ink-secondary)" }}
             >
-              ĐH SPKT Đà Nẵng (K26)
+              ĐH SPKT Đà Nẵng (<span className="font-mono-tech">K26</span>)
             </dd>
           </div>
 
@@ -228,7 +229,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             style={{ borderColor: "var(--border-hairline)" }}
           >
             <dt
-              className="font-mono-tech text-[10px] uppercase tracking-[0.08em]"
+              className="label-eyebrow text-[10px]"
               style={{ color: "var(--ink-muted)" }}
             >
               Tên miền .id.vn
@@ -252,7 +253,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             style={{ borderColor: "var(--border-hairline)" }}
           >
             <dt
-              className="font-mono-tech text-[10px] uppercase tracking-[0.08em]"
+              className="label-eyebrow text-[10px]"
               style={{ color: "var(--ink-muted)" }}
             >
               Định danh W3C
@@ -315,7 +316,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
           })}
         </div>
         <span
-          className="font-mono-tech text-[11px]"
+          className="text-[11px] font-medium tabular-nums"
           style={{ color: "var(--ink-muted)" }}
         >
           Khi in PDF tự động xuất đủ cả 3 lớp kiến trúc
@@ -333,10 +334,10 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             1. Kiến trúc tuyến đường (Sitemap) và Bố cục 2 cột M1 đến M7
           </h2>
           <span
-            className="font-mono-tech text-[11px]"
+            className="text-[11px] font-medium tabular-nums"
             style={{ color: "var(--ink-muted)" }}
           >
-            7 tuyến đường chính | Khung 1240px
+            7 tuyến đường chính | Khung <span className="font-mono-tech">1240px</span>
           </span>
         </div>
 
@@ -356,7 +357,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               }}
             >
               <span
-                className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.08em]"
+                className="label-eyebrow"
                 style={{ color: "var(--ink-secondary)" }}
               >
                 Sổ cái tuyến đường
@@ -417,16 +418,16 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
-                className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.08em]"
+                className="label-eyebrow"
                 style={{ color: "var(--ink-secondary)" }}
               >
                 Sơ đồ khung giao diện (Wireframe)
               </span>
               <span
-                className="font-mono-tech text-[11px]"
+                className="text-[11px] font-medium tabular-nums"
                 style={{ color: "var(--ink-muted)" }}
               >
-                Desktop 1240px / Mobile 1 cột
+                Desktop <span className="font-mono-tech">1240px</span> / Mobile 1 cột
               </span>
             </div>
 
@@ -451,14 +452,14 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                   {domainName}
                 </span>
                 <div
-                  className="font-mono-tech text-[10px] hidden sm:flex items-center gap-3 shrink-0"
+                  className="text-[10px] font-medium hidden sm:flex items-center gap-3 shrink-0"
                   style={{ color: "var(--ink-muted)" }}
                 >
                   <span>Hồ sơ</span>
                   <span>Phác thảo</span>
                   <span>Xác thực</span>
                   <span>In CV</span>
-                  <span>Ctrl+K</span>
+                  <span className="font-mono-tech">Ctrl+K</span>
                 </div>
               </div>
 
@@ -497,7 +498,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                     </div>
                   </div>
                   <div
-                    className="space-y-1 pt-2 border-t font-mono-tech text-[10px]"
+                    className="space-y-1 pt-2 border-t text-[10px] font-medium tabular-nums"
                     style={{
                       borderColor: "var(--border-hairline)",
                       color: "var(--ink-secondary)",
@@ -629,13 +630,13 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             >
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className="font-mono-tech text-xs font-bold px-2 py-0.5 rounded"
+                  className="text-xs font-bold px-2 py-0.5 rounded tabular-nums"
                   style={{
                     backgroundColor: "var(--bg-seal)",
                     color: "var(--accent-seal)",
                   }}
                 >
-                  Bước {item.step}
+                  Bước <span className="font-mono-tech">{item.step}</span>
                 </span>
                 {idx < PIPELINE_STEPS.length - 1 && (
                   <svg
@@ -664,7 +665,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                 {item.title}
               </h3>
               <p
-                className="font-mono-tech text-[11px]"
+                className="text-[11px] font-medium"
                 style={{ color: "var(--accent-seal)" }}
               >
                 {item.actor}
@@ -713,23 +714,23 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               }}
             >
               <span
-                className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.08em]"
+                className="label-eyebrow"
                 style={{ color: "var(--ink-secondary)" }}
               >
                 Lược đồ PostgreSQL (prisma/schema.prisma)
               </span>
               <span
-                className="font-mono-tech text-[10px]"
+                className="text-[10px] font-medium tabular-nums"
                 style={{ color: "var(--ink-muted)" }}
               >
-                11 bảng
+                <span className="font-mono-tech">11</span> bảng
               </span>
             </div>
 
             <div className="p-4 space-y-4">
               <div className="space-y-2">
                 <p
-                  className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.08em]"
+                  className="label-eyebrow text-[10px]"
                   style={{ color: "var(--accent-seal)" }}
                 >
                   Hồ sơ M1 đến M7 (7 thực thể)
@@ -763,7 +764,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
 
               <div className="space-y-2">
                 <p
-                  className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.08em]"
+                  className="label-eyebrow text-[10px]"
                   style={{ color: "var(--accent-seal)" }}
                 >
                   RBAC, Mật mã & Bảo mật (4 thực thể)
@@ -812,7 +813,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               }}
             >
               <span
-                className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.08em]"
+                className="label-eyebrow"
                 style={{ color: "var(--ink-secondary)" }}
               >
                 Hạ tầng triển khai và Kỷ luật bảo mật
@@ -836,7 +837,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                   style={{ borderColor: "var(--border-hairline)" }}
                 >
                   <div
-                    className="font-mono-tech text-xs font-semibold"
+                    className="text-xs font-semibold"
                     style={{ color: "var(--ink-primary)" }}
                   >
                     {row.key}

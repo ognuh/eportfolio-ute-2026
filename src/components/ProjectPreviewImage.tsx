@@ -175,7 +175,7 @@ export function ProjectPreviewImage({
           </div>
         ) : (
           <span
-            className="font-mono-tech text-[11px] font-medium px-2 py-1 rounded border truncate"
+            className="text-[11px] font-semibold px-2.5 py-1 rounded border truncate"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-hairline)",
@@ -189,7 +189,7 @@ export function ProjectPreviewImage({
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
-          className="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded border transition-colors hover:bg-[var(--bg-subtle)] shrink-0"
+          className="text-[11px] font-semibold px-2.5 py-1 rounded border transition-colors hover:bg-[var(--bg-subtle)] shrink-0"
           style={{
             borderColor: "var(--border-hairline)",
             color: "var(--ink-secondary)",

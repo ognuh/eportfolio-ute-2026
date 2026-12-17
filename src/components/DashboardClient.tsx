@@ -329,8 +329,9 @@ export function DashboardClient({
                   <p>
                     {profile.faculty}, {profile.university}
                   </p>
-                  <p className="font-mono-tech text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                    {locale === "vi" ? `Lớp ${profile.className}` : `Class ${profile.className}`} / MSSV {profile.studentId}
+                  <p className="text-[11px] tabular-nums" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? `Lớp ${profile.className}` : `Class ${profile.className}`} / MSSV{" "}
+                    <span className="font-mono-tech">{profile.studentId}</span>
                   </p>
                 </div>
               </div>
@@ -339,7 +340,7 @@ export function DashboardClient({
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-[11px] pl-4 pr-2">
                   <span
-                    className="font-mono-tech uppercase tracking-wider font-semibold"
+                    className="label-eyebrow"
                     style={{ color: "var(--ink-muted)" }}
                   >
                     {locale === "vi" ? "Mục lục hồ sơ" : "Dossier Index"}
@@ -477,7 +478,7 @@ export function DashboardClient({
                 <button
                   type="button"
                   onClick={handleCopyDid}
-                  className="font-mono-tech font-medium hover:underline underline-offset-4 whitespace-nowrap"
+                  className="font-medium hover:underline underline-offset-4 whitespace-nowrap"
                   style={{ color: "var(--ink-muted)" }}
                 >
                   {locale === "vi" ? "Chép DID" : "DID"}
@@ -506,10 +507,11 @@ export function DashboardClient({
                 />
                 <div className="space-y-2.5 min-w-0">
                   <p
-                    className="font-mono-tech text-xs font-semibold tracking-tight"
+                    className="text-xs font-semibold tracking-tight"
                     style={{ color: "var(--accent-seal)" }}
                   >
-                    M1 / {locale === "vi" ? "Định danh số & Hồ sơ mở đầu" : "Digital Identity & Overview"}
+                    <span className="font-mono-tech">M1</span> /{" "}
+                    {locale === "vi" ? "Định danh số & Hồ sơ mở đầu" : "Digital Identity & Overview"}
                   </p>
                   <h1 id="m1-heading" className="stagger-2 heading-hero" style={{ color: "var(--ink-primary)" }}>
                     {profile.fullName}
@@ -536,7 +538,7 @@ export function DashboardClient({
                   className="p-4 space-y-1 border-b sm:border-r"
                   style={{ borderColor: "var(--border-hairline)" }}
                 >
-                  <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                  <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Tên miền quốc gia" : "National Domain"}
                   </p>
                   <p className="font-mono-tech text-xs font-semibold flex items-center gap-1.5" style={{ color: "var(--accent-seal)" }}>
@@ -549,7 +551,7 @@ export function DashboardClient({
                   className="p-4 space-y-1 border-b"
                   style={{ borderColor: "var(--border-hairline)" }}
                 >
-                  <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                  <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Định danh W3C" : "W3C Identifier"}
                   </p>
                   <a
@@ -566,7 +568,7 @@ export function DashboardClient({
                   className="p-4 space-y-1 border-b sm:border-b-0 sm:border-r"
                   style={{ borderColor: "var(--border-hairline)" }}
                 >
-                  <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                  <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Chữ ký minh chứng" : "Cryptographic Proof"}
                   </p>
                   <p className="font-mono-tech text-xs font-medium break-all" style={{ color: "var(--ink-primary)" }}>
@@ -575,11 +577,14 @@ export function DashboardClient({
                 </div>
 
                 <div className="p-4 space-y-1">
-                  <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                  <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Toàn vẹn dữ liệu" : "Signed Records"}
                   </p>
-                  <p className="font-mono-tech tabular-nums text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                    {verifiedCount}/{verifications.length} {locale === "vi" ? "minh chứng đã ký" : "verified items"}
+                  <p className="tabular-nums text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    <span className="font-mono-tech">
+                      {verifiedCount}/{verifications.length}
+                    </span>{" "}
+                    {locale === "vi" ? "minh chứng đã ký" : "verified items"}
                   </p>
                 </div>
               </div>
@@ -590,7 +595,7 @@ export function DashboardClient({
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="md:col-span-7 space-y-2">
-                  <h2 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                  <h2 className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Tóm tắt bản thân" : "Profile Summary"}
                   </h2>
                   <p className="text-sm sm:text-[15px] leading-relaxed max-w-[66ch]" style={{ color: "var(--ink-primary)" }}>
@@ -598,7 +603,7 @@ export function DashboardClient({
                   </p>
                 </div>
                 <div className="md:col-span-5 space-y-2">
-                  <h2 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                  <h2 className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Định hướng nghề nghiệp" : "Career Objective"}
                   </h2>
                   <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
@@ -669,15 +674,16 @@ export function DashboardClient({
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="space-y-1">
-                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                    M2 / {locale === "vi" ? "Học vấn" : "Education"}
+                  <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    <span className="font-mono-tech">M2</span> / {locale === "vi" ? "Học vấn" : "Education"}
                   </p>
                   <h2 id="m2-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
                     {locale === "vi" ? "Quá trình đào tạo và học phần tiêu biểu" : "Academic timeline and coursework"}
                   </h2>
                 </div>
-                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
-                  {snapshot.educations.length} {locale === "vi" ? "bậc đào tạo" : "entries"}
+                <span className="text-xs font-medium tabular-nums shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  <span className="font-mono-tech">{snapshot.educations.length}</span>{" "}
+                  {locale === "vi" ? "bậc đào tạo" : "entries"}
                 </span>
               </div>
 
@@ -748,8 +754,9 @@ export function DashboardClient({
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="space-y-1">
-                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                    M4 / {locale === "vi" ? "Dự án và sản phẩm" : "Projects and products"}
+                  <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    <span className="font-mono-tech">M4</span> /{" "}
+                    {locale === "vi" ? "Dự án và sản phẩm" : "Projects and products"}
                   </p>
                   <h2 id="m4-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
                     {locale === "vi"
@@ -757,8 +764,9 @@ export function DashboardClient({
                       : "Technical projects and verifiable evidence"}
                   </h2>
                 </div>
-                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
-                  {snapshot.projects.length} {locale === "vi" ? "dự án" : "projects"}
+                <span className="text-xs font-medium tabular-nums shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  <span className="font-mono-tech">{snapshot.projects.length}</span>{" "}
+                  {locale === "vi" ? "dự án" : "projects"}
                 </span>
               </div>
 
@@ -798,8 +806,9 @@ export function DashboardClient({
                               {ordinal}
                             </span>
                             <div className="space-y-1">
-                              <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-                                {project.period} / {locale === "vi" ? "Dự án trọng tâm" : "Flagship project"}
+                              <p className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
+                                <span className="font-mono-tech">{project.period}</span> /{" "}
+                                {locale === "vi" ? "Dự án trọng tâm" : "Flagship project"}
                               </p>
                               <h3 className="text-xl sm:text-2xl font-bold tracking-tight" style={{ color: "var(--ink-primary)" }}>
                                 {locale === "vi" ? project.titleVi : project.titleEn}
@@ -823,7 +832,7 @@ export function DashboardClient({
                         {/* 3-Column Editorial Case Study Analysis */}
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 text-sm">
                           <div className="space-y-1.5">
-                            <h4 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                            <h4 className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                               {locale === "vi" ? "Bài toán đặt ra" : "Problem"}
                             </h4>
                             <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
@@ -832,7 +841,7 @@ export function DashboardClient({
                           </div>
 
                           <div className="space-y-1.5">
-                            <h4 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                            <h4 className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                               {locale === "vi" ? "Phần trực tiếp làm" : "Implementation"}
                             </h4>
                             <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
@@ -841,7 +850,7 @@ export function DashboardClient({
                           </div>
 
                           <div className="space-y-1.5">
-                            <h4 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                            <h4 className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
                               {locale === "vi" ? "Kết quả chạy thực tế" : "Deployed Outcome"}
                             </h4>
                             <p className="leading-relaxed font-medium" style={{ color: "var(--ink-primary)" }}>
@@ -1067,8 +1076,9 @@ export function DashboardClient({
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="space-y-1">
-                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                    M5 / {locale === "vi" ? "Thành tích và chứng chỉ" : "Achievements and certificates"}
+                  <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    <span className="font-mono-tech">M5</span> /{" "}
+                    {locale === "vi" ? "Thành tích và chứng chỉ" : "Achievements and certificates"}
                   </p>
                   <h2 id="m5-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
                     {locale === "vi"
@@ -1076,8 +1086,9 @@ export function DashboardClient({
                       : "Verifiable certificate ledger"}
                   </h2>
                 </div>
-                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
-                  {snapshot.achievements.length} {locale === "vi" ? "mục" : "items"}
+                <span className="text-xs font-medium tabular-nums shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  <span className="font-mono-tech">{snapshot.achievements.length}</span>{" "}
+                  {locale === "vi" ? "mục" : "items"}
                 </span>
               </div>
 
@@ -1172,15 +1183,17 @@ export function DashboardClient({
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="space-y-1">
-                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                    M6 / {locale === "vi" ? "Hoạt động và kinh nghiệm" : "Activities and experience"}
+                  <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    <span className="font-mono-tech">M6</span> /{" "}
+                    {locale === "vi" ? "Hoạt động và kinh nghiệm" : "Activities and experience"}
                   </p>
                   <h2 id="m6-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
                     {locale === "vi" ? "Danh sách hoạt động, CLB và trải nghiệm theo năm" : "Activities, clubs, and experience by year"}
                   </h2>
                 </div>
-                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
-                  {activities.length} {locale === "vi" ? "hoạt động" : "records"}
+                <span className="text-xs font-medium tabular-nums shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  <span className="font-mono-tech">{activities.length}</span>{" "}
+                  {locale === "vi" ? "hoạt động" : "records"}
                 </span>
               </div>
 
@@ -1256,8 +1269,9 @@ export function DashboardClient({
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="space-y-1">
-                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                    M7 / {locale === "vi" ? "Blog và Nhật ký phát triển" : "Blog and learning journal"}
+                  <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    <span className="font-mono-tech">M7</span> /{" "}
+                    {locale === "vi" ? "Blog và Nhật ký phát triển" : "Blog and learning journal"}
                   </p>
                   <h2 id="m7-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
                     {locale === "vi"
@@ -1265,8 +1279,9 @@ export function DashboardClient({
                       : "Latest technical notes and learning journal"}
                   </h2>
                 </div>
-                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
-                  {snapshot.posts.length} {locale === "vi" ? "bài viết" : "posts"}
+                <span className="text-xs font-medium tabular-nums shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  <span className="font-mono-tech">{snapshot.posts.length}</span>{" "}
+                  {locale === "vi" ? "bài viết" : "posts"}
                 </span>
               </div>
 
@@ -1308,7 +1323,7 @@ export function DashboardClient({
                           {post.tags.slice(0, 3).map((tag) => (
                             <span
                               key={tag}
-                              className="text-[11px] font-mono-tech"
+                              className="text-[11px] font-medium"
                               style={{ color: "var(--ink-muted)" }}
                             >
                               #{tag}

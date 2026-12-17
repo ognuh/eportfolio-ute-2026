@@ -58,8 +58,8 @@ export function VerifyIndexClient({
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       <header className="space-y-2.5 max-w-4xl">
-        <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-          Cổng xác thực mật mã học (W3C Verifiable Credentials & did:web)
+        <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+          Cổng xác thực mật mã học (<span className="font-mono-tech">W3C Verifiable Credentials &amp; did:web</span>)
         </p>
         <h1 className="heading-hero text-balance" style={{ color: "var(--ink-primary)" }}>
           Kiểm tra tính toàn vẹn minh chứng
@@ -138,7 +138,7 @@ export function VerifyIndexClient({
                 {fileName || "Chọn tệp PDF hoặc ảnh từ máy để tính mã băm..."}
               </span>
               <span
-                className="font-mono-tech text-[11px] font-semibold shrink-0"
+                className="text-[11px] font-semibold shrink-0"
                 style={{ color: "var(--accent-seal)" }}
               >
                 Chọn tệp

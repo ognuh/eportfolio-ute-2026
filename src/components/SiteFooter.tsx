@@ -40,13 +40,15 @@ export function SiteFooter({
               ? "Hồ sơ năng lực số dự thi e-Portfolio 2026 (Bảng A, ĐH Sư phạm Kỹ thuật Đà Nẵng & VNNIC). Minh chứng đã duyệt được băm SHA-256 và ký số Ed25519."
               : "e-Portfolio 2026 Competition Entry (Track A, UTE Danang & VNNIC). Verified records are SHA-256 hashed and Ed25519 signed."}
           </p>
-          <p className="font-mono-tech text-[11px]" style={{ color: "var(--ink-muted)" }}>
-            did:web:{domainName} |{" "}
-            {storageEngine === "postgresql"
-              ? "PostgreSQL (Prisma)"
-              : locale === "vi"
-                ? "Phiên bản Vòng 1"
-                : "Round 1 Edition"}
+          <p className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+            <span className="font-mono-tech">did:web:{domainName}</span> |{" "}
+            {storageEngine === "postgresql" ? (
+              <span className="font-mono-tech">PostgreSQL (Prisma)</span>
+            ) : locale === "vi" ? (
+              "Phiên bản Vòng 1"
+            ) : (
+              "Round 1 Edition"
+            )}
           </p>
         </div>
 
