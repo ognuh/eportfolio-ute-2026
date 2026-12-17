@@ -33,18 +33,18 @@ export interface SeedBundle {
 }
 
 export function createSeedBundle(): SeedBundle {
-  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@phamhung.id.vn";
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@phamhung08.id.vn";
   const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Admin@UTE2026!";
   const verifierEmail = process.env.SEED_VERIFIER_EMAIL || "verifier@ute.udn.vn";
   const verifierPassword = process.env.SEED_VERIFIER_PASSWORD || "Verifier@UTE2026!";
-  const domainName = process.env.NEXT_PUBLIC_DOMAIN_NAME || "phamhung.id.vn";
+  const domainName = process.env.NEXT_PUBLIC_DOMAIN_NAME || "phamhung08.id.vn";
 
   const users: UserRecord[] = [
     {
       id: "user-admin-1",
       email: adminEmail,
       passwordHash: bcrypt.hashSync(adminPassword, 10),
-      fullName: "Phạm Hưng",
+      fullName: "Phạm Nguyễn Hưng",
       title: "Chủ hồ sơ e-Portfolio (Admin)",
       role: "ADMIN",
     },
@@ -60,9 +60,9 @@ export function createSeedBundle(): SeedBundle {
 
   const profile: ProfileRecord = {
     id: "primary",
-    fullName: "Phạm Hưng",
+    fullName: "Phạm Nguyễn Hưng",
     studentId: "[Cập nhật MSSV thật trong Admin]",
-    className: "CNTT_Khóa 26_2",
+    className: "26T3",
     university: "Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng",
     faculty: "Khoa Công nghệ số",
     major: "Công nghệ thông tin",
@@ -76,11 +76,11 @@ export function createSeedBundle(): SeedBundle {
       "Mục tiêu thực tập tốt nghiệp học kỳ 226 ở vị trí Security Engineer Intern hoặc AppSec Analyst, sau đó phát triển theo hướng kiểm thử xâm nhập web và kiến trúc định danh số.",
     careerGoalEn:
       "Targeting a Semester 226 graduation internship as a Security Engineer Intern or AppSec Analyst, advancing toward web security assessment and digital identity architecture.",
-    email: "lienhe@phamhung.id.vn",
-    githubUrl: "https://github.com/phamhung-sec",
-    linkedinUrl: "https://linkedin.com/in/phamhung-ute",
+    email: "lienhe@phamhung08.id.vn",
+    githubUrl: "https://github.com/ognuh",
+    linkedinUrl: "https://cvso.danhba.id.vn/cv/phamhung08",
     location: "Đà Nẵng, Việt Nam",
-    avatarLabel: "PH",
+    avatarLabel: "PNH",
     isPlaceholder: true,
   };
 
@@ -88,7 +88,7 @@ export function createSeedBundle(): SeedBundle {
     {
       id: "edu-ute-1",
       school: "Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng",
-      program: "Kỹ sư Công nghệ thông tin (Lớp CNTT_Khóa 26_2)",
+      program: "Kỹ sư Công nghệ thông tin (Lớp 26T3)",
       period: "2022 - 2027 (Dự kiến)",
       gpaNote: "Đang chuẩn bị học phần Thực tập tốt nghiệp HK 226",
       highlightsVi: [
@@ -195,7 +195,7 @@ export function createSeedBundle(): SeedBundle {
         "Cung cấp tài liệu định danh /.well-known/did.json chuẩn W3C, trang kiểm tra toàn vẹn /verify có mã QR và phát hiện ngay lập tức khi dữ liệu minh chứng bị chỉnh sửa.",
       resultEn:
         "Publishes a W3C /.well-known/did.json identity document, a public /verify portal with QR codes, and immediate tamper detection if evidence records change.",
-      repoUrl: "https://github.com/phamhung-sec/eportfolio-ute-2026",
+      repoUrl: "https://github.com/ognuh/eportfolio-ute-2026",
       demoUrl: `https://${domainName}`,
       evidenceUrl: `https://${domainName}/.well-known/did.json`,
       domainCodes: [2, 3, 4, 6],
@@ -223,7 +223,7 @@ export function createSeedBundle(): SeedBundle {
         "Hoàn thiện bộ checklist kiểm tra bảo mật 12 điểm áp dụng trực tiếp vào dự án e-Portfolio 2026. [Thay bằng dự án thật của bạn trước Vòng 2]",
       resultEn:
         "Produced a 12-point security verification checklist directly applied to this e-Portfolio. [Replace with your own project before Round 2]",
-      repoUrl: "https://github.com/phamhung-sec",
+      repoUrl: "https://github.com/ognuh",
       demoUrl: null,
       evidenceUrl: "https://owasp.org/www-project-top-ten/",
       domainCodes: [1, 4, 5],
@@ -236,18 +236,18 @@ export function createSeedBundle(): SeedBundle {
   const achievements: AchievementRecord[] = [
     {
       id: "ach-domain-1",
-      titleVi: "Định danh số quốc gia .id.vn (Chờ hoàn tất eKYC tại Workshop 17/12/2026)",
-      titleEn: "National Digital Identity .id.vn (Pending eKYC completion at 17/12/2026 Workshop)",
-      issuer: "Trung tâm Internet Việt Nam (VNNIC) & Khoa Công nghệ số UTE",
+      titleVi: "Định danh số quốc gia phamhung08.id.vn (Đã xác thực eKYC)",
+      titleEn: "National Digital Identity phamhung08.id.vn (eKYC Verified)",
+      issuer: "Trung tâm Internet Việt Nam (VNNIC) & Công ty CP Tập đoàn Tino",
       issuedDate: "2026-12",
-      credentialUrl: "https://id.vn/",
+      credentialUrl: "https://cvso.danhba.id.vn/cv/phamhung08",
       fileHash: null,
       descriptionVi:
-        "Tham gia chương trình phổ cập tên miền quốc gia .id.vn cho sinh viên UTE, gắn trực tiếp HTTPS và tài liệu định danh did:web.",
+        "Đã hoàn tất xác thực eKYC và kích hoạt tên miền quốc gia phamhung08.id.vn, gắn trực tiếp HTTPS và tài liệu định danh did:web.",
       descriptionEn:
-        "Participating in the VNNIC national .id.vn identity program for UTE students, configured with HTTPS and did:web.",
+        "Completed eKYC verification and activated national domain phamhung08.id.vn with HTTPS and W3C did:web identity document.",
       domainCode: 2,
-      isPlaceholder: true,
+      isPlaceholder: false,
       verifyStatus: "VERIFIED",
       verifyCode: "UTE-CRT-2026-01",
     },
@@ -295,7 +295,7 @@ export function createSeedBundle(): SeedBundle {
       category: "Hoạt động Đoàn - Hội / CLB",
       titleVi: "[Mẫu khởi tạo] Hoạt động CLB học thuật / Tình nguyện / Việc làm thêm",
       titleEn: "[Initial sample] Student Club / Volunteering / Part-time Experience",
-      organization: "Lớp CNTT_Khóa 26_2, Trường ĐH Sư phạm Kỹ thuật Đà Nẵng",
+      organization: "Lớp 26T3, Trường ĐH Sư phạm Kỹ thuật Đà Nẵng",
       roleVi: "Thành viên [Cập nhật vai trò thật tại trang Quản trị]",
       roleEn: "Member [Update with your real role in Admin]",
       summaryVi:

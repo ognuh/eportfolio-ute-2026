@@ -27,7 +27,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
             Phác thảo cấu trúc e-Portfolio & Kiến trúc chứng thực mật mã
           </h1>
           <p className="text-sm" style={{ color: "var(--ink-secondary)" }}>
-            Thí sinh: Phạm Hưng (Lớp CNTT_Khóa 26_2, Bảng A Cá nhân) | Định danh: https://{domainName} ({didWeb})
+            Thí sinh: Phạm Nguyễn Hưng (Lớp 26T3, Bảng A Cá nhân) | Định danh: https://{domainName} ({didWeb})
           </p>
         </div>
 
@@ -169,7 +169,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                 className="p-3 rounded border flex flex-wrap justify-between gap-2 font-semibold"
                 style={{ backgroundColor: "var(--bg-subtle)", borderColor: "var(--border-control)" }}
               >
-                <span>[HEADER] Phạm Hưng ({domainName})</span>
+                <span>[HEADER] Phạm Nguyễn Hưng ({domainName})</span>
                 <span>Dashboard | Phác thảo V1 | Xác thực | CV PDF | VI/EN | Sáng/Tối | Đăng nhập</span>
               </div>
 
@@ -182,7 +182,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                     [M1] Thẻ định danh cá nhân (7 cột)
                   </p>
                   <p style={{ color: "var(--ink-secondary)" }}>
-                    Ảnh đại diện, Họ tên, Ngành CNTT Khóa 26_2 (Định hướng ATTT), Tóm tắt, Mục tiêu nghề nghiệp, Nút Tải CV PDF, Nút Kiểm tra minh chứng.
+                    Ảnh đại diện, Họ tên, Ngành CNTT Lớp 26T3 (Định hướng ATTT), Tóm tắt, Mục tiêu nghề nghiệp, Nút Tải CV PDF, Nút Kiểm tra minh chứng.
                   </p>
                 </div>
                 <div

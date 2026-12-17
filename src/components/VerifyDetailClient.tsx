@@ -30,7 +30,7 @@ export function VerifyDetailClient({
     const fullUrl =
       typeof window !== "undefined"
         ? window.location.href
-        : `https://phamhung.id.vn/verify/${verification.verifyCode}`;
+        : `https://phamhung08.id.vn/verify/${verification.verifyCode}`;
     QRCode.toDataURL(fullUrl, {
       width: 180,
       margin: 1,

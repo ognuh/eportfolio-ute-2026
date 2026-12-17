@@ -74,7 +74,7 @@ export function getEd25519KeyPair(): KeyPairBundle {
 }
 
 export function getDomainName(): string {
-  return process.env.NEXT_PUBLIC_DOMAIN_NAME?.trim() || "phamhung.id.vn";
+  return process.env.NEXT_PUBLIC_DOMAIN_NAME?.trim() || "phamhung08.id.vn";
 }
 
 export function getDidWebId(domainName?: string): string {

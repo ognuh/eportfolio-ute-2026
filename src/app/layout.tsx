@@ -22,7 +22,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Phạm Hưng | Hồ sơ năng lực số e-Portfolio 2026 (UTE - VNNIC)",
+  title: "Phạm Nguyễn Hưng | Hồ sơ năng lực số e-Portfolio 2026 (UTE - VNNIC)",
   description:
     "Hồ sơ năng lực số sinh viên CNTT định hướng An toàn thông tin với định danh .id.vn, did:web và chứng thực minh chứng bằng chữ ký số Ed25519.",
 };

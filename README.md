@@ -3,10 +3,10 @@
 > Sản phẩm dự thi Cuộc thi Thiết kế hồ sơ năng lực số e-Portfolio năm 2026, chủ đề **"Dấu ấn UTE - Định danh số, kiến tạo năng lực"** (Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng và Trung tâm Internet Việt Nam VNNIC).
 
 ## 1. Giới thiệu sản phẩm
-- **Thí sinh:** Phạm Hưng (Lớp CNTT_Khóa 26_2, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật, ĐH Đà Nẵng)
+- **Thí sinh:** Phạm Nguyễn Hưng (Lớp 26T3, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật, ĐH Đà Nẵng)
 - **Bảng thi:** Bảng A (Tự phát triển Full-stack, thi cá nhân)
 - **Định hướng chuyên môn:** An toàn thông tin (Information Security)
-- **Tên miền public (.id.vn):** `https://phamhung.id.vn` *(cập nhật sau khi hoàn tất eKYC tại Workshop 17/12/2026)*
+- **Tên miền public (.id.vn):** `https://phamhung08.id.vn` *(đã xác thực eKYC tại Tino / VNNIC và gắn HTTPS trên Vercel)*
 - **Link Video thuyết minh (Vòng 2):** *(cập nhật trước hạn nộp Vòng 2 ngày 25/01/2027)*
 - **Các tính năng trọng tâm:**
   - Dashboard sinh động từ cơ sở dữ liệu PostgreSQL đầy đủ 7 mục **M1 đến M7** (M1-M6 bắt buộc, M7 Nhật ký An toàn thông tin khuyến khích), hỗ trợ song ngữ **Việt / Anh** và chế độ **Sáng / Tối** đạt chuẩn tương phản WCAG AA.

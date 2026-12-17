@@ -26,7 +26,7 @@ export function QrModal({
   useEffect(() => {
     if (!open) return;
     const origin =
-      typeof window !== "undefined" ? window.location.origin : "https://phamhung.id.vn";
+      typeof window !== "undefined" ? window.location.origin : "https://phamhung08.id.vn";
     const fullUrl = `${origin}/verify/${encodeURIComponent(verifyCode)}`;
     setVerifyUrl(fullUrl);
     QRCode.toDataURL(fullUrl, {
