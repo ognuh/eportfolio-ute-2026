@@ -10,6 +10,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
+import { useAppContext } from "@/components/AppProviders";
 import {
   DIGITAL_DOMAINS,
   type Locale,
@@ -46,7 +47,13 @@ export function DigitalCompetencySection({
   projects,
   locale,
 }: DigitalCompetencySectionProps) {
+  const { theme } = useAppContext();
   const [selectedDomain, setSelectedDomain] = useState<number>(4);
+
+  const isDark = theme === "dark";
+  const gridStroke = isDark ? "#253142" : "#dcd8ce";
+  const tickColor = isDark ? "#c6cdd5" : "#3a4149";
+  const radarColor = isDark ? "#34d399" : "#0b6e5d";
 
   const chartData = useMemo(() => {
     return DIGITAL_DOMAINS.map((d) => {
@@ -80,19 +87,22 @@ export function DigitalCompetencySection({
       aria-labelledby="m3-heading"
       className="scroll-mt-24 space-y-5"
     >
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b" style={{ borderColor: "var(--border-hairline)" }}>
-        <div className="flex items-baseline gap-3">
-          <span className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-            01 / M3
-          </span>
+      <div
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
+        style={{ borderColor: "var(--border-hairline)" }}
+      >
+        <div className="space-y-1">
+          <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+            M3 / {locale === "vi" ? "Kỹ năng và năng lực số" : "Skills and digital competency"}
+          </p>
           <h2 id="m3-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
             {locale === "vi"
-              ? "Năng lực số 6 miền (TT 02/2025)"
-              : "Six Digital Competency Domains"}
+              ? "Khung 6 miền năng lực số (Thông tư 02/2025/TT-BGDĐT)"
+              : "Six digital competency domains (Circular 02/2025)"}
           </h2>
         </div>
         <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-          {locale === "vi" ? "Thang đánh giá 1-8" : "8-Level Scale"}
+          {locale === "vi" ? "Thang đánh giá 8 bậc" : "8-level scale"}
         </span>
       </div>
 
@@ -103,23 +113,32 @@ export function DigitalCompetencySection({
             : "No skills recorded yet. Sign in to Admin (/admin) to add skills mapped to the 6 domains."}
         </div>
       ) : (
-        <div className="showcase-band p-5 sm:p-7 space-y-6">
-          {/* Top split: Radar (5 cols) + Interactive 6-domain selector (7 cols) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div className="md:col-span-5 space-y-3">
-              <div className="w-full h-[250px] sm:h-[265px]" aria-label="Biểu đồ Radar 6 miền năng lực số">
+        <div className="dossier-panel p-5 sm:p-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left: Unified Theme-Aware Radar Chart */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                  {locale === "vi" ? "Biểu đồ phân bố năng lực" : "Competency profile"}
+                </span>
+                <span className="font-mono-tech" style={{ color: "var(--ink-muted)" }}>
+                  1-8
+                </span>
+              </div>
+
+              <div className="w-full h-[270px] sm:h-[290px]" aria-label="Biểu đồ Radar 6 miền năng lực số">
                 <ResponsiveContainer width="100%" height="100%" debounce={40}>
                   <RadarChart
                     cx="50%"
                     cy="50%"
-                    outerRadius="56%"
+                    outerRadius="58%"
                     margin={{ top: 12, right: 44, bottom: 12, left: 44 }}
                     data={chartData}
                   >
-                    <PolarGrid stroke="#253142" strokeDasharray="3 3" />
+                    <PolarGrid stroke={gridStroke} strokeDasharray="3 3" />
                     <PolarAngleAxis
                       dataKey="label"
-                      tick={{ fill: "#cbd5e1", fontSize: 11, fontWeight: 500 }}
+                      tick={{ fill: tickColor, fontSize: 11.5, fontWeight: 500 }}
                     />
                     <PolarRadiusAxis
                       domain={[0, 8]}
@@ -129,18 +148,18 @@ export function DigitalCompetencySection({
                     <Radar
                       name={locale === "vi" ? "Bậc năng lực" : "Level"}
                       dataKey="score"
-                      stroke="#34d399"
-                      fill="#34d399"
-                      fillOpacity={0.2}
+                      stroke={radarColor}
+                      fill={radarColor}
+                      fillOpacity={isDark ? 0.22 : 0.16}
                       strokeWidth={2.2}
                       isAnimationActive={false}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#0d1117",
-                        borderColor: "#334155",
+                        backgroundColor: isDark ? "#121721" : "#ffffff",
+                        borderColor: isDark ? "#334155" : "#e2dfd7",
                         borderRadius: "8px",
-                        color: "#f8fafc",
+                        color: isDark ? "#f1f3f5" : "#111315",
                         fontSize: "12px",
                       }}
                       formatter={(value: number) => [
@@ -151,19 +170,36 @@ export function DigitalCompetencySection({
                   </RadarChart>
                 </ResponsiveContainer>
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-400">
-                <span><strong className="font-mono-tech text-slate-200">1-2</strong> {locale === "vi" ? "Cơ bản" : "Foundation"}</span>
-                <span><strong className="font-mono-tech text-slate-200">3-4</strong> {locale === "vi" ? "Trung cấp" : "Interm."}</span>
-                <span><strong className="font-mono-tech text-slate-200">5-6</strong> {locale === "vi" ? "Nâng cao" : "Adv."}</span>
-                <span><strong className="font-mono-tech text-slate-200">7-8</strong> {locale === "vi" ? "Chuyên sâu" : "Expert"}</span>
+
+              <div
+                className="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-3 border-t text-xs"
+                style={{ borderColor: "var(--border-hairline)", color: "var(--ink-muted)" }}
+              >
+                <div>
+                  <strong className="font-mono-tech" style={{ color: "var(--ink-primary)" }}>1-2</strong>{" "}
+                  {locale === "vi" ? "Cơ bản" : "Foundation"}
+                </div>
+                <div>
+                  <strong className="font-mono-tech" style={{ color: "var(--ink-primary)" }}>3-4</strong>{" "}
+                  {locale === "vi" ? "Trung cấp" : "Intermediate"}
+                </div>
+                <div>
+                  <strong className="font-mono-tech" style={{ color: "var(--ink-primary)" }}>5-6</strong>{" "}
+                  {locale === "vi" ? "Nâng cao" : "Advanced"}
+                </div>
+                <div>
+                  <strong className="font-mono-tech" style={{ color: "var(--ink-primary)" }}>7-8</strong>{" "}
+                  {locale === "vi" ? "Chuyên sâu" : "Specialized"}
+                </div>
               </div>
             </div>
 
-            <div className="md:col-span-7 space-y-4">
+            {/* Right: Domain Selector Tabs & Skill Evidence */}
+            <div className="lg:col-span-7 space-y-5">
               <div
                 role="tablist"
                 aria-label={locale === "vi" ? "Chọn miền năng lực số" : "Select digital domain"}
-                className="grid grid-cols-2 gap-2"
+                className="grid grid-cols-2 sm:grid-cols-3 gap-2"
               >
                 {DIGITAL_DOMAINS.map((d) => {
                   const active = selectedDomain === d.code;
@@ -178,12 +214,12 @@ export function DigitalCompetencySection({
                       onClick={() => setSelectedDomain(d.code)}
                       className="min-h-[44px] px-3 py-2 rounded-lg border text-left transition-colors flex items-center justify-between gap-2"
                       style={{
-                        backgroundColor: active ? "#122c28" : "#131922",
-                        color: active ? "#f3f5f7" : "#c6cdd5",
-                        borderColor: active ? "#34d399" : "#252f3f",
+                        backgroundColor: active ? "var(--bg-seal)" : "var(--bg-canvas)",
+                        color: active ? "var(--ink-primary)" : "var(--ink-secondary)",
+                        borderColor: active ? "var(--accent-seal)" : "var(--border-hairline)",
                       }}
                     >
-                      <span className="text-xs font-medium truncate">
+                      <span className="text-xs font-semibold truncate">
                         {d.code}.{" "}
                         {locale === "vi"
                           ? COMPACT_RADAR_LABELS_VI[d.code]
@@ -191,7 +227,7 @@ export function DigitalCompetencySection({
                       </span>
                       <span
                         className="font-mono-tech text-[11px] font-semibold shrink-0"
-                        style={{ color: active ? "#34d399" : "#8e99a6" }}
+                        style={{ color: active ? "var(--accent-seal)" : "var(--ink-muted)" }}
                       >
                         {dScore}/8
                       </span>
@@ -200,84 +236,95 @@ export function DigitalCompetencySection({
                 })}
               </div>
 
-              <div className="space-y-2 pt-1">
-                <h3 className="text-base font-semibold text-slate-100">
-                  {locale === "vi"
-                    ? `Miền ${activeDomainMeta.code}: ${activeDomainMeta.titleVi}`
-                    : `Domain ${activeDomainMeta.code}: ${activeDomainMeta.titleEn}`}
-                </h3>
-                <ul className="space-y-1 text-xs text-slate-400">
-                  {(locale === "vi"
-                    ? activeDomainMeta.componentsVi
-                    : activeDomainMeta.componentsEn
-                  ).map((comp) => (
-                    <li key={comp} className="flex items-start gap-2">
-                      <span className="text-emerald-400" aria-hidden="true">/</span>
-                      <span>{comp}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div role="tabpanel" className="space-y-4">
+                <div className="space-y-1.5">
+                  <h3 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+                    {locale === "vi"
+                      ? `Miền ${activeDomainMeta.code}: ${activeDomainMeta.titleVi}`
+                      : `Domain ${activeDomainMeta.code}: ${activeDomainMeta.titleEn}`}
+                  </h3>
+                  <ul className="space-y-1 text-xs" style={{ color: "var(--ink-muted)" }}>
+                    {(locale === "vi"
+                      ? activeDomainMeta.componentsVi
+                      : activeDomainMeta.componentsEn
+                    ).map((comp) => (
+                      <li key={comp}>- {comp}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-3">
+                  {activeSkills.length === 0 ? (
+                    <p className="text-sm" style={{ color: "var(--ink-muted)" }}>
+                      {locale === "vi"
+                        ? "Chưa có kỹ năng nào được gán cho miền này."
+                        : "No skills assigned to this domain yet."}
+                    </p>
+                  ) : (
+                    activeSkills.map((sk) => (
+                      <div
+                        key={sk.id}
+                        className="p-4 rounded-xl border space-y-2"
+                        style={{
+                          backgroundColor: "var(--bg-canvas)",
+                          borderColor: "var(--border-hairline)",
+                        }}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-sm font-semibold" style={{ color: "var(--ink-primary)" }}>
+                            {sk.name}
+                          </span>
+                          <span className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                            {sk.levelLabel} ({sk.proficiency}/8)
+                          </span>
+                        </div>
+                        <div
+                          className="w-full h-1.5 rounded-full overflow-hidden"
+                          style={{ backgroundColor: "var(--bg-subtle)" }}
+                          aria-hidden="true"
+                        >
+                          <div
+                            className="h-full rounded-full"
+                            style={{
+                              width: `${(sk.proficiency / 8) * 100}%`,
+                              backgroundColor: "var(--accent-seal)",
+                            }}
+                          />
+                        </div>
+                        <p className="text-xs leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                          {sk.evidenceNote}
+                        </p>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {linkedProjects.length > 0 && (
+                  <div
+                    className="pt-3 border-t flex flex-wrap items-center gap-2"
+                    style={{ borderColor: "var(--border-hairline)" }}
+                  >
+                    <span className="text-xs" style={{ color: "var(--ink-muted)" }}>
+                      {locale === "vi" ? "Dự án minh chứng:" : "Linked evidence:"}
+                    </span>
+                    {linkedProjects.map((p) => (
+                      <a
+                        key={p.id}
+                        href={`#project-${p.slug}`}
+                        className="min-h-[36px] inline-flex items-center px-3 py-1 rounded-md border text-xs font-semibold transition-colors hover:underline underline-offset-4"
+                        style={{
+                          backgroundColor: "var(--bg-seal)",
+                          borderColor: "var(--border-hairline)",
+                          color: "var(--accent-seal)",
+                        }}
+                      >
+                        {locale === "vi" ? p.titleVi : p.titleEn}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
-          </div>
-
-          {/* Full-width Skill Evidence Drawer */}
-          <div
-            role="tabpanel"
-            className="pt-5 border-t border-slate-800 space-y-3"
-          >
-            {activeSkills.length === 0 ? (
-              <p className="text-sm text-slate-400">
-                {locale === "vi"
-                  ? "Chưa có kỹ năng nào được gán cho miền này."
-                  : "No skills assigned to this domain yet."}
-              </p>
-            ) : (
-              activeSkills.map((sk) => (
-                <div
-                  key={sk.id}
-                  className="p-4 rounded-xl border border-slate-800 bg-[#0a0d12] space-y-2"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-slate-100">
-                      {sk.name}
-                    </span>
-                    <span className="font-mono-tech text-xs font-semibold text-emerald-400">
-                      {sk.levelLabel} ({sk.proficiency}/8)
-                    </span>
-                  </div>
-                  <div
-                    className="w-full h-1.5 rounded-full overflow-hidden bg-slate-800"
-                    aria-hidden="true"
-                  >
-                    <div
-                      className="h-full rounded-full bg-emerald-400"
-                      style={{ width: `${(sk.proficiency / 8) * 100}%` }}
-                    />
-                  </div>
-                  <p className="text-xs leading-relaxed text-slate-300">
-                    {sk.evidenceNote}
-                  </p>
-                </div>
-              ))
-            )}
-
-            {linkedProjects.length > 0 && (
-              <div className="pt-2 flex flex-wrap items-center gap-2">
-                <span className="text-xs text-slate-400">
-                  {locale === "vi" ? "Minh chứng liên kết:" : "Linked work:"}
-                </span>
-                {linkedProjects.map((p) => (
-                  <a
-                    key={p.id}
-                    href={`#project-${p.slug}`}
-                    className="min-h-[36px] inline-flex items-center px-3 py-1 rounded-md border border-slate-700 bg-slate-900 text-xs font-medium text-emerald-300 hover:border-emerald-400 transition-colors"
-                  >
-                    {locale === "vi" ? p.titleVi : p.titleEn}
-                  </a>
-                ))}
-              </div>
-            )}
           </div>
         </div>
       )}

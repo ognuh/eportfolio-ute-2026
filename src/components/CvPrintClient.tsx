@@ -158,7 +158,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
               <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#0b6e5d] font-semibold">
                 {profile.domainName} | {profile.location}
               </p>
-              <h2 className="font-serif-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-[#111315]">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111315]">
                 {profile.fullName}
               </h2>
               <p className="text-sm font-semibold text-[#3a4149]">
@@ -319,7 +319,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
         <article className="cv-sheet rounded-lg p-7 sm:p-11 space-y-5 text-[#111315]">
           <header className="flex items-start justify-between gap-4 border-b-2 border-[#111315] pb-4">
             <div className={showQr ? "space-y-1" : "w-full text-center space-y-1"}>
-              <h2 className="font-serif-editorial text-3xl font-bold tracking-tight text-[#111315]">
+              <h2 className="text-3xl font-bold tracking-tight text-[#111315]">
                 {profile.fullName}
               </h2>
               <p className="text-xs font-semibold text-[#3a4149]">
@@ -444,7 +444,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
               <p className="font-mono-tech text-[10px] uppercase tracking-wider text-emerald-400">
                 VNNIC .ID.VN IDENTITY
               </p>
-              <h2 className="font-serif-editorial text-2xl font-semibold leading-tight text-white">
+              <h2 className="text-2xl font-bold leading-tight text-white">
                 {profile.fullName}
               </h2>
               <p className="text-xs font-medium text-emerald-300">

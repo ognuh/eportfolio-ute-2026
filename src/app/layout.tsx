@@ -1,19 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { Be_Vietnam_Pro, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getCurrentSession } from "@/lib/auth";
 import { getPortfolioSnapshot } from "@/lib/store";
-
-const newsreader = Newsreader({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -54,7 +46,7 @@ export default async function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${beVietnamPro.variable} ${ibmPlexMono.variable}`}
+      className={`${beVietnamPro.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen flex flex-col antialiased">
         <a href="#main-content" className="skip-link">
