@@ -29,27 +29,57 @@ import {
 import type { SessionUser } from "@/lib/auth";
 
 const LOCAL_STORE_PATH = path.join(process.cwd(), ".data", "eportfolio-dev.json");
+const TMP_STORE_PATH = path.join("/tmp", ".eportfolio-dev.json");
+let memoryStore: SeedBundle | null = null;
+
+function resolveWritableStorePath(): string {
+  try {
+    const dir = path.dirname(LOCAL_STORE_PATH);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.accessSync(dir, fs.constants.W_OK);
+    return LOCAL_STORE_PATH;
+  } catch {
+    return TMP_STORE_PATH;
+  }
+}
 
 function ensureLocalStore(): SeedBundle {
-  const dir = path.dirname(LOCAL_STORE_PATH);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+  if (memoryStore) return memoryStore;
+  const targetPath = resolveWritableStorePath();
+  try {
+    const dir = path.dirname(targetPath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    if (!fs.existsSync(targetPath)) {
+      const seed = createSeedBundle();
+      fs.writeFileSync(targetPath, JSON.stringify(seed, null, 2), "utf8");
+      memoryStore = seed;
+      return seed;
+    }
+    const raw = fs.readFileSync(targetPath, "utf8");
+    memoryStore = JSON.parse(raw) as SeedBundle;
+    return memoryStore;
+  } catch {
+    memoryStore = createSeedBundle();
+    return memoryStore;
   }
-  if (!fs.existsSync(LOCAL_STORE_PATH)) {
-    const seed = createSeedBundle();
-    fs.writeFileSync(LOCAL_STORE_PATH, JSON.stringify(seed, null, 2), "utf8");
-    return seed;
-  }
-  const raw = fs.readFileSync(LOCAL_STORE_PATH, "utf8");
-  return JSON.parse(raw) as SeedBundle;
 }
 
 function saveLocalStore(data: SeedBundle): void {
-  const dir = path.dirname(LOCAL_STORE_PATH);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+  memoryStore = data;
+  const targetPath = resolveWritableStorePath();
+  try {
+    const dir = path.dirname(targetPath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(targetPath, JSON.stringify(data, null, 2), "utf8");
+  } catch {
+    // Keep in memory if filesystem is read-only
   }
-  fs.writeFileSync(LOCAL_STORE_PATH, JSON.stringify(data, null, 2), "utf8");
 }
 
 function newId(prefix: string): string {
