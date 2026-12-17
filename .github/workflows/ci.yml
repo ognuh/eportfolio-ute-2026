@@ -46,7 +46,10 @@ jobs:
           fi
 
       - name: Validate Docker Compose syntax
-        run: docker compose config -q
+        run: |
+          cp .env.example .env
+          docker compose config -q
+          rm -f .env
 
       - name: Verify production build
         env:
