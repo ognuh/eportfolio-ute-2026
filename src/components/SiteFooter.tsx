@@ -19,61 +19,68 @@ export function SiteFooter({
 
   return (
     <footer
-      className="no-print border-t mt-20"
+      className="no-print border-t mt-24"
       style={{
-        backgroundColor: "var(--bg-surface)",
-        borderColor: "var(--border-subtle)",
+        backgroundColor: "var(--bg-canvas)",
+        borderColor: "var(--border-hairline)",
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-        <div className="space-y-1.5 max-w-xl">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p className="text-sm font-semibold" style={{ color: "var(--ink-primary)" }}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+        <div className="space-y-2 max-w-lg">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-sm font-bold" style={{ color: "var(--ink-primary)" }}>
               {ownerName}
-            </p>
+            </span>
             <span className="font-mono-tech text-xs" style={{ color: "var(--accent-seal)" }}>
               {domainName}
             </span>
           </div>
           <p className="text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
             {locale === "vi"
-              ? "Hồ sơ năng lực số dự thi e-Portfolio 2026 (Bảng A, Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng & VNNIC). Minh chứng đã duyệt được băm SHA-256 và ký số Ed25519."
-              : "e-Portfolio 2026 Competition Entry (Track A, UTE Danang & VNNIC). Verified evidence records are SHA-256 hashed and Ed25519 signed."}
+              ? "Hồ sơ năng lực số dự thi e-Portfolio 2026 (Bảng A, ĐH Sư phạm Kỹ thuật Đà Nẵng & VNNIC). Minh chứng đã duyệt được băm SHA-256 và ký số Ed25519."
+              : "e-Portfolio 2026 Competition Entry (Track A, UTE Danang & VNNIC). Verified records are SHA-256 hashed and Ed25519 signed."}
           </p>
           <p className="font-mono-tech text-[11px]" style={{ color: "var(--ink-muted)" }}>
             did:web:{domainName} |{" "}
             {storageEngine === "postgresql"
               ? "PostgreSQL (Prisma)"
               : locale === "vi"
-                ? "Chế độ trình diễn Vòng 1"
-                : "Round 1 Preview Store"}
+                ? "Phiên bản Vòng 1"
+                : "Round 1 Edition"}
           </p>
         </div>
 
         <nav
           aria-label={locale === "vi" ? "Liên kết chân trang" : "Footer links"}
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm shrink-0"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium shrink-0"
         >
           <Link
             href="/blueprint"
-            className="min-h-[44px] inline-flex items-center whitespace-nowrap font-medium hover:underline underline-offset-4"
-            style={{ color: "var(--brand-primary)" }}
+            className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:underline underline-offset-4"
+            style={{ color: "var(--ink-secondary)" }}
           >
             {locale === "vi" ? "Phác thảo Vòng 1" : "Round 1 Blueprint"}
           </Link>
           <Link
             href="/verify"
-            className="min-h-[44px] inline-flex items-center whitespace-nowrap font-medium hover:underline underline-offset-4"
-            style={{ color: "var(--brand-primary)" }}
+            className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:underline underline-offset-4"
+            style={{ color: "var(--ink-secondary)" }}
           >
             {locale === "vi" ? "Cổng xác thực" : "Verification Portal"}
           </Link>
+          <Link
+            href="/cv"
+            className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:underline underline-offset-4"
+            style={{ color: "var(--ink-secondary)" }}
+          >
+            {locale === "vi" ? "Xuất CV PDF" : "CV PDF"}
+          </Link>
           <a
             href="/.well-known/did.json"
-            className="min-h-[44px] inline-flex items-center whitespace-nowrap font-mono-tech text-xs hover:underline underline-offset-4"
+            className="min-h-[44px] inline-flex items-center whitespace-nowrap font-mono-tech hover:underline underline-offset-4"
             style={{ color: "var(--accent-seal)" }}
           >
-            /.well-known/did.json
+            did.json
           </a>
         </nav>
       </div>

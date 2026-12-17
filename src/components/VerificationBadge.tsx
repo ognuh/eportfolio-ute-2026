@@ -17,16 +17,15 @@ export function VerificationBadge({ status, locale }: VerificationBadgeProps) {
   if (status === "VERIFIED" || status === "VALID") {
     return (
       <span
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border shrink-0 whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 whitespace-nowrap"
         style={{
           backgroundColor: "var(--bg-seal)",
           color: "var(--accent-seal)",
-          borderColor: "color-mix(in srgb, var(--accent-seal) 30%, transparent)",
         }}
       >
         <ShieldSealIcon className="w-3.5 h-3.5 shrink-0" />
         <span>
-          {locale === "vi" ? "Đã xác thực Ed25519" : "Ed25519 Verified"}
+          {locale === "vi" ? "Đã ký số Ed25519" : "Ed25519 Signed"}
         </span>
       </span>
     );
@@ -35,22 +34,21 @@ export function VerificationBadge({ status, locale }: VerificationBadgeProps) {
   if (status === "TAMPERED" || status === "REJECTED") {
     return (
       <span
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border shrink-0 whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 whitespace-nowrap"
         style={{
           backgroundColor: "var(--bg-alert)",
           color: "var(--alert-crimson)",
-          borderColor: "color-mix(in srgb, var(--alert-crimson) 32%, transparent)",
         }}
       >
         <AlertStatusIcon className="w-3.5 h-3.5 shrink-0" />
         <span>
           {status === "TAMPERED"
             ? locale === "vi"
-              ? "Cảnh báo: Dữ liệu bị thay đổi"
-              : "Warning: Tampered data"
+              ? "Cảnh báo: Bị chỉnh sửa"
+              : "Warning: Tampered"
             : locale === "vi"
-              ? "Bị từ chối xác thực"
-              : "Verification rejected"}
+              ? "Bị từ chối"
+              : "Rejected"}
         </span>
       </span>
     );
@@ -59,29 +57,27 @@ export function VerificationBadge({ status, locale }: VerificationBadgeProps) {
   if (status === "PENDING") {
     return (
       <span
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border shrink-0 whitespace-nowrap"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 whitespace-nowrap"
         style={{
           backgroundColor: "var(--bg-warn)",
           color: "var(--warn-amber)",
-          borderColor: "color-mix(in srgb, var(--warn-amber) 32%, transparent)",
         }}
       >
         <ClockStatusIcon className="w-3.5 h-3.5 shrink-0" />
-        <span>{locale === "vi" ? "Chờ xác thực" : "Pending review"}</span>
+        <span>{locale === "vi" ? "Chờ xác thực" : "Pending"}</span>
       </span>
     );
   }
 
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border shrink-0 whitespace-nowrap"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium shrink-0 whitespace-nowrap"
       style={{
         backgroundColor: "var(--bg-subtle)",
-        color: "var(--ink-secondary)",
-        borderColor: "var(--border-subtle)",
+        color: "var(--ink-muted)",
       }}
     >
-      <span>{locale === "vi" ? "Chưa gửi xác thực" : "Unverified"}</span>
+      <span>{locale === "vi" ? "Chưa xác thực" : "Unverified"}</span>
     </span>
   );
 }

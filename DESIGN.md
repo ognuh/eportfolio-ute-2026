@@ -1,51 +1,41 @@
-# DESIGN.md — e-Portfolio 2026 (Phạm Hưng / An toàn thông tin)
+# DESIGN.md - e-Portfolio 2026 (Phạm Nguyễn Hưng / phamhung08.id.vn)
 
 ## Design Read
-Reading this as: Verifiable Cybersecurity e-Portfolio and Vòng 1 Architecture Blueprint for university competition judges (UTE lecturers, VNNIC representatives) and security recruiters, in an editorial cryptographic-dossier style (crisp mineral-paper light mode with a deliberate high-contrast security-ops dark mode toggle), dial **ENERGY 2 / RHYTHM 3 / MOTION 1**.
+Reading this as: Personal Security Engineer and Verifiable Identity e-Portfolio (`phamhung08.id.vn`) for competition judges (UTE lecturers, VNNIC) and technical recruiters, in a Swiss-Editorial Architectural style (open alabaster canvas, full-bleed obsidian showcase band for M3, zero nested card soup), dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 
 ## Identity & Character
-- **Owner:** Phạm Hưng, sinh viên CNTT Khóa 26_2, Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng.
-- **Track:** Bảng A (Tự phát triển Full-stack), định hướng An toàn thông tin (Information Security).
-- **Identity Motif:** The Cryptographic Seal and Hash Bar. Every verified record (M4, M5, M6) pairs a plain-language status seal (icon + text) with a real truncated SHA-256 digest and a working integrity verification action.
-- **No Slop Boundaries:** No blue-to-purple gradients, no decorative glowing orbs, no fake terminal windows, no bento-grid mosaics, no em dashes (`—`), no emojis in UI copy, no generic AI buzzwords, no fabricated statistics or testimonials.
+- **Owner:** Phạm Nguyễn Hưng, sinh viên CNTT Lớp 26T3, Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng.
+- **Track:** Bảng A (Tự phát triển Full-stack), định hướng An toàn thông tin.
+- **Signature Focal Point:** The Obsidian Cryptographic Identity Pass (Hero right) paired with the full-bleed Obsidian M3 Digital Competency Radar band.
+- **No Slop Boundaries:** Zero blue-to-purple gradients, zero nested box-in-box SaaS card walls, zero decorative glowing orbs, zero fake terminal windows, zero bento mosaics, zero em/en dashes, zero decorative emojis, zero fabricated statistics.
 
-## Color Palette (2 Core Colors + 1 Deliberate Accent, All WCAG AA Verified)
-### Light Mode (Default: Archival Security Dossier)
-- Canvas: `#F7F9FC` (cool mineral slate paper, clean daytime readability)
-- Surface: `#FFFFFF` (structured content blocks)
-- Primary Ink: `#0F172A` (16.93:1 on canvas)
-- Secondary Ink: `#334155` (9.82:1 on canvas)
-- Muted Ink: `#475569` (7.18:1 on canvas, 7.58:1 on surface)
-- Core Brand Navy: `#0B3B60` (11.61:1 with white text; technical authority & VNNIC/UTE trust)
-- Deliberate Accent Teal: `#0F766E` (5.47:1 with white text; reserved exclusively for verified cryptographic states, active focus indicators, and key verification actions)
-- Alert Crimson: `#B91C1C` (5.91:1 on `#FEF2F2`; tampered/error states only)
-- Control Border: `#64748B` (4.76:1 non-text contrast on surface)
+## Color Palette (2 Core Colors + 1 Deliberate Jade Seal Accent, All WCAG AA Verified)
+### Light Mode (Default: Architectural Alabaster + Obsidian Contrast)
+- Canvas: `#FAFAF8` (warm-neutral alabaster paper)
+- Surface: `#FFFFFF` (used sparingly for ledger tables and modals)
+- Obsidian Showcase Band & Credential Pass: `#0B1220` (`#F8FAFC` ink = 17.89:1, `#2DD4BF` jade accent = 10.06:1)
+- Primary Ink: `#0F1419` (17.71:1 on alabaster)
+- Secondary Ink: `#3D4852` (8.94:1)
+- Muted Ink: `#525E6B` (6.33:1)
+- Monochrome Primary CTA: `#0F172A` with `#FFFFFF` ink (17.85:1)
+- Deliberate Single Accent (Cryptographic Seal): `#0D7A6F` with `#FFFFFF` ink (5.21:1)
+- Control Border: `#7A8694` (3.71:1 non-text contrast)
 
-### Dark Mode (Deliberate Security Ops Toggle)
-- Canvas: `#0C1322` (deep midnight navy, never flat `#111`)
-- Surface: `#141F35`
-- Primary Ink: `#F1F5F9` (16.94:1 on canvas)
-- Secondary Ink: `#CBD5E1` (11.07:1 on surface)
-- Muted Ink: `#94A3B8` (6.41:1 on surface)
-- Core Brand Sky: `#7DD3FC` (9.86:1 on surface)
-- Deliberate Accent Teal: `#2DD4BF` (8.83:1 on surface; `#042F2E` ink on teal buttons = 7.77:1)
-- Alert Crimson: `#FCA5A5` (8.66:1 on surface)
-- Control Border: `#7C8FA8` (4.97:1 on surface)
+### Dark Mode (Cohesive Editorial Obsidian)
+- Canvas: `#090D16`
+- Surface: `#101726`
+- Primary Ink: `#F1F5F9` (17.74:1)
+- Secondary Ink: `#CBD5E1` (12.06:1)
+- Muted Ink: `#94A3B8` (6.98:1)
+- Inverted Monochrome Primary CTA: `#F1F5F9` with `#090D16` ink (17.74:1)
+- Deliberate Jade Seal CTA: `#0D7A6F` with `#FFFFFF` ink (5.21:1); Jade text `#2DD4BF` (10.06:1)
+- Control Border: `#64748B` (3.76:1 non-text contrast)
 
 ## Typography
-- **Display & UI Sans:** `Be Vietnam Pro` — deliberately designed for Vietnamese diacritics with clear geometric proportions and strong legibility across light and dark modes (not default Inter/Geist/Space Grotesk).
-- **Cryptographic Mono:** `IBM Plex Mono` — used strictly for real SHA-256 digests, DID strings (`did:web:...`), Ed25519 fingerprints, and commit SHAs; never used for decorative headlines.
-- **Scale:** Fluid `clamp()` headings for responsive reflow across mobile, tablet, and desktop; body line-length constrained under 75 characters for prose.
+- **Display & UI Sans:** `Be Vietnam Pro` with sculptural Hero display scale (`clamp(2.25rem, 4.8vw, 3.85rem)`, tight `-0.035em` tracking).
+- **Cryptographic Mono:** `IBM Plex Mono` strictly for `did:web`, SHA-256 digests, dates, domain name, and M-codes.
 
-## Radius, Elevation & Motion
-- **Radius:** Sharp technical hierarchy: `4px` for inputs/tags/code digests, `8px` for primary cards and panels, `6px` for buttons (never all-pill uniformity).
-- **Elevation:** Flat structural 1px borders by default; subtle shadow reserved only for open modals/drawers and sticky navigation surface separation.
-- **Motion (Dial 1):** Crisp 150ms hover/focus/active transitions and modal/drawer reveal only; zero looping animations, zero scroll-jacking, full `prefers-reduced-motion` support.
-
-## Section Rhythm (Dial 3 — Content-Driven, Varied Composition)
-1. **M1 Identity Dossier:** Asymmetric 7/5 split (editorial identity + actions on left; live DID & real record ledger summary on right).
-2. **M3 Digital Competency (TT 02/2025/TT-BGDĐT):** Interactive split (Recharts Radar Chart answering 6-domain proficiency on left; selectable 6-domain breakdown with linked real evidence on right).
-3. **M4 Projects & Products:** Full-width flagship security case study followed by asymmetric two-column supporting project dossiers.
-4. **M2 Education & M6 Activities:** Side-by-side paired ledgers (vertical chronological timeline for M2 on left; year-grouped activity log for M6 on right).
-5. **M5 Achievements & Certificates:** Structured verification table/list with real SHA-256 fingerprint, QR modal, and `/verify/[code]` action.
-6. **M7 Security Notes / Blog:** Two-column reading list linking to full article pages (`/posts/[slug]`).
+## Section Rhythm (Dial 3)
+1. **Band 1 (Open Alabaster):** M1 Editorial Hero + Obsidian Cryptographic Identity Pass + Hairline M1-M7 Index Rail.
+2. **Band 2 (Full-Bleed Obsidian Showcase):** M3 6-Domain Circular 02/2025 Radar Chart + Interactive Domain Explorer.
+3. **Band 3 (Open Alabaster):** M4 Open Architectural Case-Study Monograph (`01`, `02`, hairline-separated) -> M2 Timeline + M6 Year Log -> M5 Elevated Verification Ledger -> M7 Magazine Reading List.

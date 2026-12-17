@@ -8,7 +8,6 @@ import {
   CloseMarkIcon,
   MenuLinesIcon,
   MoonModeIcon,
-  ShieldSealIcon,
   SunModeIcon,
 } from "@/components/Icons";
 
@@ -66,42 +65,28 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
       className="no-print sticky top-0 z-40 border-b backdrop-blur-md"
       style={{
         backgroundColor:
-          theme === "dark" ? "rgba(17, 26, 46, 0.88)" : "rgba(255, 255, 255, 0.9)",
-        borderColor: "var(--border-subtle)",
+          theme === "dark" ? "rgba(9, 13, 22, 0.86)" : "rgba(250, 250, 248, 0.88)",
+        borderColor: "var(--border-hairline)",
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        {/* Clean typographic domain wordmark */}
         <Link
           href="/"
           className="flex items-center gap-2.5 min-h-[44px] min-w-0 flex-1 md:flex-none"
           aria-label={`${ownerName} (${domainName})`}
         >
           <span
-            className="w-8 h-8 rounded-md flex items-center justify-center font-bold text-[11px] tracking-tight shrink-0"
-            style={{
-              backgroundColor: "var(--btn-primary-bg)",
-              color: "var(--btn-primary-fg)",
-            }}
-          >
-            PNH
-          </span>
-          <span className="flex flex-col leading-tight min-w-0">
-            <span
-              className="font-bold text-sm truncate"
-              style={{ color: "var(--ink-primary)" }}
-            >
-              {ownerName}
-            </span>
-            <span
-              className="font-mono-tech text-[11px] truncate"
-              style={{ color: "var(--accent-seal)" }}
-            >
-              {domainName}
-            </span>
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{ backgroundColor: "var(--accent-seal)" }}
+            title={locale === "vi" ? "Tên miền .id.vn đã xác thực eKYC" : "eKYC verified .id.vn domain"}
+          />
+          <span className="font-mono-tech font-semibold text-sm tracking-tight truncate" style={{ color: "var(--ink-primary)" }}>
+            {domainName}
           </span>
         </Link>
 
-        {/* Desktop & tablet navigation */}
+        {/* Quiet Editorial Desktop Navigation */}
         <nav
           aria-label={locale === "vi" ? "Điều hướng chính" : "Primary navigation"}
           className="hidden md:flex items-center gap-1"
@@ -116,30 +101,32 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="min-h-[44px] px-3.5 inline-flex items-center text-sm rounded-lg transition-colors whitespace-nowrap"
+                className="relative min-h-[44px] px-3.5 inline-flex items-center text-sm transition-colors whitespace-nowrap"
                 style={{
-                  color: active ? "var(--brand-primary)" : "var(--ink-secondary)",
-                  backgroundColor: active ? "var(--bg-subtle)" : "transparent",
+                  color: active ? "var(--ink-primary)" : "var(--ink-muted)",
                   fontWeight: active ? 600 : 500,
                 }}
               >
                 {item.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-3.5 right-3.5 h-[2px] rounded-full"
+                    style={{ backgroundColor: "var(--accent-seal)" }}
+                  />
+                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Utility controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Minimal Borderless Utility Controls */}
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button
             type="button"
             onClick={toggleLocale}
-            className="hidden sm:inline-flex min-h-[44px] min-w-[44px] px-2.5 rounded-lg border items-center justify-center text-xs font-semibold transition-colors"
-            style={{
-              borderColor: "var(--border-subtle)",
-              color: "var(--ink-secondary)",
-              backgroundColor: "var(--bg-surface)",
-            }}
+            className="hidden sm:inline-flex min-h-[44px] min-w-[44px] px-2 rounded-lg items-center justify-center text-xs font-semibold transition-colors hover:bg-[var(--bg-subtle)]"
+            style={{ color: "var(--ink-secondary)" }}
             aria-label={
               locale === "vi"
                 ? "Chuyển sang tiếng Anh"
@@ -152,12 +139,8 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           <button
             type="button"
             onClick={toggleTheme}
-            className="min-h-[44px] min-w-[44px] px-2.5 rounded-lg border inline-flex items-center justify-center transition-colors"
-            style={{
-              borderColor: "var(--border-subtle)",
-              color: "var(--ink-secondary)",
-              backgroundColor: "var(--bg-surface)",
-            }}
+            className="min-h-[44px] min-w-[44px] rounded-lg inline-flex items-center justify-center transition-colors hover:bg-[var(--bg-subtle)]"
+            style={{ color: "var(--ink-secondary)" }}
             aria-label={
               theme === "light"
                 ? locale === "vi"
@@ -171,36 +154,30 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             {theme === "light" ? <MoonModeIcon /> : <SunModeIcon />}
           </button>
 
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden md:flex items-center pl-1.5">
             {session ? (
               <button
                 type="button"
                 onClick={handleLogout}
-                className="btn-secondary text-xs"
+                className="btn-secondary text-xs py-2 px-3.5 min-h-[40px]"
               >
                 {locale === "vi" ? "Đăng xuất" : "Sign out"} ({session.role})
               </button>
             ) : (
-              <Link href="/login" className="btn-primary text-xs px-3.5">
-                <ShieldSealIcon className="w-4 h-4" />
-                <span>{locale === "vi" ? "Đăng nhập" : "Sign in"}</span>
+              <Link href="/login" className="btn-primary text-xs py-2 px-4 min-h-[40px]">
+                {locale === "vi" ? "Đăng nhập" : "Sign in"}
               </Link>
             )}
           </div>
 
-          {/* Mobile Menu Trigger (fits cleanly at 375px with >= 44px touch target) */}
           <button
             ref={menuBtnRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="md:hidden min-h-[44px] px-3 rounded-lg border inline-flex items-center gap-1.5 text-xs font-semibold shrink-0"
-            style={{
-              borderColor: "var(--border-control)",
-              color: "var(--ink-primary)",
-              backgroundColor: "var(--bg-surface)",
-            }}
+            className="md:hidden min-h-[44px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 hover:bg-[var(--bg-subtle)]"
+            style={{ color: "var(--ink-primary)" }}
           >
             {mobileOpen ? <CloseMarkIcon /> : <MenuLinesIcon />}
             <span>Menu</span>
@@ -217,7 +194,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           className="md:hidden border-t px-4 py-4 space-y-3"
           style={{
             backgroundColor: "var(--bg-surface)",
-            borderColor: "var(--border-subtle)",
+            borderColor: "var(--border-hairline)",
             boxShadow: "var(--shadow-overlay)",
           }}
         >
@@ -235,7 +212,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                   className="min-h-[44px] px-3 rounded-lg flex items-center text-sm"
                   style={{
                     backgroundColor: active ? "var(--bg-subtle)" : "transparent",
-                    color: active ? "var(--brand-primary)" : "var(--ink-primary)",
+                    color: active ? "var(--ink-primary)" : "var(--ink-secondary)",
                     fontWeight: active ? 600 : 500,
                   }}
                 >
@@ -246,14 +223,16 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           </div>
           <div
             className="pt-3 border-t flex flex-col gap-2"
-            style={{ borderColor: "var(--border-subtle)" }}
+            style={{ borderColor: "var(--border-hairline)" }}
           >
             <button
               type="button"
               onClick={toggleLocale}
               className="sm:hidden btn-secondary w-full text-sm"
             >
-              {locale === "vi" ? "Ngôn ngữ: Tiếng Việt (đổi sang EN)" : "Language: English (switch to VI)"}
+              {locale === "vi"
+                ? "Ngôn ngữ: Tiếng Việt (đổi sang EN)"
+                : "Language: English (switch to VI)"}
             </button>
             {session ? (
               <button
@@ -265,10 +244,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
               </button>
             ) : (
               <Link href="/login" className="btn-primary w-full text-sm">
-                <ShieldSealIcon className="w-4 h-4" />
-                <span>
-                  {locale === "vi" ? "Đăng nhập Quản trị / Xác thực" : "Admin / Verifier Sign in"}
-                </span>
+                {locale === "vi" ? "Đăng nhập Quản trị / Xác thực" : "Admin / Verifier Sign in"}
               </Link>
             )}
           </div>
