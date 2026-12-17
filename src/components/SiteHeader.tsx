@@ -73,7 +73,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
         {/* Clean typographic domain wordmark */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 min-h-[44px] min-w-0 flex-1 md:flex-none"
+          className="flex items-center gap-2.5 min-h-[44px] min-w-0 flex-1 lg:flex-none"
           aria-label={`${ownerName} (${domainName})`}
         >
           <span
@@ -89,7 +89,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
         {/* Quiet Editorial Desktop Navigation */}
         <nav
           aria-label={locale === "vi" ? "Điều hướng chính" : "Primary navigation"}
-          className="hidden md:flex items-center gap-1"
+          className="hidden lg:flex items-center gap-1"
         >
           {navItems.map((item) => {
             const active =
@@ -154,7 +154,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             {theme === "light" ? <MoonModeIcon /> : <SunModeIcon />}
           </button>
 
-          <div className="hidden md:flex items-center pl-1.5">
+          <div className="hidden lg:flex items-center pl-1.5">
             {session ? (
               <button
                 type="button"
@@ -176,7 +176,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="md:hidden min-h-[44px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 hover:bg-[var(--bg-subtle)]"
+            className="lg:hidden min-h-[44px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 hover:bg-[var(--bg-subtle)]"
             style={{ color: "var(--ink-primary)" }}
           >
             {mobileOpen ? <CloseMarkIcon /> : <MenuLinesIcon />}
@@ -191,7 +191,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           id="mobile-nav-drawer"
           role="dialog"
           aria-label={locale === "vi" ? "Trình đơn di động" : "Mobile navigation"}
-          className="md:hidden border-t px-4 py-4 space-y-3"
+          className="lg:hidden border-t px-4 py-4 space-y-3"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-hairline)",

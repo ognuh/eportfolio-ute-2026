@@ -28,7 +28,7 @@ const COMPACT_RADAR_LABELS_VI: Record<number, string> = {
   2: "Giao tiếp",
   3: "Sáng tạo",
   4: "An toàn",
-  5: "Giải quyết VĐ",
+  5: "Giải quyết",
   6: "Ứng dụng AI",
 };
 
@@ -112,8 +112,8 @@ export function DigitalCompetencySection({
                   <RadarChart
                     cx="50%"
                     cy="50%"
-                    outerRadius="62%"
-                    margin={{ top: 8, right: 32, bottom: 8, left: 32 }}
+                    outerRadius="56%"
+                    margin={{ top: 12, right: 44, bottom: 12, left: 44 }}
                     data={chartData}
                   >
                     <PolarGrid stroke="#253142" strokeDasharray="3 3" />
