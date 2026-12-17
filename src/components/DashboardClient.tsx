@@ -87,49 +87,27 @@ export function DashboardClient({
       <section
         id="m1-dinh-danh"
         aria-labelledby="m1-heading"
-        className="space-y-6 hero-reveal"
+        className="space-y-8 hero-reveal"
       >
-        <div className="space-y-7">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <div className="space-y-6">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 md:gap-8">
             {/* Identity Header */}
-            <div className="flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5 max-w-xl">
-              <div
-                aria-hidden="true"
-                className="hidden sm:flex w-14 h-14 rounded-full items-center justify-center font-mono-tech text-sm font-bold shrink-0 border"
-                style={{
-                  backgroundColor: "var(--bg-surface)",
-                  borderColor: "var(--border-hairline)",
-                  color: "var(--ink-primary)",
-                }}
-              >
-                {profile.avatarLabel}
-              </div>
-
-              <div className="space-y-1.5 min-w-0">
-                <div className="flex items-center gap-2.5">
-                  <div
-                    aria-hidden="true"
-                    className="sm:hidden w-9 h-9 rounded-full flex items-center justify-center font-mono-tech text-xs font-bold shrink-0 border"
-                    style={{
-                      backgroundColor: "var(--bg-surface)",
-                      borderColor: "var(--border-hairline)",
-                      color: "var(--ink-primary)",
-                    }}
-                  >
-                    {profile.avatarLabel}
-                  </div>
-                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                    M1 / {locale === "vi" ? "Giới thiệu và định danh số" : "Profile & Digital Identity"}
-                  </p>
-                </div>
-                <h1 id="m1-heading" className="heading-hero" style={{ color: "var(--ink-primary)" }}>
-                  {profile.fullName}
-                </h1>
-                <p className="text-sm sm:text-base font-semibold" style={{ color: "var(--accent-seal)" }}>
-                  {profile.specialization}
+            <div className="space-y-2 min-w-0 max-w-xl">
+              <p className="font-mono-tech text-xs font-semibold tracking-tight" style={{ color: "var(--accent-seal)" }}>
+                M1 / {locale === "vi" ? "Định danh số" : "Digital Identity"}
+              </p>
+              <h1 id="m1-heading" className="heading-hero" style={{ color: "var(--ink-primary)" }}>
+                {profile.fullName}
+              </h1>
+              <p className="text-sm sm:text-base font-semibold" style={{ color: "var(--accent-seal)" }}>
+                {profile.specialization}
+              </p>
+              <div className="text-xs sm:text-sm leading-relaxed space-y-0.5 pt-0.5" style={{ color: "var(--ink-secondary)" }}>
+                <p>
+                  {profile.faculty}, {profile.university}
                 </p>
-                <p className="text-xs sm:text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                  {profile.faculty}, {profile.university} · {locale === "vi" ? "Lớp" : "Class"} {profile.className} · MSSV: <span className="font-mono-tech">{profile.studentId}</span> · {profile.location}
+                <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                  {locale === "vi" ? `Lớp ${profile.className}` : `Class ${profile.className}`}, MSSV {profile.studentId}, {profile.location}
                 </p>
               </div>
             </div>
@@ -137,7 +115,7 @@ export function DashboardClient({
             {/* Clean Unified Digital Identity Summary Strip */}
             <aside
               aria-label={locale === "vi" ? "Thông số định danh số .id.vn" : ".id.vn digital identity proof"}
-              className="rounded-lg border p-4 md:w-[270px] space-y-3 shrink-0"
+              className="rounded-lg border p-4 md:w-[272px] space-y-3 shrink-0"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-hairline)",
@@ -179,7 +157,7 @@ export function DashboardClient({
                     {verifiedCount}/{verifications.length}
                   </div>
                   <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                    {locale === "vi" ? "Mục đã ký số" : "Signed items"}
+                    {locale === "vi" ? "Đã ký số" : "Signed"}
                   </div>
                 </div>
                 <div>
@@ -196,20 +174,20 @@ export function DashboardClient({
 
           {/* Summary & Career Goal */}
           <div
-            className="grid grid-cols-1 md:grid-cols-12 gap-5 pt-5 border-t"
+            className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-5 border-t"
             style={{ borderColor: "var(--border-hairline)" }}
           >
             <div className="md:col-span-7 space-y-1.5">
               <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
                 {locale === "vi" ? "Tóm tắt bản thân" : "Profile Summary"}
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--ink-primary)" }}>
+              <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "var(--ink-primary)" }}>
                 {locale === "vi" ? profile.summaryVi : profile.summaryEn}
               </p>
             </div>
             <div className="md:col-span-5 space-y-1.5">
               <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                {locale === "vi" ? "Mục tiêu nghề nghiệp" : "Career Objective"}
+                {locale === "vi" ? "Định hướng nghề nghiệp" : "Career Objective"}
               </h2>
               <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
                 {locale === "vi" ? profile.careerGoalVi : profile.careerGoalEn}
@@ -218,14 +196,11 @@ export function DashboardClient({
           </div>
 
           {/* Actions & Contact Links */}
-          <div
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t"
-            style={{ borderColor: "var(--border-hairline)" }}
-          >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
             <div className="flex flex-wrap items-center gap-2.5">
               <Link href="/cv" className="btn-primary">
                 <DocumentIcon />
-                <span>{locale === "vi" ? "Xem & Tải CV dạng PDF" : "Open & Print Resume (PDF)"}</span>
+                <span>{locale === "vi" ? "Xem & In CV (A4)" : "Open & Print Resume"}</span>
               </Link>
               <Link href="/verify" className="btn-secondary">
                 <ShieldSealIcon />
@@ -259,11 +234,14 @@ export function DashboardClient({
           </div>
         </div>
 
-        {/* Hairline Sequential M1-M7 Dashboard Index Rail */}
+        {/* Clean Sequential M1-M7 Dashboard Index Strip */}
         <nav
           aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
-          className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t"
-          style={{ borderColor: "var(--border-hairline)" }}
+          className="flex flex-wrap items-center gap-x-5 gap-y-1 px-4 py-1.5 rounded-lg border"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-hairline)",
+          }}
         >
           {quickNav.map((item) => (
             <a
@@ -341,16 +319,11 @@ export function DashboardClient({
                       {edu.program}
                     </p>
                   </div>
-                  <ul className="space-y-1.5 text-sm" style={{ color: "var(--ink-secondary)" }}>
+                  <div className="space-y-2 text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
                     {(locale === "vi" ? edu.highlightsVi : edu.highlightsEn).map((h) => (
-                      <li key={h} className="flex items-start gap-2.5 leading-relaxed">
-                        <span aria-hidden="true" style={{ color: "var(--accent-seal)" }}>
-                          -
-                        </span>
-                        <span>{h}</span>
-                      </li>
+                      <p key={h}>{h}</p>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               </li>
             ))}
@@ -419,8 +392,8 @@ export function DashboardClient({
                           {project.period}
                           {project.featured
                             ? locale === "vi"
-                              ? " · Dự án trọng tâm"
-                              : " · Flagship"
+                              ? " / Dự án trọng tâm"
+                              : " / Flagship"
                             : ""}
                         </p>
                         <h3 className="text-xl sm:text-2xl font-bold tracking-tight" style={{ color: "var(--ink-primary)" }}>
@@ -431,51 +404,72 @@ export function DashboardClient({
                     <VerificationBadge status={project.verifyStatus} locale={locale} />
                   </div>
 
-                  {/* Problem - Role - Outcome grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 sm:pl-9 text-sm">
-                    <div className="space-y-1.5">
-                      <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                        {locale === "vi" ? "Vấn đề cần giải quyết" : "Problem"}
-                      </h4>
-                      <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                        {locale === "vi" ? project.problemVi : project.problemEn}
-                      </p>
+                  {/* Problem - Role - Outcome grid (Asymmetric Featured vs Standard) */}
+                  {project.featured ? (
+                    <div
+                      className="sm:ml-9 pl-4 sm:pl-5 border-l-2 space-y-5 text-sm"
+                      style={{ borderColor: "var(--accent-seal)" }}
+                    >
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-1.5">
+                          <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                            {locale === "vi" ? "Bài toán đặt ra" : "Problem"}
+                          </h4>
+                          <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                            {locale === "vi" ? project.problemVi : project.problemEn}
+                          </p>
+                        </div>
+                        <div className="space-y-1.5">
+                          <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                            {locale === "vi" ? "Phần trực tiếp làm" : "Implementation"}
+                          </h4>
+                          <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                            {locale === "vi" ? project.roleVi : project.roleEn}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                          {locale === "vi" ? "Kết quả chạy thực tế" : "Deployed Outcome"}
+                        </h4>
+                        <p className="leading-relaxed font-medium" style={{ color: "var(--ink-primary)" }}>
+                          {locale === "vi" ? project.resultVi : project.resultEn}
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-1.5">
-                      <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                        {locale === "vi" ? "Vai trò thực hiện" : "Role"}
-                      </h4>
-                      <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                        {locale === "vi" ? project.roleVi : project.roleEn}
-                      </p>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:pl-9 text-sm">
+                      <div className="md:col-span-7 space-y-3">
+                        <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                          <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                            {locale === "vi" ? "Bài toán: " : "Context: "}
+                          </strong>
+                          {locale === "vi" ? project.problemVi : project.problemEn}
+                        </p>
+                        <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                          <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                            {locale === "vi" ? "Thực hiện: " : "Role: "}
+                          </strong>
+                          {locale === "vi" ? project.roleVi : project.roleEn}
+                        </p>
+                      </div>
+                      <div className="md:col-span-5 space-y-1.5">
+                        <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                          {locale === "vi" ? "Kết quả & minh chứng" : "Result & Evidence"}
+                        </h4>
+                        <p className="leading-relaxed" style={{ color: "var(--ink-primary)" }}>
+                          {locale === "vi" ? project.resultVi : project.resultEn}
+                        </p>
+                      </div>
                     </div>
-                    <div className="space-y-1.5">
-                      <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                        {locale === "vi" ? "Kết quả & minh chứng" : "Result & Evidence"}
-                      </h4>
-                      <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                        {locale === "vi" ? project.resultVi : project.resultEn}
-                      </p>
-                    </div>
-                  </div>
+                  )}
 
                   {/* Tools & Verification Footer */}
                   <div className="sm:pl-9 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
-                    <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {project.tools.map((tool) => (
-                          <span
-                            key={tool}
-                            className="px-2.5 py-0.5 rounded text-xs font-mono-tech font-medium"
-                            style={{
-                              backgroundColor: "var(--bg-subtle)",
-                              color: "var(--ink-secondary)",
-                            }}
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="space-y-2">
+                      <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                        {project.tools.join(" / ")}
+                      </p>
                       <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
                         {project.repoUrl && (
                           <a
@@ -787,17 +781,14 @@ export function DashboardClient({
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     {post.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded text-[11px] font-mono-tech"
-                        style={{
-                          backgroundColor: "var(--bg-subtle)",
-                          color: "var(--ink-muted)",
-                        }}
+                        className="text-[11px] font-mono-tech"
+                        style={{ color: "var(--ink-muted)" }}
                       >
-                        {tag}
+                        #{tag}
                       </span>
                     ))}
                   </div>

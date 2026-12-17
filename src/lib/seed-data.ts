@@ -69,13 +69,13 @@ export function createSeedBundle(): SeedBundle {
     specialization: "Định hướng Phát triển An toàn thông tin",
     domainName,
     summaryVi:
-      "Sinh viên năm nhất ngành Công nghệ thông tin (Lớp 26T3, Khóa K26), định hướng Phát triển An toàn thông tin. Tập trung xây dựng các ứng dụng web thực tế, rèn luyện tư duy bảo vệ dữ liệu người dùng và thử nghiệm thị giác máy tính chạy cục bộ trên trình duyệt.",
+      "Sinh viên năm nhất lớp 26T3 (Khóa K26), Khoa Công nghệ số, ĐH Sư phạm Kỹ thuật Đà Nẵng. Mình theo hướng phát triển an toàn thông tin bằng cách tự dựng các ứng dụng web đầy đủ, rà soát kỹ luồng phân quyền và thử nghiệm thị giác máy tính chạy cục bộ trên trình duyệt.",
     summaryEn:
-      "First-year Information Technology student (Class 26T3, Cohort K26) focusing on Information Security Development. Building practical web applications, practicing client-side privacy and access-control rules, and experimenting with browser-based computer vision.",
+      "First-year student in Class 26T3 (Cohort K26) at UTE Danang focusing on Information Security Development. I learn by shipping complete web apps, checking access-control rules firsthand, and running client-side computer vision in the browser.",
     careerGoalVi:
-      "Xây dựng nền tảng vững chắc về lập trình web, mạng máy tính và bảo mật ứng dụng trong quá trình học đại học, từng bước hướng tới vai trò kỹ sư phát triển phần mềm an toàn.",
+      "Rèn chắc kiến thức lập trình web, mạng máy tính và kiểm thử bảo mật ứng dụng trong quá trình học đại học để làm kỹ sư phát triển phần mềm an toàn.",
     careerGoalEn:
-      "Building strong fundamentals in web development, computer networks, and application security during university, progressing toward secure software engineering.",
+      "Build solid fundamentals in web programming, networking, and application security throughout university toward a secure software engineering role.",
     email: "phamnguyenhung.dev@gmail.com",
     githubUrl: "https://github.com/ognuh",
     linkedinUrl: "https://cvso.danhba.id.vn/cv/phamhung08",
@@ -92,14 +92,12 @@ export function createSeedBundle(): SeedBundle {
       period: "2026 - Nay (Khóa K26)",
       gpaNote: "Sinh viên năm nhất Khóa K26 (Lớp 26T3), Khoa Công nghệ số",
       highlightsVi: [
-        "Học tập các học phần nền tảng năm nhất về Công nghệ thông tin, lập trình cơ sở và hệ thống máy tính.",
-        "Tự thực hành phát triển ứng dụng web (React, TypeScript, Next.js), rà soát quy tắc bảo mật dữ liệu (Firestore Rules, SHA-256) và thị giác máy tính trên trình duyệt.",
-        "Tham gia Cuộc thi Thiết kế hồ sơ năng lực số e-Portfolio 2026 (Bảng A - Tự phát triển) do Khoa Công nghệ số và VNNIC tổ chức.",
+        "Theo học các học phần nền tảng năm nhất về lập trình, cấu trúc máy tính và mạng căn bản tại Khoa Công nghệ số.",
+        "Tự phát triển 3 ứng dụng web bằng React, TypeScript, Next.js và tham gia cuộc thi e-Portfolio 2026 Bảng A để thực hành định danh .id.vn.",
       ],
       highlightsEn: [
-        "Studying first-year IT fundamentals, programming basics, and computer systems.",
-        "Hands-on practice in web development (React, TypeScript, Next.js), data security rules (Firestore Rules, SHA-256), and browser-based computer vision.",
-        "Participating in e-Portfolio 2026 (Track A) organized by Faculty of Digital Technology (UTE) and VNNIC.",
+        "Completing first-year coursework in programming, computer architecture, and networking fundamentals at the Faculty of Digital Technology.",
+        "Built 3 web applications with React, TypeScript, and Next.js while entering e-Portfolio 2026 Track A to practice .id.vn digital identity.",
       ],
       sortOrder: 1,
     },
@@ -114,7 +112,7 @@ export function createSeedBundle(): SeedBundle {
       proficiency: 3,
       levelLabel: "Bậc 3 (Trung cấp)",
       evidenceNote:
-        "Thiết kế cấu trúc dữ liệu Firestore ẩn danh và viết bài kiểm thử cho quy tắc truy cập trong dự án Tư vấn tâm lý học đường.",
+        "Thiết kế mô hình dữ liệu Firestore ẩn danh và viết unit test kiểm tra quyền truy cập trong dự án Web Tư vấn tâm lý học đường.",
       evidenceRef: "tu-van-tam-ly-hoc-duong",
       sortOrder: 1,
     },
@@ -126,7 +124,7 @@ export function createSeedBundle(): SeedBundle {
       proficiency: 4,
       levelLabel: "Bậc 4 (Trung cấp)",
       evidenceNote:
-        "Hoàn tất eKYC tên miền phamhung08.id.vn, cấu hình DNS/HTTPS trên Vercel và quản lý mã nguồn các dự án qua GitHub.",
+        "Hoàn tất eKYC tên miền phamhung08.id.vn, cấu hình DNS/HTTPS trên Vercel và quản lý lịch sử mã nguồn trên GitHub.",
       evidenceRef: "eportfolio-verifiable-identity",
       sortOrder: 2,
     },
@@ -138,7 +136,7 @@ export function createSeedBundle(): SeedBundle {
       proficiency: 6,
       levelLabel: "Bậc 6 (Nâng cao)",
       evidenceNote:
-        "Trực tiếp triển khai 03 sản phẩm web chạy thực tế: e-Portfolio phamhung08.id.vn, Web Tư vấn tâm lý học đường và VisionArcade.",
+        "Tự dựng và đưa lên mạng 3 ứng dụng web: e-Portfolio phamhung08.id.vn, Web Tư vấn tâm lý học đường và VisionArcade.",
       evidenceRef: "eportfolio-verifiable-identity",
       sortOrder: 3,
     },
@@ -150,7 +148,7 @@ export function createSeedBundle(): SeedBundle {
       proficiency: 6,
       levelLabel: "Bậc 6 (Nâng cao)",
       evidenceNote:
-        "Rà soát và vá lỗi lộ recovery token bằng mã băm SHA-256 trong dự án Tư vấn tâm lý; áp dụng băm mật khẩu bcrypt và ký số Ed25519 trên e-Portfolio.",
+        "Thay cơ chế lưu recovery token thô bằng mã băm SHA-256 trong dự án Tâm lý học đường; băm mật khẩu bằng bcrypt và ký minh chứng Ed25519 trên e-Portfolio.",
       evidenceRef: "tu-van-tam-ly-hoc-duong",
       sortOrder: 4,
     },
@@ -162,7 +160,7 @@ export function createSeedBundle(): SeedBundle {
       proficiency: 6,
       levelLabel: "Bậc 6 (Nâng cao)",
       evidenceNote:
-        "Tối ưu luồng nhận diện cử chỉ trên WebGL2 trong VisionArcade và thiết lập môi trường triển khai Vercel / Docker cho e-Portfolio.",
+        "Giữ khung hình nhận diện cử chỉ ổn định trên WebGL2 trong VisionArcade và cấu hình chạy Docker / Vercel cho e-Portfolio.",
       evidenceRef: "vision-arcade",
       sortOrder: 5,
     },
@@ -174,7 +172,7 @@ export function createSeedBundle(): SeedBundle {
       proficiency: 7,
       levelLabel: "Bậc 7 (Chuyên sâu)",
       evidenceNote:
-        "Tích hợp mô hình nhận diện bàn tay @mediapipe/tasks-vision chạy trực tiếp trên trình duyệt trong VisionArcade, luồng sàng lọc RAG trong dự án Tâm lý và ứng dụng AI tăng tốc phát triển phần mềm có kiểm chứng.",
+        "Chạy mô hình nhận diện bàn tay @mediapipe/tasks-vision ngay trên trình duyệt cho VisionArcade và tích hợp tra cứu RAG trong Web Tư vấn tâm lý.",
       evidenceRef: "vision-arcade",
       sortOrder: 6,
     },
@@ -184,23 +182,23 @@ export function createSeedBundle(): SeedBundle {
     {
       id: "proj-eportfolio-1",
       slug: "eportfolio-verifiable-identity",
-      titleVi: "Hệ thống e-Portfolio Định danh số có Chứng thực Mật mã (.id.vn + Ed25519)",
-      titleEn: "Cryptographically Verifiable e-Portfolio System (.id.vn + Ed25519)",
+      titleVi: "e-Portfolio Định danh số có Chữ ký Mật mã (.id.vn)",
+      titleEn: "Cryptographically Signed e-Portfolio (.id.vn + Ed25519)",
       featured: true,
       period: "12/2026 - Nay",
       problemVi:
-        "Hồ sơ năng lực cá nhân dạng PDF hoặc trang tĩnh khó giúp người xem kiểm chứng tính nguyên vẹn của dự án và minh chứng sau khi công bố.",
+        "Hồ sơ PDF hoặc trang giới thiệu tĩnh không cho người xem cách kiểm tra xem dự án hay chứng chỉ có bị chỉnh sửa sau khi công bố hay không.",
       problemEn:
-        "Static resumes and web pages offer no simple way for reviewers to confirm whether listed projects or evidence were altered after publication.",
+        "Static PDF resumes offer no simple way for reviewers to verify if listed projects or credentials were edited after publication.",
       roleVi:
-        "Xây dựng ứng dụng web Full-stack với phân quyền 3 vai trò (Khách, Quản trị, Người xác thực), công bố khóa công khai theo chuẩn did:web và kiểm tra toàn vẹn minh chứng bằng SHA-256 + Ed25519.",
+        "Thiết kế và lập trình ứng dụng Next.js phân quyền 3 vai trò (Khách, Quản trị, Người xác thực), công bố khóa công khai tại /.well-known/did.json và ký kiểm tra toàn vẹn dữ liệu bằng SHA-256 + Ed25519.",
       roleEn:
-        "Built a full-stack web app with 3-role RBAC (Guest, Admin, Verifier), published a did:web public key document, and implemented SHA-256 + Ed25519 evidence verification.",
-      tools: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Node Crypto (Ed25519)", "Docker"],
+        "Built a Next.js app with 3-role RBAC (Guest, Admin, Verifier), published a did:web public key at /.well-known/did.json, and added SHA-256 + Ed25519 integrity verification.",
+      tools: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Ed25519", "Docker"],
       resultVi:
-        "Vận hành trực tiếp trên tên miền quốc gia https://phamhung08.id.vn (HTTPS), cung cấp trang xuất CV PDF 3 mẫu, tài liệu /.well-known/did.json và cổng kiểm tra /verify có mã QR.",
+        "Chạy ổn định trên tên miền quốc gia phamhung08.id.vn (HTTPS), có trang in CV A4 3 mẫu và cổng kiểm tra /verify kèm mã QR.",
       resultEn:
-        "Deployed live at https://phamhung08.id.vn with HTTPS, 3 printable CV templates, /.well-known/did.json, and a public QR /verify portal.",
+        "Live on phamhung08.id.vn over HTTPS with 3 printable CV templates, a /.well-known/did.json endpoint, and QR verification at /verify.",
       repoUrl: "https://github.com/ognuh/eportfolio-ute-2026",
       demoUrl: `https://${domainName}`,
       evidenceUrl: `https://${domainName}/.well-known/did.json`,
@@ -212,23 +210,23 @@ export function createSeedBundle(): SeedBundle {
     {
       id: "proj-tam-ly-2",
       slug: "tu-van-tam-ly-hoc-duong",
-      titleVi: "Kênh Tư vấn Tâm lý Học đường Ẩn danh (Web & Bảo mật Phiên Firestore)",
-      titleEn: "Anonymous School Counseling Web App (React & Firestore Security)",
+      titleVi: "Kênh Tư vấn Tâm lý Học đường Ẩn danh",
+      titleEn: "Anonymous School Counseling Web App",
       featured: false,
       period: "11/2026 - 12/2026",
       problemVi:
-        "Học sinh cần một kênh chia sẻ tâm lý học đường ẩn danh, có phân loại mức độ rủi ro ban đầu và đảm bảo phiên trao đổi không bị lộ thông tin hay chiếm quyền trái phép.",
+        "Học sinh cần nơi chia sẻ tâm lý học đường không cần lộ danh tính, đồng thời giữ an toàn tuyệt đối cho mã khôi phục phiên để người lạ không thể đọc trộm.",
       problemEn:
-        "Students need an anonymous school counseling channel with initial risk screening and strict session privacy protection against unauthorized takeover.",
+        "Students need an anonymous counseling space with basic risk screening and strict session recovery protection.",
       roleVi:
-        "Phát triển giao diện web React + Vite kết nối Firebase Firestore, xây dựng luồng sàng lọc/tra cứu RAG cơ bản, thực hiện rà soát bảo mật Firestore Rules (chuyển recovery token sang lưu hash SHA-256 trong tài liệu riêng) và viết unit test kiểm tra quy tắc truy cập.",
+        "Xây dựng giao diện React + Vite nối Firebase Firestore, ghép luồng sàng lọc RAG, viết lại Firestore Rules để tách và băm SHA-256 toàn bộ recovery token, rồi viết unit test kiểm tra quy tắc.",
       roleEn:
-        "Developed the React + Vite frontend on Firebase Firestore, built risk-screening and RAG support flows, audited Firestore Rules (migrating recovery tokens to SHA-256 hashes in private documents), and added rule unit tests.",
+        "Built the React + Vite UI on Firebase Firestore, wired a RAG triage flow, refactored Firestore Rules to store SHA-256 recovery hashes in private docs, and wrote rule unit tests.",
       tools: ["React", "Vite", "Tailwind CSS", "Firebase Firestore", "Firestore Rules", "Node Test"],
       resultVi:
-        "Triển khai bản web chạy trực tiếp tại du-an-tam-ly.vercel.app; khắc phục lỗi chiếm phiên bằng SHA-256 recovery hash và tự động hóa kiểm thử luồng rủi ro cùng quy tắc Firestore.",
+        "Đưa bản chạy thử lên du-an-tam-ly.vercel.app; chặn lỗ hổng đọc lén phiên qua recovery token thô và tự động kiểm thử quyền đọc ghi.",
       resultEn:
-        "Deployed live at du-an-tam-ly.vercel.app; patched session takeover risk using SHA-256 recovery hashes and automated risk-flow and Firestore rule tests.",
+        "Deployed live at du-an-tam-ly.vercel.app; eliminated plaintext token exposure with SHA-256 hashes and automated Firestore rule checks.",
       repoUrl: null,
       demoUrl: "https://du-an-tam-ly.vercel.app",
       evidenceUrl: "https://du-an-tam-ly.vercel.app",
@@ -240,23 +238,23 @@ export function createSeedBundle(): SeedBundle {
     {
       id: "proj-vision-arcade-3",
       slug: "vision-arcade",
-      titleVi: "VisionArcade: Nhận diện Cử chỉ Bàn tay & Đồ họa Thời gian thực (MediaPipe + WebGL2)",
-      titleEn: "VisionArcade: Real-Time Hand Gesture Vision & WebGL2 Visual Effects",
+      titleVi: "VisionArcade: Điều khiển Đồ họa WebGL2 bằng Cử chỉ Bàn tay",
+      titleEn: "VisionArcade: Browser Hand Tracking & WebGL2",
       featured: false,
       period: "11/2026",
       problemVi:
-        "Xây dựng trải nghiệm thị giác máy tính tương tác bằng cử chỉ bàn tay trực tiếp trên trình duyệt với tốc độ mượt mà, đồng thời xử lý toàn bộ hình ảnh camera cục bộ trên máy người dùng để giữ quyền riêng tư.",
+        "Tạo giao diện tương tác cử chỉ bàn tay mượt trên trình duyệt mà toàn bộ luồng camera chỉ xử lý cục bộ trên máy người dùng, không tải video lên máy chủ.",
       problemEn:
-        "Build a smooth real-time hand-gesture computer vision experience in the browser while keeping all camera frames processed locally on-device for privacy.",
+        "Run smooth hand-gesture visual interactions directly in the browser without uploading camera frames to a server.",
       roleVi:
-        "Lập trình ứng dụng TypeScript + React tích hợp @mediapipe/tasks-vision nhận diện khớp bàn tay theo thời gian thực và kết hợp Three.js (WebGL2) để điều khiển hiệu ứng lăng kính, ảnh nhiệt và VFX.",
+        "Viết ứng dụng TypeScript + React dùng @mediapipe/tasks-vision theo dõi 21 khớp bàn tay theo thời gian thực và nối tọa độ sang Three.js (WebGL2) để đổi hiệu ứng hình ảnh.",
       roleEn:
-        "Built a TypeScript + React web app integrating @mediapipe/tasks-vision for real-time hand landmark tracking with Three.js (WebGL2) prism, thermal, and VFX shaders.",
+        "Built a TypeScript + React app combining @mediapipe/tasks-vision hand landmark tracking with Three.js (WebGL2) shader effects.",
       tools: ["TypeScript", "React", "Vite", "MediaPipe Tasks Vision", "Three.js (WebGL2)", "Tailwind CSS"],
       resultVi:
-        "Công khai mã nguồn trên GitHub và triển khai trực tiếp tại visionarcade.vercel.app, cho phép tương tác cử chỉ thời gian thực ngay trên trình duyệt không cần gửi dữ liệu camera về máy chủ.",
+        "Mở mã nguồn tại github.com/ognuh/VisionArcade và chạy trực tiếp trên visionarcade.vercel.app với toàn bộ bước nhận diện thực hiện trên thiết bị khách.",
       resultEn:
-        "Published open-source on GitHub and deployed live at visionarcade.vercel.app, running client-side gesture tracking without uploading camera frames to any server.",
+        "Open-sourced at github.com/ognuh/VisionArcade and live at visionarcade.vercel.app with all vision inference running client-side.",
       repoUrl: "https://github.com/ognuh/VisionArcade",
       demoUrl: "https://visionarcade.vercel.app",
       evidenceUrl: "https://visionarcade.vercel.app",
@@ -369,28 +367,16 @@ Each evidence record is serialized deterministically and hashed with SHA-256. Up
         "Thay vì chấm phần trăm kỹ năng theo cảm tính, mình đối chiếu từng miền năng lực số (bậc 3 đến 7) với các dự án thực tế đã triển khai.",
       excerptEn:
         "Instead of arbitrary skill percentages, mapping Circular 02/2025 levels (3 to 7) directly to real deployed projects.",
-      contentVi: `Khi làm CV sinh viên, việc tự chấm "React 85%" hay "Security 70%" thường thiếu căn cứ rõ ràng.
+      contentVi: `Khi làm CV sinh viên, việc tự chấm "React 85%" hay "Security 70%" thường thiếu căn cứ đối chiếu.
 
-Thông tư 02/2025/TT-BGDĐT đưa ra Khung năng lực số gồm 6 miền và thang 8 bậc (1-2 Cơ bản, 3-4 Trung cấp, 5-6 Nâng cao, 7-8 Chuyên sâu):
-- Miền 1: Khai thác dữ liệu và thông tin
-- Miền 2: Giao tiếp và hợp tác trong môi trường số
-- Miền 3: Sáng tạo nội dung số
-- Miền 4: An toàn
-- Miền 5: Giải quyết vấn đề
-- Miền 6: Ứng dụng trí tuệ nhân tạo (AI)
+Thông tư 02/2025/TT-BGDĐT chia năng lực số thành 6 miền gồm Dữ liệu và thông tin, Giao tiếp và hợp tác, Sáng tạo nội dung số, An toàn, Giải quyết vấn đề và Ứng dụng AI trên thang 8 bậc (1-2 Cơ bản, 3-4 Trung cấp, 5-6 Nâng cao, 7-8 Chuyên sâu).
 
-Là sinh viên năm nhất K26, mình tự đánh giá năng lực theo từng miền từ Bậc 3 đến Bậc 7 dựa trên kết quả sản phẩm thực tế (nổi bật ở nhóm Ứng dụng AI, Sáng tạo nội dung số, Giải quyết vấn đề và An toàn), gắn trực tiếp với 3 dự án đã làm (e-Portfolio .id.vn, Web Tư vấn tâm lý học đường và VisionArcade) để tiếp tục hoàn thiện trong các học kỳ tới.`,
+Là sinh viên năm nhất K26, mình gắn từng bậc đánh giá từ Bậc 3 đến Bậc 7 trực tiếp vào 3 dự án đã triển khai (e-Portfolio .id.vn, Web Tư vấn tâm lý học đường và VisionArcade) thay vì ghi phần trăm cảm tính, làm rõ điểm đã làm được và phần còn phải học thêm ở các học kỳ sau.`,
       contentEn: `Writing "React 85%" on a student resume lacks a shared rubric.
 
-Circular 02/2025/TT-BGDDT defines 6 digital competency domains across an 8-level scale (1-2 Foundation, 3-4 Intermediate, 5-6 Advanced, 7-8 Specialized):
-- Domain 1: Information and data literacy
-- Domain 2: Communication and collaboration
-- Domain 3: Digital content creation
-- Domain 4: Safety and security
-- Domain 5: Problem solving
-- Domain 6: Artificial intelligence application
+Circular 02/2025/TT-BGDDT defines six digital domains across an 8-level scale (Data, Collaboration, Digital Creation, Safety, Problem Solving, and AI Use from Level 1 to 8).
 
-As a first-year K26 student, I mapped my competency across Level 3 to Level 7 based on delivered projects (strongest in AI Application, Digital Content Creation, Problem Solving, and Security), linking each domain to my three real web projects (e-Portfolio .id.vn, Anonymous School Counseling Web App, and VisionArcade).`,
+As a first-year K26 student, I mapped levels 3 through 7 directly to three deployed projects (e-Portfolio .id.vn, Anonymous School Counseling Web App, and VisionArcade) so every rating points to concrete code rather than arbitrary percentages.`,
       tags: ["Thông tư 02/2025", "Năng lực số", "K26"],
       publishedAt: "2026-12-17",
       isPlaceholder: false,

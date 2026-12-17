@@ -101,8 +101,11 @@ export function DigitalCompetencySection({
               : "Six digital competency domains (Circular 02/2025)"}
           </h2>
         </div>
-        <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-          {locale === "vi" ? "Thang đánh giá 8 bậc" : "8-level scale"}
+        <span
+          className="font-mono-tech text-xs shrink-0 whitespace-nowrap"
+          style={{ color: "var(--ink-muted)" }}
+        >
+          {locale === "vi" ? "Thang 8 bậc" : "8-level scale"}
         </span>
       </div>
 
@@ -113,10 +116,16 @@ export function DigitalCompetencySection({
             : "No skills recorded yet. Sign in to Admin (/admin) to add skills mapped to the 6 domains."}
         </div>
       ) : (
-        <div className="dossier-panel p-5 sm:p-7">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="pt-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left: Unified Theme-Aware Radar Chart */}
-            <div className="lg:col-span-5 space-y-4">
+            <div
+              className="lg:col-span-5 rounded-lg border p-5 space-y-4"
+              style={{
+                backgroundColor: "var(--bg-surface)",
+                borderColor: "var(--border-hairline)",
+              }}
+            >
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold" style={{ color: "var(--ink-primary)" }}>
                   {locale === "vi" ? "Biểu đồ phân bố năng lực" : "Competency profile"}
@@ -236,26 +245,24 @@ export function DigitalCompetencySection({
                 })}
               </div>
 
-              <div role="tabpanel" className="space-y-4">
+              <div role="tabpanel" className="space-y-4 pt-1">
                 <div className="space-y-1.5">
                   <h3 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
                     {locale === "vi"
                       ? `Miền ${activeDomainMeta.code}: ${activeDomainMeta.titleVi}`
                       : `Domain ${activeDomainMeta.code}: ${activeDomainMeta.titleEn}`}
                   </h3>
-                  <ul className="space-y-1 text-xs" style={{ color: "var(--ink-muted)" }}>
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>
                     {(locale === "vi"
                       ? activeDomainMeta.componentsVi
                       : activeDomainMeta.componentsEn
-                    ).map((comp) => (
-                      <li key={comp}>- {comp}</li>
-                    ))}
-                  </ul>
+                    ).join("; ")}
+                  </p>
                 </div>
 
-                <div className="space-y-3">
+                <div className="divide-y border-t" style={{ borderColor: "var(--border-hairline)" }}>
                   {activeSkills.length === 0 ? (
-                    <p className="text-sm" style={{ color: "var(--ink-muted)" }}>
+                    <p className="py-4 text-sm" style={{ color: "var(--ink-muted)" }}>
                       {locale === "vi"
                         ? "Chưa có kỹ năng nào được gán cho miền này."
                         : "No skills assigned to this domain yet."}
@@ -264,17 +271,14 @@ export function DigitalCompetencySection({
                     activeSkills.map((sk) => (
                       <div
                         key={sk.id}
-                        className="p-4 rounded-xl border space-y-2"
-                        style={{
-                          backgroundColor: "var(--bg-canvas)",
-                          borderColor: "var(--border-hairline)",
-                        }}
+                        className="py-4 space-y-2.5"
+                        style={{ borderColor: "var(--border-hairline)" }}
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <span className="text-sm font-semibold" style={{ color: "var(--ink-primary)" }}>
                             {sk.name}
                           </span>
-                          <span className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                          <span className="font-mono-tech text-xs font-semibold shrink-0" style={{ color: "var(--accent-seal)" }}>
                             {sk.levelLabel} ({sk.proficiency}/8)
                           </span>
                         </div>
@@ -284,7 +288,7 @@ export function DigitalCompetencySection({
                           aria-hidden="true"
                         >
                           <div
-                            className="h-full rounded-full"
+                            className="h-full rounded-full transition-all duration-300"
                             style={{
                               width: `${(sk.proficiency / 8) * 100}%`,
                               backgroundColor: "var(--accent-seal)",
@@ -301,26 +305,24 @@ export function DigitalCompetencySection({
 
                 {linkedProjects.length > 0 && (
                   <div
-                    className="pt-3 border-t flex flex-wrap items-center gap-2"
+                    className="pt-3 border-t space-y-1.5"
                     style={{ borderColor: "var(--border-hairline)" }}
                   >
-                    <span className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                      {locale === "vi" ? "Dự án minh chứng:" : "Linked evidence:"}
+                    <span className="block font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                      {locale === "vi" ? "Minh chứng từ dự án" : "Linked projects"}
                     </span>
-                    {linkedProjects.map((p) => (
-                      <a
-                        key={p.id}
-                        href={`#project-${p.slug}`}
-                        className="min-h-[36px] inline-flex items-center px-3 py-1 rounded-md border text-xs font-semibold transition-colors hover:underline underline-offset-4"
-                        style={{
-                          backgroundColor: "var(--bg-seal)",
-                          borderColor: "var(--border-hairline)",
-                          color: "var(--accent-seal)",
-                        }}
-                      >
-                        {locale === "vi" ? p.titleVi : p.titleEn}
-                      </a>
-                    ))}
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+                      {linkedProjects.map((p) => (
+                        <a
+                          key={p.id}
+                          href={`#project-${p.slug}`}
+                          className="min-h-[36px] inline-flex items-center text-xs font-semibold hover:underline underline-offset-4"
+                          style={{ color: "var(--accent-seal)" }}
+                        >
+                          {locale === "vi" ? p.titleVi : p.titleEn}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>

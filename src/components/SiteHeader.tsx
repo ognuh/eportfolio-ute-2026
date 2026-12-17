@@ -83,19 +83,18 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           borderColor: "var(--border-hairline)",
         }}
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           {/* Clean typographic domain wordmark */}
           <Link
             href="/"
             className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 lg:flex-none"
             aria-label={`${ownerName} (${domainName})`}
+            title={locale === "vi" ? "Tên miền .id.vn đã xác thực eKYC" : "eKYC verified .id.vn domain"}
           >
             <span
-              className="w-2 h-2 rounded-full shrink-0"
-              style={{ backgroundColor: "var(--accent-seal)" }}
-              title={locale === "vi" ? "Tên miền .id.vn đã xác thực eKYC" : "eKYC verified .id.vn domain"}
-            />
-            <span className="font-mono-tech font-semibold text-sm tracking-tight truncate" style={{ color: "var(--ink-primary)" }}>
+              className="font-mono-tech font-semibold text-sm tracking-tight truncate"
+              style={{ color: "var(--ink-primary)" }}
+            >
               {domainName}
             </span>
           </Link>
