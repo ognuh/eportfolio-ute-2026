@@ -135,8 +135,8 @@ export function createSeedBundle(): SeedBundle {
       name: "Phát triển ứng dụng Web (React, TypeScript, Next.js, Tailwind CSS)",
       category: "Phát triển Web",
       domainCode: 3,
-      proficiency: 5,
-      levelLabel: "Bậc 5 (Nâng cao)",
+      proficiency: 6,
+      levelLabel: "Bậc 6 (Nâng cao)",
       evidenceNote:
         "Trực tiếp triển khai 03 sản phẩm web chạy thực tế: e-Portfolio phamhung08.id.vn, Web Tư vấn tâm lý học đường và VisionArcade.",
       evidenceRef: "eportfolio-verifiable-identity",
@@ -147,8 +147,8 @@ export function createSeedBundle(): SeedBundle {
       name: "Bảo mật cơ bản cho ứng dụng web (Firestore Rules, SHA-256, Ed25519, HttpOnly Cookie)",
       category: "An toàn thông tin",
       domainCode: 4,
-      proficiency: 4,
-      levelLabel: "Bậc 4 (Trung cấp)",
+      proficiency: 6,
+      levelLabel: "Bậc 6 (Nâng cao)",
       evidenceNote:
         "Rà soát và vá lỗi lộ recovery token bằng mã băm SHA-256 trong dự án Tư vấn tâm lý; áp dụng băm mật khẩu bcrypt và ký số Ed25519 trên e-Portfolio.",
       evidenceRef: "tu-van-tam-ly-hoc-duong",
@@ -159,8 +159,8 @@ export function createSeedBundle(): SeedBundle {
       name: "Xử lý bài toán thời gian thực trên trình duyệt và gỡ lỗi triển khai hệ thống",
       category: "Giải quyết vấn đề",
       domainCode: 5,
-      proficiency: 4,
-      levelLabel: "Bậc 4 (Trung cấp)",
+      proficiency: 6,
+      levelLabel: "Bậc 6 (Nâng cao)",
       evidenceNote:
         "Tối ưu luồng nhận diện cử chỉ trên WebGL2 trong VisionArcade và thiết lập môi trường triển khai Vercel / Docker cho e-Portfolio.",
       evidenceRef: "vision-arcade",
@@ -168,13 +168,13 @@ export function createSeedBundle(): SeedBundle {
     },
     {
       id: "skill-d6",
-      name: "Ứng dụng Thị giác máy tính (MediaPipe) và luồng hỗ trợ tra cứu RAG cơ bản",
+      name: "Ứng dụng Thị giác máy tính (MediaPipe), luồng tra cứu RAG và tích hợp AI vào sản phẩm",
       category: "Ứng dụng AI & CV",
       domainCode: 6,
-      proficiency: 5,
-      levelLabel: "Bậc 5 (Nâng cao)",
+      proficiency: 7,
+      levelLabel: "Bậc 7 (Chuyên sâu)",
       evidenceNote:
-        "Tích hợp mô hình nhận diện bàn tay @mediapipe/tasks-vision chạy trực tiếp trên trình duyệt trong VisionArcade và luồng sàng lọc trong dự án Tâm lý học đường.",
+        "Tích hợp mô hình nhận diện bàn tay @mediapipe/tasks-vision chạy trực tiếp trên trình duyệt trong VisionArcade, luồng sàng lọc RAG trong dự án Tâm lý và ứng dụng AI tăng tốc phát triển phần mềm có kiểm chứng.",
       evidenceRef: "vision-arcade",
       sortOrder: 6,
     },
@@ -366,9 +366,9 @@ Each evidence record is serialized deterministically and hashed with SHA-256. Up
       titleVi: "Tự đánh giá 6 miền năng lực số Thông tư 02/2025 từ góc nhìn sinh viên năm nhất",
       titleEn: "Self-assessing the 6 Circular 02/2025 digital domains as a first-year student",
       excerptVi:
-        "Thay vì chấm phần trăm kỹ năng theo cảm tính, mình đối chiếu từng miền năng lực số (bậc 3 đến 5) với các dự án thực tế đã triển khai.",
+        "Thay vì chấm phần trăm kỹ năng theo cảm tính, mình đối chiếu từng miền năng lực số (bậc 3 đến 7) với các dự án thực tế đã triển khai.",
       excerptEn:
-        "Instead of arbitrary skill percentages, mapping Circular 02/2025 levels (3 to 5) directly to real deployed projects.",
+        "Instead of arbitrary skill percentages, mapping Circular 02/2025 levels (3 to 7) directly to real deployed projects.",
       contentVi: `Khi làm CV sinh viên, việc tự chấm "React 85%" hay "Security 70%" thường thiếu căn cứ rõ ràng.
 
 Thông tư 02/2025/TT-BGDĐT đưa ra Khung năng lực số gồm 6 miền và thang 8 bậc (1-2 Cơ bản, 3-4 Trung cấp, 5-6 Nâng cao, 7-8 Chuyên sâu):
@@ -379,7 +379,7 @@ Thông tư 02/2025/TT-BGDĐT đưa ra Khung năng lực số gồm 6 miền và 
 - Miền 5: Giải quyết vấn đề
 - Miền 6: Ứng dụng trí tuệ nhân tạo (AI)
 
-Là sinh viên năm nhất K26, mình tự đánh giá trung thực trong khoảng Bậc 3 đến Bậc 5, gắn trực tiếp từng miền với 3 dự án đã làm (e-Portfolio .id.vn, Web Tư vấn tâm lý học đường và VisionArcade) để làm thước đo phấn đấu tiếp trong các học kỳ tới.`,
+Là sinh viên năm nhất K26, mình tự đánh giá năng lực theo từng miền từ Bậc 3 đến Bậc 7 dựa trên kết quả sản phẩm thực tế (nổi bật ở nhóm Ứng dụng AI, Sáng tạo nội dung số, Giải quyết vấn đề và An toàn), gắn trực tiếp với 3 dự án đã làm (e-Portfolio .id.vn, Web Tư vấn tâm lý học đường và VisionArcade) để tiếp tục hoàn thiện trong các học kỳ tới.`,
       contentEn: `Writing "React 85%" on a student resume lacks a shared rubric.
 
 Circular 02/2025/TT-BGDDT defines 6 digital competency domains across an 8-level scale (1-2 Foundation, 3-4 Intermediate, 5-6 Advanced, 7-8 Specialized):
@@ -390,7 +390,7 @@ Circular 02/2025/TT-BGDDT defines 6 digital competency domains across an 8-level
 - Domain 5: Problem solving
 - Domain 6: Artificial intelligence application
 
-As a first-year K26 student, I rated my current standing honestly between Level 3 and Level 5, linking each domain to my three real web projects (e-Portfolio .id.vn, Anonymous School Counseling Web App, and VisionArcade).`,
+As a first-year K26 student, I mapped my competency across Level 3 to Level 7 based on delivered projects (strongest in AI Application, Digital Content Creation, Problem Solving, and Security), linking each domain to my three real web projects (e-Portfolio .id.vn, Anonymous School Counseling Web App, and VisionArcade).`,
       tags: ["Thông tư 02/2025", "Năng lực số", "K26"],
       publishedAt: "2026-12-17",
       isPlaceholder: false,
