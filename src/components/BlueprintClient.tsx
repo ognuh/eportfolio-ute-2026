@@ -395,7 +395,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
                     </p>
                   </div>
                   <span
-                    className="font-mono-tech text-[10px] shrink-0 px-2 py-0.5 rounded border"
+                    className="text-[10px] font-semibold shrink-0 px-2 py-0.5 rounded border"
                     style={{
                       borderColor: "var(--border-hairline)",
                       backgroundColor: "var(--bg-surface)",

@@ -134,7 +134,7 @@ export function VerifyIndexClient({
                 color: "var(--ink-primary)",
               }}
             >
-              <span className="truncate font-medium">
+              <span className="font-medium leading-snug min-w-0">
                 {fileName || "Chọn tệp PDF hoặc ảnh từ máy để tính mã băm..."}
               </span>
               <span

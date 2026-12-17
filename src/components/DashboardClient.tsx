@@ -709,7 +709,7 @@ export function DashboardClient({
                         }}
                       />
                       <div className="space-y-1">
-                        <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                        <p className="text-xs font-semibold tabular-nums" style={{ color: "var(--accent-seal)" }}>
                           {edu.period}
                         </p>
                         {edu.gpaNote && (

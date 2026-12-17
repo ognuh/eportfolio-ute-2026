@@ -279,7 +279,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
                 <div key={e.id} className="space-y-1 text-xs">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <span className="text-sm font-bold text-[#0f1419]">{e.school}</span>
-                    <span className="font-mono-tech text-[11px] text-[#525c6a]">{e.period}</span>
+                    <span className="tabular-nums text-[11px] font-medium text-[#525c6a]">{e.period}</span>
                   </div>
                   <p className="font-medium text-[#374151]">{e.program}</p>
                   <div className="space-y-1 text-[#525c6a] pt-1 leading-relaxed">
@@ -421,7 +421,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
               <div key={e.id} className="space-y-1 text-xs">
                 <div className="flex flex-wrap justify-between gap-2 font-bold text-[#0f1419]">
                   <span>{e.school}</span>
-                  <span className="font-mono-tech font-normal text-[#374151]">{e.period}</span>
+                  <span className="tabular-nums font-normal text-[#374151]">{e.period}</span>
                 </div>
                 <p className="italic text-[#374151]">{e.program}{e.gpaNote ? ` | ${e.gpaNote}` : ""}</p>
                 <div className="space-y-1 text-[#262b30] pt-0.5 leading-relaxed">
@@ -587,7 +587,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
                 <div key={e.id} className="space-y-1">
                   <p className="font-bold text-[#0f1419]">{e.school}</p>
                   <p className="text-[#374151]">{e.program}</p>
-                  <p className="font-mono-tech font-medium text-[#0f4c81] text-[10px]">{e.period}</p>
+                  <p className="tabular-nums font-semibold text-[#0f4c81] text-[10px]">{e.period}</p>
                 </div>
               ))}
             </div>
