@@ -1,3 +1,4 @@
+import "server-only";
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
@@ -22,11 +23,14 @@ import {
   canonicalPayloadForAchievement,
   canonicalPayloadForActivity,
   canonicalPayloadForProject,
+  computeAuditEntryHash,
   computeCanonicalHash,
   signDigestEd25519,
   verifyEd25519Proof,
 } from "@/lib/crypto";
 import type { SessionUser } from "@/lib/auth";
+
+const DUMMY_BCRYPT_HASH = bcrypt.hashSync("dummy-timing-shield-ute-2026", 10);
 
 const LOCAL_STORE_PATH = path.join(process.cwd(), ".data", "eportfolio-dev.json");
 const TMP_STORE_PATH = path.join("/tmp", ".eportfolio-dev.json");
@@ -165,7 +169,10 @@ export async function authenticateUser(
       await resetDemoDatabase();
     }
     const user = await prisma.user.findUnique({ where: { email: normalized } });
-    if (!user) return null;
+    if (!user) {
+      await bcrypt.compare(password, DUMMY_BCRYPT_HASH);
+      return null;
+    }
     const valid = await bcrypt.compare(password, user.passwordHash);
     if (!valid) return null;
     return {
@@ -180,7 +187,10 @@ export async function authenticateUser(
 
   const data = ensureLocalStore();
   const user = data.users.find((u) => u.email.toLowerCase() === normalized);
-  if (!user) return null;
+  if (!user) {
+    await bcrypt.compare(password, DUMMY_BCRYPT_HASH);
+    return null;
+  }
   const valid = await bcrypt.compare(password, user.passwordHash);
   return valid ? user : null;
 }
@@ -191,8 +201,25 @@ async function appendAudit(
   target: string,
   detail: string
 ): Promise<void> {
+  const createdAtDate = new Date();
+  const createdAtIso = createdAtDate.toISOString();
+
   if (isPostgresConfigured()) {
     const prisma = getPrisma();
+    const latest = await prisma.auditLog.findFirst({
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      select: { entryHash: true },
+    });
+    const prevHash = latest?.entryHash || "GENESIS";
+    const entryHash = computeAuditEntryHash({
+      prevHash,
+      action,
+      actorRole: actor.role,
+      actorName: actor.fullName,
+      target,
+      detail,
+      createdAtIso,
+    });
     await prisma.auditLog.create({
       data: {
         actorId: actor.userId,
@@ -201,11 +228,27 @@ async function appendAudit(
         action,
         target,
         detail,
+        prevHash,
+        entryHash,
+        createdAt: createdAtDate,
       },
     });
     return;
   }
   const data = ensureLocalStore();
+  const latestLocal = [...data.auditLogs].sort(
+    (a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id)
+  )[0];
+  const prevHash = latestLocal?.entryHash || "GENESIS";
+  const entryHash = computeAuditEntryHash({
+    prevHash,
+    action,
+    actorRole: actor.role,
+    actorName: actor.fullName,
+    target,
+    detail,
+    createdAtIso,
+  });
   data.auditLogs.unshift({
     id: newId("audit"),
     actorId: actor.userId,
@@ -214,9 +257,91 @@ async function appendAudit(
     action,
     target,
     detail,
-    createdAt: new Date().toISOString(),
+    prevHash,
+    entryHash,
+    createdAt: createdAtIso,
   });
   saveLocalStore(data);
+}
+
+export async function verifyAuditLogChain(): Promise<{
+  valid: boolean;
+  totalEntries: number;
+  headHash: string | null;
+  brokenIds: string[];
+}> {
+  let orderedLogs: {
+    id: string;
+    actorName: string;
+    actorRole: string;
+    action: string;
+    target: string;
+    detail: string;
+    prevHash: string | null;
+    entryHash: string | null;
+    createdAtIso: string;
+  }[] = [];
+
+  if (isPostgresConfigured()) {
+    const prisma = getPrisma();
+    const rows = await prisma.auditLog.findMany({
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+    });
+    orderedLogs = rows.map((r) => ({
+      id: r.id,
+      actorName: r.actorName,
+      actorRole: r.actorRole,
+      action: r.action,
+      target: r.target,
+      detail: r.detail,
+      prevHash: r.prevHash,
+      entryHash: r.entryHash,
+      createdAtIso: r.createdAt.toISOString(),
+    }));
+  } else {
+    const data = ensureLocalStore();
+    orderedLogs = [...data.auditLogs]
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
+      .map((r) => ({
+        id: r.id,
+        actorName: r.actorName,
+        actorRole: r.actorRole,
+        action: r.action,
+        target: r.target,
+        detail: r.detail,
+        prevHash: r.prevHash ?? null,
+        entryHash: r.entryHash ?? null,
+        createdAtIso: r.createdAt,
+      }));
+  }
+
+  let expectedPrev = "GENESIS";
+  const brokenIds: string[] = [];
+  let headHash: string | null = null;
+
+  for (const row of orderedLogs) {
+    const computed = computeAuditEntryHash({
+      prevHash: expectedPrev,
+      action: row.action,
+      actorRole: row.actorRole,
+      actorName: row.actorName,
+      target: row.target,
+      detail: row.detail,
+      createdAtIso: row.createdAtIso,
+    });
+    if (row.prevHash !== expectedPrev || row.entryHash !== computed) {
+      brokenIds.push(row.id);
+    }
+    expectedPrev = row.entryHash || computed;
+    headHash = row.entryHash || null;
+  }
+
+  return {
+    valid: brokenIds.length === 0,
+    totalEntries: orderedLogs.length,
+    headHash,
+    brokenIds,
+  };
 }
 
 export async function updateProfile(
@@ -965,6 +1090,20 @@ export async function resetDemoDatabase(actor?: SessionUser): Promise<void> {
           })),
         });
         if (actor) {
+          const resetAt = new Date();
+          const resetAtIso = resetAt.toISOString();
+          const prevHash =
+            bundle.auditLogs[bundle.auditLogs.length - 1]?.entryHash || "GENESIS";
+          const detail = "Khôi phục dữ liệu mẫu mặc định cho Ban Giám khảo.";
+          const entryHash = computeAuditEntryHash({
+            prevHash,
+            action: "DEMO_RESET",
+            actorRole: actor.role,
+            actorName: actor.fullName,
+            target: "Toàn bộ CSDL",
+            detail,
+            createdAtIso: resetAtIso,
+          });
           await tx.auditLog.create({
             data: {
               actorId: actor.userId,
@@ -972,7 +1111,10 @@ export async function resetDemoDatabase(actor?: SessionUser): Promise<void> {
               actorRole: actor.role,
               action: "DEMO_RESET",
               target: "Toàn bộ CSDL",
-              detail: "Khôi phục dữ liệu mẫu mặc định cho Ban Giám khảo.",
+              detail,
+              prevHash,
+              entryHash,
+              createdAt: resetAt,
             },
           });
         }
@@ -983,6 +1125,19 @@ export async function resetDemoDatabase(actor?: SessionUser): Promise<void> {
   }
 
   if (actor) {
+    const resetAtIso = new Date().toISOString();
+    const prevHash =
+      bundle.auditLogs[bundle.auditLogs.length - 1]?.entryHash || "GENESIS";
+    const detail = "Khôi phục dữ liệu mẫu mặc định cho Ban Giám khảo.";
+    const entryHash = computeAuditEntryHash({
+      prevHash,
+      action: "DEMO_RESET",
+      actorRole: actor.role,
+      actorName: actor.fullName,
+      target: "Toàn bộ CSDL",
+      detail,
+      createdAtIso: resetAtIso,
+    });
     bundle.auditLogs.unshift({
       id: newId("audit"),
       actorId: actor.userId,
@@ -990,8 +1145,10 @@ export async function resetDemoDatabase(actor?: SessionUser): Promise<void> {
       actorRole: actor.role,
       action: "DEMO_RESET",
       target: "Toàn bộ CSDL",
-      detail: "Khôi phục dữ liệu mẫu mặc định cho Ban Giám khảo.",
-      createdAt: new Date().toISOString(),
+      detail,
+      prevHash,
+      entryHash,
+      createdAt: resetAtIso,
     });
   }
   saveLocalStore(bundle);

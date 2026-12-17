@@ -15,9 +15,10 @@ import {
   canonicalPayloadForAchievement,
   canonicalPayloadForActivity,
   canonicalPayloadForProject,
+  computeAuditEntryHash,
   computeCanonicalHash,
   signDigestEd25519,
-} from "@/lib/crypto";
+} from "@/lib/crypto-core";
 
 export interface SeedBundle {
   users: UserRecord[];
@@ -508,25 +509,51 @@ As a first-year K26 student, I mapped levels 3 through 7 directly to three deplo
     },
   ];
 
+  const audit1Input = {
+    prevHash: "GENESIS",
+    action: "SEED_INITIALIZED",
+    actorRole: "ADMIN",
+    actorName: users[0].fullName,
+    target: "Hệ thống e-Portfolio 2026",
+    detail: "Khởi tạo dữ liệu hồ sơ M1-M7 và cấu hình tài liệu định danh did:web.",
+    createdAtIso: verifiedAtIso,
+  };
+  const audit1Hash = computeAuditEntryHash(audit1Input);
+
+  const audit2Input = {
+    prevHash: audit1Hash,
+    action: "EVIDENCE_SIGNED",
+    actorRole: "VERIFIER",
+    actorName: verifier.fullName,
+    target: "UTE-PRJ-2026-01",
+    detail: `Ký xác thực Ed25519 cho dự án với SHA-256 ${proj1Hash.slice(0, 12)}...`,
+    createdAtIso: verifiedAtIso,
+  };
+  const audit2Hash = computeAuditEntryHash(audit2Input);
+
   const auditLogs: AuditLogRecord[] = [
     {
       id: "audit-1",
       actorId: users[0].id,
-      actorName: users[0].fullName,
-      actorRole: "ADMIN",
-      action: "SEED_INITIALIZED",
-      target: "Hệ thống e-Portfolio 2026",
-      detail: "Khởi tạo dữ liệu hồ sơ M1-M7 và cấu hình tài liệu định danh did:web.",
+      actorName: audit1Input.actorName,
+      actorRole: audit1Input.actorRole,
+      action: audit1Input.action,
+      target: audit1Input.target,
+      detail: audit1Input.detail,
+      prevHash: audit1Input.prevHash,
+      entryHash: audit1Hash,
       createdAt: verifiedAtIso,
     },
     {
       id: "audit-2",
       actorId: verifier.id,
-      actorName: verifier.fullName,
-      actorRole: "VERIFIER",
-      action: "EVIDENCE_SIGNED",
-      target: "UTE-PRJ-2026-01",
-      detail: `Ký xác thực Ed25519 cho dự án với SHA-256 ${proj1Hash.slice(0, 12)}...`,
+      actorName: audit2Input.actorName,
+      actorRole: audit2Input.actorRole,
+      action: audit2Input.action,
+      target: audit2Input.target,
+      detail: audit2Input.detail,
+      prevHash: audit2Input.prevHash,
+      entryHash: audit2Hash,
       createdAt: verifiedAtIso,
     },
   ];

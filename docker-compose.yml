@@ -32,6 +32,8 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgresql://eportfolio:eportfolio_dev_pass@postgres:5432/eportfolio?schema=public}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
       NEXT_PUBLIC_DOMAIN_NAME: ${NEXT_PUBLIC_DOMAIN_NAME:-phamhung08.id.vn}
+      JWT_SECRET: ${JWT_SECRET:-eportfolio_ute_2026_local_docker_jwt_secret_32chars}
+      ALLOW_DEV_FALLBACK_SECRETS: ${ALLOW_DEV_FALLBACK_SECRETS:-true}
       NODE_ENV: production
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]

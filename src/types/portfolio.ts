@@ -271,6 +271,8 @@ export interface AuditLogRecord {
   action: string;
   target: string;
   detail: string;
+  prevHash?: string | null;
+  entryHash?: string | null;
   createdAt: string;
 }
 

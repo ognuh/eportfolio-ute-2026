@@ -6,6 +6,7 @@ import {
   evaluateVerificationOnSnapshot,
   getPortfolioSnapshot,
 } from "@/lib/store";
+import { parseJsonBodyWithLimit, verifySameOrigin } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,8 @@ export async function GET() {
       };
     });
     return NextResponse.json({ verifications: enriched });
-  } catch {
+  } catch (err) {
+    console.error("[api/verify GET] Error:", err);
     return NextResponse.json(
       { error: "Không thể tải danh sách chứng thực." },
       { status: 500 }
@@ -32,12 +34,15 @@ export async function GET() {
 }
 
 const decideSchema = z.object({
-  verifyCode: z.string().min(4),
+  verifyCode: z.string().min(4).max(64),
   decision: z.enum(["VERIFIED", "REJECTED"]),
   note: z.string().max(400).default(""),
 });
 
 export async function POST(req: NextRequest) {
+  const originErr = verifySameOrigin(req, { requireJson: true });
+  if (originErr) return originErr;
+
   const session = await getCurrentSession();
   if (!session || session.role !== "VERIFIER") {
     return NextResponse.json(
@@ -46,9 +51,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const parsedBody = await parseJsonBodyWithLimit(req, 32768);
+  if (parsedBody.errorResponse) return parsedBody.errorResponse;
+
   try {
-    const body = await req.json();
-    const parsed = decideSchema.safeParse(body);
+    const parsed = decideSchema.safeParse(parsedBody.data);
     if (!parsed.success) {
       return NextResponse.json(
         { error: parsed.error.issues[0]?.message || "Yêu cầu xác thực không hợp lệ." },
@@ -64,7 +71,13 @@ export async function POST(req: NextRequest) {
     );
     return NextResponse.json({ verification: updated });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Không thể xử lý ký xác thực.";
-    return NextResponse.json({ error: message }, { status: 400 });
+    if (err instanceof Error && err.message === "Không tìm thấy mã xác thực này.") {
+      return NextResponse.json({ error: err.message }, { status: 404 });
+    }
+    console.error("[api/verify POST] Error:", err);
+    return NextResponse.json(
+      { error: "Không thể xử lý ký xác thực. Vui lòng thử lại." },
+      { status: 500 }
+    );
   }
 }

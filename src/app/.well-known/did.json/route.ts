@@ -11,6 +11,8 @@ export async function GET() {
     headers: {
       "Content-Type": "application/did+ld+json; charset=utf-8",
       "Cache-Control": "public, max-age=60",
+      "Cross-Origin-Resource-Policy": "cross-origin",
+      "Access-Control-Allow-Origin": "*",
     },
   });
 }

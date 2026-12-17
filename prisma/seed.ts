@@ -17,6 +17,7 @@ async function main() {
 
   await prisma.$transaction(
     async (tx) => {
+      await tx.revokedToken.deleteMany();
       await tx.user.createMany({ data: bundle.users });
       await tx.profile.create({ data: bundle.profile });
       await tx.education.createMany({ data: bundle.educations });

@@ -195,6 +195,14 @@ model AuditLog {
   action    String
   target    String
   detail    String
+  prevHash  String?
+  entryHash String?
   createdAt DateTime @default(now())
   actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+}
+
+model RevokedToken {
+  jti       String   @id
+  expiresAt DateTime
+  revokedAt DateTime @default(now())
 }

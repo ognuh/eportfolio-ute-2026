@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentSession } from "@/lib/auth";
 import {
+  isSafePublicHttpUrl,
+  parseJsonBodyWithLimit,
+  verifySameOrigin,
+} from "@/lib/security";
+import {
   deleteAchievement,
   deleteActivity,
   deleteEducation,
@@ -27,18 +32,12 @@ const entitySchema = z.enum([
   "POST",
 ]);
 
-function isSafeHttpUrl(raw: string): boolean {
-  try {
-    const u = new URL(raw);
-    return u.protocol === "https:" || u.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
 const httpUrlSchema = z
   .string()
-  .refine(isSafeHttpUrl, "URL phải bắt đầu bằng https:// hoặc http://");
+  .refine(
+    isSafePublicHttpUrl,
+    "URL phải dùng giao thức https:// hoặc http:// và không trỏ tới địa chỉ nội bộ."
+  );
 
 const optionalHttpUrlSchema = httpUrlSchema.nullable().optional().or(z.literal(""));
 
@@ -50,8 +49,8 @@ const avatarUrlSchema = z
     if (val.startsWith("/") && !val.startsWith("//") && !val.includes("..")) {
       return true;
     }
-    return isSafeHttpUrl(val);
-  }, "Đường dẫn ảnh phải là /avatar.jpg hoặc URL https:// hợp lệ.")
+    return isSafePublicHttpUrl(val);
+  }, "Đường dẫn ảnh phải là /avatar.jpg hoặc URL https:// công khai hợp lệ.")
   .nullable()
   .optional()
   .or(z.literal(""));
@@ -68,6 +67,9 @@ function normalizeSlug(raw: string): string {
 }
 
 export async function POST(req: NextRequest) {
+  const originErr = verifySameOrigin(req, { requireJson: true });
+  if (originErr) return originErr;
+
   const session = await getCurrentSession();
   if (!session || session.role !== "ADMIN") {
     return NextResponse.json(
@@ -76,8 +78,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const parsedBody = await parseJsonBodyWithLimit(req, 65536);
+  if (parsedBody.errorResponse) return parsedBody.errorResponse;
+
   try {
-    const body = await req.json();
+    const body = parsedBody.data;
     const entity = entitySchema.parse(body.entity);
     const data = body.data || {};
 
@@ -272,6 +277,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const originErr = verifySameOrigin(req, { requireJson: true });
+  if (originErr) return originErr;
+
   const session = await getCurrentSession();
   if (!session || session.role !== "ADMIN") {
     return NextResponse.json(
@@ -280,8 +288,11 @@ export async function DELETE(req: NextRequest) {
     );
   }
 
+  const parsedBody = await parseJsonBodyWithLimit(req, 16384);
+  if (parsedBody.errorResponse) return parsedBody.errorResponse;
+
   try {
-    const body = await req.json();
+    const body = parsedBody.data;
     const entity = entitySchema.parse(body.entity);
     const id = z.string().min(1).parse(body.id);
 
