@@ -132,16 +132,16 @@
 }
 
 .heading-hero {
-  font-size: clamp(2rem, 3.8vw, 2.85rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   font-weight: 700;
 }
 
 .heading-section {
   font-size: clamp(1.25rem, 1.9vw, 1.55rem);
   line-height: 1.24;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
   font-weight: 700;
 }
 
@@ -157,6 +157,26 @@
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
   box-shadow: var(--shadow-card);
+}
+
+.monograph-card {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.monograph-card:hover {
+  border-color: var(--border-control);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .cv-sheet {

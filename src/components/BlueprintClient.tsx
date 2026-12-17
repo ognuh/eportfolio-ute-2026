@@ -17,7 +17,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
   const router = useRouter();
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-5" style={{ borderColor: "var(--border-subtle)" }}>
         <div className="space-y-1.5 max-w-3xl">
           <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>

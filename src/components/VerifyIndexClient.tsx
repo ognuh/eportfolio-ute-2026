@@ -56,7 +56,7 @@ export function VerifyIndexClient({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       <header className="space-y-2 max-w-3xl">
         <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
           Cổng xác thực mật mã học (W3C Verifiable Credentials & did:web)

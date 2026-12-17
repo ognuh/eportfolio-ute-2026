@@ -30,35 +30,31 @@ export default async function PostDetailPage({
         </Link>
       </div>
 
-      <header className="space-y-3 border-b pb-5" style={{ borderColor: "var(--border-subtle)" }}>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+      <header className="space-y-3 border-b pb-6" style={{ borderColor: "var(--border-hairline)" }}>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
           <span className="font-mono-tech" style={{ color: "var(--ink-muted)" }}>
-            Ngày đăng: {post.publishedAt}
+            {post.publishedAt}
           </span>
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 rounded border"
-              style={{
-                backgroundColor: "var(--bg-surface)",
-                borderColor: "var(--border-subtle)",
-                color: "var(--ink-secondary)",
-              }}
+              className="font-mono-tech text-[11px]"
+              style={{ color: "var(--accent-seal)" }}
             >
-              {tag}
+              #{tag}
             </span>
           ))}
         </div>
         <h1 className="heading-hero" style={{ color: "var(--ink-primary)" }}>
           {post.titleVi}
         </h1>
-        <p className="text-base" style={{ color: "var(--ink-secondary)" }}>
+        <p className="text-base leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
           {post.excerptVi}
         </p>
       </header>
 
       <div
-        className="dossier-panel p-6 sm:p-8 space-y-4 text-sm sm:text-base whitespace-pre-line leading-relaxed"
+        className="pt-2 space-y-4 text-sm sm:text-base whitespace-pre-line leading-relaxed"
         style={{ color: "var(--ink-primary)" }}
       >
         {post.contentVi}

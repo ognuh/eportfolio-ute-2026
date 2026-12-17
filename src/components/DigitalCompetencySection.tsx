@@ -117,10 +117,10 @@ export function DigitalCompetencySection({
         </div>
       ) : (
         <div className="pt-2">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 xl:gap-8 items-start">
             {/* Left: Unified Theme-Aware Radar Chart */}
             <div
-              className="lg:col-span-5 rounded-lg border p-5 space-y-4"
+              className="xl:col-span-5 rounded-lg border p-5 space-y-4"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-hairline)",
@@ -204,7 +204,7 @@ export function DigitalCompetencySection({
             </div>
 
             {/* Right: Domain Selector Tabs & Skill Evidence */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="xl:col-span-7 space-y-5">
               <div
                 role="tablist"
                 aria-label={locale === "vi" ? "Chọn miền năng lực số" : "Select digital domain"}
@@ -283,17 +283,22 @@ export function DigitalCompetencySection({
                           </span>
                         </div>
                         <div
-                          className="w-full h-1.5 rounded-full overflow-hidden"
-                          style={{ backgroundColor: "var(--bg-subtle)" }}
-                          aria-hidden="true"
+                          className="grid grid-cols-8 gap-1"
+                          role="img"
+                          aria-label={`${sk.proficiency} / 8`}
                         >
-                          <div
-                            className="h-full rounded-full transition-all duration-300"
-                            style={{
-                              width: `${(sk.proficiency / 8) * 100}%`,
-                              backgroundColor: "var(--accent-seal)",
-                            }}
-                          />
+                          {[1, 2, 3, 4, 5, 6, 7, 8].map((step) => (
+                            <span
+                              key={step}
+                              className="h-1.5 rounded-[2px] transition-colors"
+                              style={{
+                                backgroundColor:
+                                  step <= sk.proficiency
+                                    ? "var(--accent-seal)"
+                                    : "var(--bg-subtle)",
+                              }}
+                            />
+                          ))}
                         </div>
                         <p className="text-xs leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
                           {sk.evidenceNote}

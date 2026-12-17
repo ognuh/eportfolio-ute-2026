@@ -83,7 +83,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           borderColor: "var(--border-hairline)",
         }}
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
           {/* Clean typographic domain wordmark */}
           <Link
             href="/"

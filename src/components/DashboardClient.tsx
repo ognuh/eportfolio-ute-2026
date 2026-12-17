@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { PortfolioSnapshot } from "@/types/portfolio";
 import { useAppContext } from "@/components/AppProviders";
@@ -20,12 +20,24 @@ interface DashboardClientProps {
   publicKeyId: string;
 }
 
+const SECTION_IDS = [
+  "m1-dinh-danh",
+  "m2-hoc-van",
+  "m3-nang-luc",
+  "m4-du-an",
+  "m5-chung-chi",
+  "m6-hoat-dong",
+  "m7-nhat-ky",
+] as const;
+
 export function DashboardClient({
   snapshot,
   didWeb,
   publicKeyId,
 }: DashboardClientProps) {
   const { locale } = useAppContext();
+  const [activeSection, setActiveSection] = useState<string>("m1-dinh-danh");
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [qrState, setQrState] = useState<{
     open: boolean;
     title: string;
@@ -58,18 +70,72 @@ export function DashboardClient({
     return Array.from(map.entries()).sort((a, b) => b[0] - a[0]);
   }, [activities]);
 
-  // Exact official Dashboard sequence M1 -> M7 per UTE x VNNIC 2026 document
-  const quickNav = [
-    { id: "#m1-dinh-danh", code: "M1", label: locale === "vi" ? "Định danh" : "Identity" },
-    { id: "#m2-hoc-van", code: "M2", label: locale === "vi" ? "Học vấn" : "Education" },
-    { id: "#m3-nang-luc", code: "M3", label: locale === "vi" ? "Năng lực số" : "Competency" },
-    { id: "#m4-du-an", code: "M4", label: locale === "vi" ? "Dự án" : "Projects" },
-    { id: "#m5-chung-chi", code: "M5", label: locale === "vi" ? "Chứng chỉ" : "Certificates" },
-    { id: "#m6-hoat-dong", code: "M6", label: locale === "vi" ? "Hoạt động" : "Activities" },
-    { id: "#m7-nhat-ky", code: "M7", label: locale === "vi" ? "Nhật ký" : "Journal" },
-  ];
+  const featuredProjects = useMemo(
+    () => snapshot.projects.filter((p) => p.featured),
+    [snapshot.projects]
+  );
+  const standardProjects = useMemo(
+    () => snapshot.projects.filter((p) => !p.featured),
+    [snapshot.projects]
+  );
 
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const quickNav = useMemo(
+    () => [
+      { id: "m1-dinh-danh", code: "M1", label: locale === "vi" ? "Định danh số" : "Digital Identity" },
+      { id: "m2-hoc-van", code: "M2", label: locale === "vi" ? "Học vấn" : "Education" },
+      { id: "m3-nang-luc", code: "M3", label: locale === "vi" ? "Năng lực số" : "Competency" },
+      { id: "m4-du-an", code: "M4", label: locale === "vi" ? "Dự án kỹ thuật" : "Projects" },
+      { id: "m5-chung-chi", code: "M5", label: locale === "vi" ? "Chứng chỉ" : "Certificates" },
+      { id: "m6-hoat-dong", code: "M6", label: locale === "vi" ? "Hoạt động" : "Activities" },
+      { id: "m7-nhat-ky", code: "M7", label: locale === "vi" ? "Nhật ký học tập" : "Journal" },
+    ],
+    [locale]
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (elements.length === 0) return;
+
+    const visibleRatios = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleRatios.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0
+          );
+        }
+
+        let topSection = "";
+        for (const id of SECTION_IDS) {
+          if ((visibleRatios.get(id) ?? 0) > 0) {
+            topSection = id;
+            break;
+          }
+        }
+        if (topSection) {
+          setActiveSection(topSection);
+        }
+      },
+      {
+        rootMargin: "-14% 0px -60% 0px",
+        threshold: [0, 0.1, 0.35],
+      }
+    );
+
+    for (const el of elements) {
+      observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleCopyEmail = async (email: string) => {
     try {
@@ -81,730 +147,1073 @@ export function DashboardClient({
     }
   };
 
-  return (
-    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16 space-y-16 sm:space-y-20">
-      {/* M1: Thẻ hồ sơ đầu trang (Open Design-Engineer Monograph Header) */}
-      <section
-        id="m1-dinh-danh"
-        aria-labelledby="m1-heading"
-        className="space-y-8 hero-reveal"
-      >
-        <div className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 md:gap-8">
-            {/* Identity Header */}
-            <div className="space-y-2 min-w-0 max-w-xl">
-              <p className="font-mono-tech text-xs font-semibold tracking-tight" style={{ color: "var(--accent-seal)" }}>
-                M1 / {locale === "vi" ? "Định danh số" : "Digital Identity"}
-              </p>
-              <h1 id="m1-heading" className="heading-hero" style={{ color: "var(--ink-primary)" }}>
-                {profile.fullName}
-              </h1>
-              <p className="text-sm sm:text-base font-semibold" style={{ color: "var(--accent-seal)" }}>
-                {profile.specialization}
-              </p>
-              <div className="text-xs sm:text-sm leading-relaxed space-y-0.5 pt-0.5" style={{ color: "var(--ink-secondary)" }}>
-                <p>
-                  {profile.faculty}, {profile.university}
-                </p>
-                <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-                  {locale === "vi" ? `Lớp ${profile.className}` : `Class ${profile.className}`}, MSSV {profile.studentId}, {profile.location}
-                </p>
-              </div>
-            </div>
+  const monogram = useMemo(() => {
+    const parts = profile.fullName.trim().split(/\s+/);
+    return parts
+      .slice(0, 3)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join("");
+  }, [profile.fullName]);
 
-            {/* Clean Unified Digital Identity Summary Strip */}
-            <aside
-              aria-label={locale === "vi" ? "Thông số định danh số .id.vn" : ".id.vn digital identity proof"}
-              className="rounded-lg border p-4 md:w-[272px] space-y-3 shrink-0"
-              style={{
-                backgroundColor: "var(--bg-surface)",
-                borderColor: "var(--border-hairline)",
-              }}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                  <KeyFingerprintIcon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{profile.domainName}</span>
-                </span>
+  const keyFragment = publicKeyId.split("#")[1] || "key-1";
+
+  return (
+    <div className="w-full">
+      {/* Mobile & Tablet Sticky Section Index Bar (< 1024px) */}
+      <nav
+        aria-label={locale === "vi" ? "Điều hướng nhanh M1 đến M7" : "Quick jump M1 to M7"}
+        className="lg:hidden sticky top-14 z-30 border-b backdrop-blur-md"
+        style={{
+          backgroundColor: "var(--bg-canvas)",
+          borderColor: "var(--border-hairline)",
+        }}
+      >
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1">
+            {quickNav.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
                 <a
-                  href="/.well-known/did.json"
-                  className="font-mono-tech text-[11px] font-medium hover:underline underline-offset-4"
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "location" : undefined}
+                  className="relative min-h-[44px] px-2.5 inline-flex items-center gap-1.5 text-xs whitespace-nowrap transition-colors shrink-0"
+                  style={{
+                    color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
+                    fontWeight: isActive ? 600 : 500,
+                  }}
+                >
+                  <span
+                    className="font-mono-tech text-[11px] font-semibold"
+                    style={{
+                      color: isActive ? "var(--accent-seal)" : "var(--ink-muted)",
+                    }}
+                  >
+                    {item.code}
+                  </span>
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-2.5 right-2.5 h-[2px]"
+                      style={{ backgroundColor: "var(--accent-seal)" }}
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Asymmetric 12-Column Monograph Container */}
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 lg:pt-12 pb-16">
+        <div className="lg:grid lg:grid-cols-[272px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] lg:gap-12 xl:gap-16 items-start">
+          {/* LEFT STICKY IDENTITY & SCROLLSPY RAIL (Desktop >= 1024px) */}
+          <aside
+            aria-label={locale === "vi" ? "Thanh định danh và mục lục hồ sơ" : "Identity and dossier navigation rail"}
+            className="hidden lg:flex lg:flex-col lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:justify-between gap-7 pr-2"
+          >
+            <div className="space-y-7">
+              {/* Candidate Anchor Block */}
+              <div className="space-y-3.5">
+                <div className="flex items-center gap-3">
+                  <div
+                    aria-hidden="true"
+                    className="w-10 h-10 rounded-lg border flex items-center justify-center font-mono-tech text-xs font-bold tracking-tight shrink-0"
+                    style={{
+                      backgroundColor: "var(--bg-surface)",
+                      borderColor: "var(--border-hairline)",
+                      color: "var(--ink-primary)",
+                    }}
+                  >
+                    {monogram}
+                  </div>
+                  <div className="min-w-0">
+                    <p
+                      className="text-sm font-bold tracking-tight truncate"
+                      style={{ color: "var(--ink-primary)" }}
+                    >
+                      {profile.fullName}
+                    </p>
+                    <p
+                      className="font-mono-tech text-xs font-medium truncate"
+                      style={{ color: "var(--accent-seal)" }}
+                    >
+                      {profile.domainName}
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  className="text-xs leading-relaxed space-y-0.5"
                   style={{ color: "var(--ink-secondary)" }}
                 >
-                  did.json
-                </a>
+                  <p className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                    {profile.specialization}
+                  </p>
+                  <p>
+                    {profile.faculty}, {profile.university}
+                  </p>
+                  <p className="font-mono-tech text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? `Lớp ${profile.className}` : `Class ${profile.className}`} / MSSV {profile.studentId}
+                  </p>
+                </div>
               </div>
 
-              <div className="text-[11px] font-mono-tech space-y-0.5" style={{ color: "var(--ink-muted)" }}>
-                <p className="truncate">{didWeb}</p>
-                <p>Ed25519 + SHA-256 ({publicKeyId.split("#")[1] || "key-1"})</p>
-              </div>
-
-              <div
-                className="grid grid-cols-3 gap-3 pt-2.5 border-t text-center"
+              {/* Live Scrollspy Index M1 -> M7 */}
+              <nav
+                aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
+                className="space-y-0.5 border-l"
                 style={{ borderColor: "var(--border-hairline)" }}
               >
-                <div>
-                  <div className="font-mono-tech text-base font-bold" style={{ color: "var(--ink-primary)" }}>
+                {quickNav.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      aria-current={isActive ? "location" : undefined}
+                      className="group relative flex items-center gap-2.5 pl-4 pr-2 py-2 text-xs transition-colors"
+                      style={{
+                        color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
+                        fontWeight: isActive ? 600 : 500,
+                      }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-[1px] top-1 bottom-1 w-[2px] transition-colors"
+                        style={{
+                          backgroundColor: isActive ? "var(--accent-seal)" : "transparent",
+                        }}
+                      />
+                      <span
+                        className="font-mono-tech text-[11px] font-semibold w-6 shrink-0"
+                        style={{
+                          color: isActive ? "var(--accent-seal)" : "var(--ink-muted)",
+                        }}
+                      >
+                        {item.code}
+                      </span>
+                      <span className="truncate group-hover:underline underline-offset-4">
+                        {item.label}
+                      </span>
+                    </a>
+                  );
+                })}
+              </nav>
+
+              {/* Real Snapshot Telemetry Strip */}
+              <div
+                className="grid grid-cols-3 rounded-lg border divide-x text-center overflow-hidden"
+                style={{
+                  backgroundColor: "var(--bg-surface)",
+                  borderColor: "var(--border-hairline)",
+                }}
+              >
+                <div className="py-2.5 px-1.5" style={{ borderColor: "var(--border-hairline)" }}>
+                  <div className="font-mono-tech tabular-nums text-sm font-bold" style={{ color: "var(--ink-primary)" }}>
                     {snapshot.projects.length}
                   </div>
-                  <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                    {locale === "vi" ? "Dự án M4" : "Projects"}
+                  <div className="text-[10px]" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? "Dự án" : "Projects"}
                   </div>
                 </div>
-                <div>
-                  <div className="font-mono-tech text-base font-bold" style={{ color: "var(--accent-seal)" }}>
+                <div className="py-2.5 px-1.5" style={{ borderColor: "var(--border-hairline)" }}>
+                  <div className="font-mono-tech tabular-nums text-sm font-bold" style={{ color: "var(--accent-seal)" }}>
                     {verifiedCount}/{verifications.length}
                   </div>
-                  <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                    {locale === "vi" ? "Đã ký số" : "Signed"}
+                  <div className="text-[10px]" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? "Ký Ed25519" : "Signed"}
                   </div>
                 </div>
-                <div>
-                  <div className="font-mono-tech text-base font-bold" style={{ color: "var(--ink-primary)" }}>
+                <div className="py-2.5 px-1.5" style={{ borderColor: "var(--border-hairline)" }}>
+                  <div className="font-mono-tech tabular-nums text-sm font-bold" style={{ color: "var(--ink-primary)" }}>
                     {coveredDomains}/6
                   </div>
-                  <div className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                  <div className="text-[10px]" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? "Miền NLS" : "Domains"}
                   </div>
                 </div>
               </div>
-            </aside>
-          </div>
-
-          {/* Summary & Career Goal */}
-          <div
-            className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-5 border-t"
-            style={{ borderColor: "var(--border-hairline)" }}
-          >
-            <div className="md:col-span-7 space-y-1.5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                {locale === "vi" ? "Tóm tắt bản thân" : "Profile Summary"}
-              </h2>
-              <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: "var(--ink-primary)" }}>
-                {locale === "vi" ? profile.summaryVi : profile.summaryEn}
-              </p>
-            </div>
-            <div className="md:col-span-5 space-y-1.5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                {locale === "vi" ? "Định hướng nghề nghiệp" : "Career Objective"}
-              </h2>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                {locale === "vi" ? profile.careerGoalVi : profile.careerGoalEn}
-              </p>
-            </div>
-          </div>
-
-          {/* Actions & Contact Links */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link href="/cv" className="btn-primary">
-                <DocumentIcon />
-                <span>{locale === "vi" ? "Xem & In CV (A4)" : "Open & Print Resume"}</span>
-              </Link>
-              <Link href="/verify" className="btn-secondary">
-                <ShieldSealIcon />
-                <span>{locale === "vi" ? "Kiểm tra minh chứng" : "Verify Credentials"}</span>
-              </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium" style={{ color: "var(--ink-secondary)" }}>
-              <button
-                type="button"
-                onClick={() => handleCopyEmail(profile.email)}
-                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center font-medium hover:underline underline-offset-4"
-                style={{ color: copiedEmail ? "var(--accent-seal)" : "var(--ink-primary)" }}
-              >
-                {copiedEmail
-                  ? locale === "vi"
-                    ? "Đã sao chép email"
-                    : "Email copied"
-                  : profile.email}
-              </button>
-              <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
-                GitHub
-              </a>
-              <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
-                CV Số VNNIC
-              </a>
-              <Link href="/blueprint" className="hover:underline underline-offset-4" style={{ color: "var(--accent-seal)" }}>
-                {locale === "vi" ? "Phác thảo Vòng 1" : "Round 1 Blueprint"}
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Clean Sequential M1-M7 Dashboard Index Strip */}
-        <nav
-          aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
-          className="flex flex-wrap items-center gap-x-5 gap-y-1 px-4 py-1.5 rounded-lg border"
-          style={{
-            backgroundColor: "var(--bg-surface)",
-            borderColor: "var(--border-hairline)",
-          }}
-        >
-          {quickNav.map((item) => (
-            <a
-              key={item.id}
-              href={item.id}
-              className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium transition-colors hover:underline underline-offset-4"
-              style={{ color: "var(--ink-secondary)" }}
+            {/* Persistent Quick Actions */}
+            <div
+              className="space-y-3 pt-5 border-t"
+              style={{ borderColor: "var(--border-hairline)" }}
             >
-              <span className="font-mono-tech font-semibold" style={{ color: "var(--accent-seal)" }}>
-                {item.code}
-              </span>
-              <span>{item.label}</span>
-            </a>
-          ))}
-        </nav>
-      </section>
+              <div className="grid grid-cols-1 gap-2">
+                <Link href="/cv" className="btn-primary w-full text-xs">
+                  <DocumentIcon />
+                  <span>{locale === "vi" ? "Xem & In CV (A4)" : "Open & Print Resume"}</span>
+                </Link>
+                <Link href="/verify" className="btn-secondary w-full text-xs">
+                  <ShieldSealIcon />
+                  <span>{locale === "vi" ? "Cổng xác thực Ed25519" : "Verify Credentials"}</span>
+                </Link>
+              </div>
 
-      {/* M2: Học vấn (Open Architectural Timeline - Zero Box Clutter) */}
-      <section id="m2-hoc-van" aria-labelledby="m2-heading" className="scroll-mt-24 space-y-6">
-        <div
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <div className="space-y-1">
-            <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-              M2 / {locale === "vi" ? "Học vấn" : "Education"}
-            </p>
-            <h2 id="m2-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
-              {locale === "vi" ? "Quá trình đào tạo và học phần tiêu biểu" : "Academic timeline and coursework"}
-            </h2>
-          </div>
-          <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-            {snapshot.educations.length} {locale === "vi" ? "bậc đào tạo" : "entries"}
-          </span>
-        </div>
-
-        {snapshot.educations.length === 0 ? (
-          <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
-            {locale === "vi"
-              ? "Chưa có thông tin học vấn. Cập nhật tại trang Quản trị (/admin)."
-              : "No education entries yet. Update in Admin (/admin)."}
-          </div>
-        ) : (
-          <ol className="relative border-l-2 pl-6 sm:pl-8 space-y-8 ml-1" style={{ borderColor: "var(--accent-seal)" }}>
-            {snapshot.educations.map((edu) => (
-              <li
-                key={edu.id}
-                className="relative grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-2.5 h-2.5 rounded-full border-2"
-                  style={{
-                    backgroundColor: "var(--bg-canvas)",
-                    borderColor: "var(--accent-seal)",
-                  }}
-                />
-                <div className="md:col-span-3 space-y-1">
-                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-                    {edu.period}
-                  </p>
-                  {edu.gpaNote && (
-                    <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
-                      {edu.gpaNote}
-                    </p>
-                  )}
-                </div>
-
-                <div className="md:col-span-9 space-y-2.5">
-                  <div>
-                    <h3 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
-                      {edu.school}
-                    </h3>
-                    <p className="text-sm font-medium mt-0.5" style={{ color: "var(--ink-secondary)" }}>
-                      {edu.program}
-                    </p>
-                  </div>
-                  <div className="space-y-2 text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                    {(locale === "vi" ? edu.highlightsVi : edu.highlightsEn).map((h) => (
-                      <p key={h}>{h}</p>
-                    ))}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
-
-      {/* M3: Kỹ năng & Năng lực số (Instrument Panel) */}
-      <DigitalCompetencySection
-        skills={snapshot.skills}
-        projects={snapshot.projects}
-        locale={locale}
-      />
-
-      {/* M4: Dự án & Sản phẩm (Open Architectural Case Studies) */}
-      <section id="m4-du-an" aria-labelledby="m4-heading" className="scroll-mt-24 space-y-2">
-        <div
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <div className="space-y-1">
-            <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-              M4 / {locale === "vi" ? "Dự án và sản phẩm" : "Projects and products"}
-            </p>
-            <h2 id="m4-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
-              {locale === "vi"
-                ? "Dự án kỹ thuật và minh chứng triển khai"
-                : "Technical projects and verifiable evidence"}
-            </h2>
-          </div>
-          <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-            {snapshot.projects.length} {locale === "vi" ? "dự án" : "projects"}
-          </span>
-        </div>
-
-        {snapshot.projects.length === 0 ? (
-          <div className="dossier-panel p-6 text-sm mt-4" style={{ color: "var(--ink-secondary)" }}>
-            {locale === "vi"
-              ? "Chưa có dự án nào. Đăng nhập trang Quản trị (/admin) để thêm ít nhất 02 dự án M4."
-              : "No projects recorded yet. Sign in to Admin (/admin) to add at least 2 projects."}
-          </div>
-        ) : (
-          <div className="divide-y" style={{ borderColor: "var(--border-hairline)" }}>
-            {snapshot.projects.map((project, idx) => {
-              const ver = project.verifyCode
-                ? verificationMap.get(project.verifyCode)
-                : undefined;
-              const ordinal = String(idx + 1).padStart(2, "0");
-              return (
-                <article
-                  key={project.id}
-                  id={`project-${project.slug}`}
-                  className="py-8 sm:py-10 space-y-6"
-                  style={{ borderColor: "var(--border-hairline)" }}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs pt-1" style={{ color: "var(--ink-secondary)" }}>
+                <button
+                  type="button"
+                  onClick={() => handleCopyEmail(profile.email)}
+                  className="font-medium hover:underline underline-offset-4"
+                  style={{ color: copiedEmail ? "var(--accent-seal)" : "var(--ink-primary)" }}
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div className="flex items-start gap-4 max-w-3xl">
-                      <span
-                        className="font-mono-tech text-sm font-semibold pt-1 shrink-0"
-                        style={{ color: "var(--accent-seal)" }}
-                      >
-                        {ordinal}
-                      </span>
-                      <div className="space-y-1">
-                        <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-                          {project.period}
-                          {project.featured
-                            ? locale === "vi"
-                              ? " / Dự án trọng tâm"
-                              : " / Flagship"
-                            : ""}
-                        </p>
-                        <h3 className="text-xl sm:text-2xl font-bold tracking-tight" style={{ color: "var(--ink-primary)" }}>
-                          {locale === "vi" ? project.titleVi : project.titleEn}
-                        </h3>
-                      </div>
-                    </div>
-                    <VerificationBadge status={project.verifyStatus} locale={locale} />
-                  </div>
-
-                  {/* Problem - Role - Outcome grid (Asymmetric Featured vs Standard) */}
-                  {project.featured ? (
-                    <div
-                      className="sm:ml-9 pl-4 sm:pl-5 border-l-2 space-y-5 text-sm"
-                      style={{ borderColor: "var(--accent-seal)" }}
-                    >
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="space-y-1.5">
-                          <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                            {locale === "vi" ? "Bài toán đặt ra" : "Problem"}
-                          </h4>
-                          <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                            {locale === "vi" ? project.problemVi : project.problemEn}
-                          </p>
-                        </div>
-                        <div className="space-y-1.5">
-                          <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                            {locale === "vi" ? "Phần trực tiếp làm" : "Implementation"}
-                          </h4>
-                          <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                            {locale === "vi" ? project.roleVi : project.roleEn}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="space-y-1.5">
-                        <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                          {locale === "vi" ? "Kết quả chạy thực tế" : "Deployed Outcome"}
-                        </h4>
-                        <p className="leading-relaxed font-medium" style={{ color: "var(--ink-primary)" }}>
-                          {locale === "vi" ? project.resultVi : project.resultEn}
-                        </p>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:pl-9 text-sm">
-                      <div className="md:col-span-7 space-y-3">
-                        <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                          <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
-                            {locale === "vi" ? "Bài toán: " : "Context: "}
-                          </strong>
-                          {locale === "vi" ? project.problemVi : project.problemEn}
-                        </p>
-                        <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                          <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
-                            {locale === "vi" ? "Thực hiện: " : "Role: "}
-                          </strong>
-                          {locale === "vi" ? project.roleVi : project.roleEn}
-                        </p>
-                      </div>
-                      <div className="md:col-span-5 space-y-1.5">
-                        <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
-                          {locale === "vi" ? "Kết quả & minh chứng" : "Result & Evidence"}
-                        </h4>
-                        <p className="leading-relaxed" style={{ color: "var(--ink-primary)" }}>
-                          {locale === "vi" ? project.resultVi : project.resultEn}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Tools & Verification Footer */}
-                  <div className="sm:pl-9 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
-                    <div className="space-y-2">
-                      <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-                        {project.tools.join(" / ")}
-                      </p>
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
-                        {project.repoUrl && (
-                          <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-semibold hover:underline underline-offset-4"
-                            style={{ color: "var(--ink-primary)" }}
-                          >
-                            {locale === "vi" ? "Mã nguồn GitHub" : "GitHub"}
-                          </a>
-                        )}
-                        {project.evidenceUrl && (
-                          <a
-                            href={project.evidenceUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-semibold hover:underline underline-offset-4"
-                            style={{ color: "var(--ink-primary)" }}
-                          >
-                            {locale === "vi" ? "Minh chứng trực tiếp" : "Direct evidence"}
-                          </a>
-                        )}
-                        {ver && (
-                          <span className="font-mono-tech" style={{ color: "var(--ink-muted)" }}>
-                            SHA-256: {ver.payloadHash.slice(0, 16)}...
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {project.verifyCode && (
-                      <div className="flex flex-wrap items-center gap-2 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setQrState({
-                              open: true,
-                              title: project.titleVi,
-                              verifyCode: project.verifyCode!,
-                              payloadHash: ver?.payloadHash,
-                            })
-                          }
-                          className="btn-secondary text-xs"
-                        >
-                          <QrCodeIcon />
-                          <span>{locale === "vi" ? "Mã QR" : "QR"}</span>
-                        </button>
-                        <Link
-                          href={`/verify/${encodeURIComponent(project.verifyCode)}`}
-                          className={
-                            project.verifyStatus === "VERIFIED"
-                              ? "btn-seal text-xs"
-                              : "btn-secondary text-xs"
-                          }
-                        >
-                          <ShieldSealIcon />
-                          <span>{locale === "vi" ? "Kiểm tra toàn vẹn" : "Verify"}</span>
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* M5: Thành tích & Chứng chỉ (Elevated Ledger Surface) */}
-      <section id="m5-chung-chi" aria-labelledby="m5-heading" className="scroll-mt-24 space-y-5">
-        <div
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <div className="space-y-1">
-            <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-              M5 / {locale === "vi" ? "Thành tích và chứng chỉ" : "Achievements and certificates"}
-            </p>
-            <h2 id="m5-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
-              {locale === "vi"
-                ? "Sổ cái chứng chỉ xác thực (Link đối chiếu, QR, Chữ ký số)"
-                : "Verifiable certificate ledger"}
-            </h2>
-          </div>
-          <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-            {snapshot.achievements.length} {locale === "vi" ? "mục" : "items"}
-          </span>
-        </div>
-
-        {snapshot.achievements.length === 0 ? (
-          <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
-            {locale === "vi"
-              ? "Chưa có thành tích hoặc chứng chỉ nào. Đăng nhập trang Quản trị (/admin) để bổ sung."
-              : "No certificates recorded yet. Add entries via Admin (/admin)."}
-          </div>
-        ) : (
-          <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
-            {snapshot.achievements.map((ach) => {
-              const ver = ach.verifyCode ? verificationMap.get(ach.verifyCode) : undefined;
-              return (
-                <div
-                  key={ach.id}
-                  className="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
-                  style={{ borderColor: "var(--border-hairline)" }}
+                  {copiedEmail
+                    ? locale === "vi"
+                      ? "Đã sao chép email"
+                      : "Email copied"
+                    : locale === "vi"
+                      ? "Sao chép email"
+                      : "Copy email"}
+                </button>
+                <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
+                  GitHub
+                </a>
+                <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
+                  CV Số
+                </a>
+                <a
+                  href="/.well-known/did.json"
+                  className="font-mono-tech text-[11px] hover:underline underline-offset-4"
+                  style={{ color: "var(--accent-seal)" }}
                 >
-                  <div className="space-y-1.5 min-w-0 flex-1 max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-                        {ach.issuedDate}
-                      </span>
-                      <VerificationBadge status={ach.verifyStatus} locale={locale} />
-                    </div>
-                    <h3 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
-                      {locale === "vi" ? ach.titleVi : ach.titleEn}
-                    </h3>
-                    <p className="text-xs font-medium" style={{ color: "var(--ink-secondary)" }}>
-                      {ach.issuer}
-                    </p>
-                    <p className="text-sm leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-                      {locale === "vi" ? ach.descriptionVi : ach.descriptionEn}
-                    </p>
-                    {ver && (
-                      <p className="font-mono-tech text-[11px] break-all pt-0.5" style={{ color: "var(--ink-muted)" }}>
-                        {ver.verifyCode} | SHA-256: {ver.payloadHash.slice(0, 20)}...
-                      </p>
-                    )}
-                  </div>
+                  did.json
+                </a>
+              </div>
+            </div>
+          </aside>
 
-                  <div className="flex flex-wrap items-center lg:justify-end gap-2 shrink-0">
-                    {ach.credentialUrl && (
-                      <a
-                        href={ach.credentialUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-ghost text-xs px-3"
-                      >
-                        {locale === "vi" ? "Nguồn gốc" : "Source"}
-                      </a>
-                    )}
-                    {ach.verifyCode && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setQrState({
-                              open: true,
-                              title: ach.titleVi,
-                              verifyCode: ach.verifyCode!,
-                              payloadHash: ver?.payloadHash,
-                            })
-                          }
-                          className="btn-secondary text-xs px-3"
-                        >
-                          <QrCodeIcon />
-                          <span>QR</span>
-                        </button>
-                        <Link
-                          href={`/verify/${encodeURIComponent(ach.verifyCode)}`}
-                          className="btn-seal text-xs px-3.5"
-                        >
-                          <ShieldSealIcon />
-                          <span>{locale === "vi" ? "Xác thực" : "Verify"}</span>
-                        </Link>
-                      </>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
+          {/* RIGHT EDITORIAL MONOGRAPH STREAM (M1 -> M7 Sequential) */}
+          <div className="min-w-0 space-y-16 lg:space-y-24">
+            {/* M1: Thẻ hồ sơ đầu trang (Swiss Editorial Monograph Opening) */}
+            <section
+              id="m1-dinh-danh"
+              aria-labelledby="m1-heading"
+              className="scroll-mt-24 space-y-7 hero-reveal"
+            >
+              <div className="space-y-3 max-w-3xl">
+                <p
+                  className="font-mono-tech text-xs font-semibold tracking-tight"
+                  style={{ color: "var(--accent-seal)" }}
+                >
+                  M1 / {locale === "vi" ? "Định danh số & Hồ sơ mở đầu" : "Digital Identity & Overview"}
+                </p>
+                <h1 id="m1-heading" className="heading-hero" style={{ color: "var(--ink-primary)" }}>
+                  {profile.fullName}
+                </h1>
+                <p className="text-base sm:text-lg font-semibold" style={{ color: "var(--accent-seal)" }}>
+                  {profile.specialization}
+                </p>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                  {profile.faculty}, {profile.university} ({locale === "vi" ? `Lớp ${profile.className}` : `Class ${profile.className}`}, MSSV {profile.studentId}, {profile.location})
+                </p>
+              </div>
 
-      {/* M6: Hoạt động & Kinh nghiệm (Open Read.cv Yearly Ledger) */}
-      <section id="m6-hoat-dong" aria-labelledby="m6-heading" className="scroll-mt-24 space-y-6">
-        <div
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <div className="space-y-1">
-            <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-              M6 / {locale === "vi" ? "Hoạt động và kinh nghiệm" : "Activities and experience"}
-            </p>
-            <h2 id="m6-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
-              {locale === "vi" ? "Danh sách hoạt động, CLB và trải nghiệm theo năm" : "Activities, clubs, and experience by year"}
-            </h2>
-          </div>
-          <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-            {activities.length} {locale === "vi" ? "hoạt động" : "records"}
-          </span>
-        </div>
-
-        {groupedActivities.length === 0 ? (
-          <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
-            {locale === "vi"
-              ? "Chưa có hoạt động nào. Thêm tại trang Quản trị (/admin)."
-              : "No activities yet. Add entries in Admin (/admin)."}
-          </div>
-        ) : (
-          <div className="space-y-8">
-            {groupedActivities.map(([year, items]) => (
+              {/* 4-Cell Swiss Hairline Specification Matrix */}
               <div
-                key={year}
-                className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start"
+                aria-label={locale === "vi" ? "Thông số định danh số .id.vn" : ".id.vn digital identity specifications"}
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 rounded-lg border divide-y sm:divide-y-0 sm:divide-x overflow-hidden"
+                style={{
+                  backgroundColor: "var(--bg-surface)",
+                  borderColor: "var(--border-hairline)",
+                }}
               >
-                <div className="md:col-span-2 pt-1">
-                  <span className="font-mono-tech text-base font-bold" style={{ color: "var(--ink-primary)" }}>
-                    {year}
-                  </span>
+                <div className="p-4 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                  <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? "Tên miền quốc gia" : "National Domain"}
+                  </p>
+                  <p className="font-mono-tech text-xs font-semibold flex items-center gap-1.5" style={{ color: "var(--accent-seal)" }}>
+                    <KeyFingerprintIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{profile.domainName}</span>
+                  </p>
                 </div>
-                <div
-                  className="md:col-span-10 divide-y border-t md:border-t-0"
-                  style={{ borderColor: "var(--border-hairline)" }}
-                >
-                  {items.map((act) => (
-                    <div
-                      key={act.id}
-                      className="py-5 first:pt-0 space-y-1.5"
-                      style={{ borderColor: "var(--border-hairline)" }}
+
+                <div className="p-4 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                  <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? "Định danh W3C" : "W3C Identifier"}
+                  </p>
+                  <a
+                    href="/.well-known/did.json"
+                    className="block font-mono-tech text-xs font-medium truncate hover:underline underline-offset-4"
+                    style={{ color: "var(--ink-primary)" }}
+                    title={didWeb}
+                  >
+                    {didWeb}
+                  </a>
+                </div>
+
+                <div className="p-4 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                  <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? "Chữ ký minh chứng" : "Cryptographic Proof"}
+                  </p>
+                  <p className="font-mono-tech text-xs font-medium truncate" style={{ color: "var(--ink-primary)" }}>
+                    Ed25519 ({keyFragment})
+                  </p>
+                </div>
+
+                <div className="p-4 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                  <p className="font-mono-tech text-[11px] uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? "Toàn vẹn dữ liệu" : "Signed Records"}
+                  </p>
+                  <p className="font-mono-tech tabular-nums text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    {verifiedCount}/{verifications.length} {locale === "vi" ? "minh chứng đã ký" : "verified items"}
+                  </p>
+                </div>
+              </div>
+
+              {/* Summary & Career Objective (Optimal Reading Measure) */}
+              <div
+                className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pt-6 border-t"
+                style={{ borderColor: "var(--border-hairline)" }}
+              >
+                <div className="md:col-span-7 space-y-2">
+                  <h2 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? "Tóm tắt bản thân" : "Profile Summary"}
+                  </h2>
+                  <p className="text-sm sm:text-[15px] leading-relaxed max-w-[66ch]" style={{ color: "var(--ink-primary)" }}>
+                    {locale === "vi" ? profile.summaryVi : profile.summaryEn}
+                  </p>
+                </div>
+                <div className="md:col-span-5 space-y-2">
+                  <h2 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                    {locale === "vi" ? "Định hướng nghề nghiệp" : "Career Objective"}
+                  </h2>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                    {locale === "vi" ? profile.careerGoalVi : profile.careerGoalEn}
+                  </p>
+                </div>
+              </div>
+
+              {/* Actions & Direct Contact Row */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link href="/cv" className="btn-primary">
+                    <DocumentIcon />
+                    <span>{locale === "vi" ? "Xem & In CV (A4)" : "Open & Print Resume"}</span>
+                  </Link>
+                  <Link href="/verify" className="btn-secondary">
+                    <ShieldSealIcon />
+                    <span>{locale === "vi" ? "Kiểm tra minh chứng" : "Verify Credentials"}</span>
+                  </Link>
+                  <Link href="/blueprint" className="btn-ghost text-xs">
+                    {locale === "vi" ? "Phác thảo Vòng 1" : "Round 1 Blueprint"}
+                  </Link>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium" style={{ color: "var(--ink-secondary)" }}>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyEmail(profile.email)}
+                    className="min-h-[44px] sm:min-h-[36px] inline-flex items-center font-medium hover:underline underline-offset-4"
+                    style={{ color: copiedEmail ? "var(--accent-seal)" : "var(--ink-primary)" }}
+                  >
+                    {copiedEmail
+                      ? locale === "vi"
+                        ? "Đã sao chép email"
+                        : "Email copied"
+                      : profile.email}
+                  </button>
+                  <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
+                    GitHub
+                  </a>
+                  <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="hover:underline underline-offset-4">
+                    CV Số VNNIC
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            {/* M2: Học vấn (Open Architectural Timeline) */}
+            <section id="m2-hoc-van" aria-labelledby="m2-heading" className="scroll-mt-24 space-y-6">
+              <div
+                className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
+                style={{ borderColor: "var(--border-hairline)" }}
+              >
+                <div className="space-y-1">
+                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    M2 / {locale === "vi" ? "Học vấn" : "Education"}
+                  </p>
+                  <h2 id="m2-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
+                    {locale === "vi" ? "Quá trình đào tạo và học phần tiêu biểu" : "Academic timeline and coursework"}
+                  </h2>
+                </div>
+                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  {snapshot.educations.length} {locale === "vi" ? "bậc đào tạo" : "entries"}
+                </span>
+              </div>
+
+              {snapshot.educations.length === 0 ? (
+                <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
+                  {locale === "vi"
+                    ? "Chưa có thông tin học vấn. Cập nhật tại trang Quản trị (/admin)."
+                    : "No education entries yet. Update in Admin (/admin)."}
+                </div>
+              ) : (
+                <ol className="relative border-l-2 pl-6 sm:pl-8 space-y-8 ml-1" style={{ borderColor: "var(--accent-seal)" }}>
+                  {snapshot.educations.map((edu) => (
+                    <li
+                      key={edu.id}
+                      className="relative grid grid-cols-1 md:grid-cols-[156px_minmax(0,1fr)] gap-4 sm:gap-6 items-start"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-                          {act.category} | {act.organization}
-                        </span>
-                        <VerificationBadge status={act.verifyStatus} locale={locale} />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-2.5 h-2.5 rounded-full border-2"
+                        style={{
+                          backgroundColor: "var(--bg-canvas)",
+                          borderColor: "var(--accent-seal)",
+                        }}
+                      />
+                      <div className="space-y-1">
+                        <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                          {edu.period}
+                        </p>
+                        {edu.gpaNote && (
+                          <p className="text-xs leading-snug" style={{ color: "var(--ink-muted)" }}>
+                            {edu.gpaNote}
+                          </p>
+                        )}
                       </div>
-                      <h3 className="text-base font-semibold" style={{ color: "var(--ink-primary)" }}>
-                        {locale === "vi" ? act.titleVi : act.titleEn}
-                      </h3>
-                      <p className="text-xs font-medium" style={{ color: "var(--accent-seal)" }}>
-                        {locale === "vi" ? act.roleVi : act.roleEn}
-                      </p>
-                      <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                        {locale === "vi" ? act.summaryVi : act.summaryEn}
-                      </p>
-                      {act.verifyCode && (
-                        <div className="pt-1">
-                          <Link
-                            href={`/verify/${encodeURIComponent(act.verifyCode)}`}
-                            className="text-xs font-semibold hover:underline underline-offset-4"
-                            style={{ color: "var(--ink-primary)" }}
-                          >
-                            {locale === "vi"
-                              ? `Xem biên bản xác thực (${act.verifyCode})`
-                              : `Inspect verification (${act.verifyCode})`}
-                          </Link>
+
+                      <div className="space-y-2.5">
+                        <div>
+                          <h3 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+                            {edu.school}
+                          </h3>
+                          <p className="text-sm font-medium mt-0.5" style={{ color: "var(--ink-secondary)" }}>
+                            {edu.program}
+                          </p>
                         </div>
-                      )}
+                        <div className="space-y-2 text-sm leading-relaxed max-w-[66ch]" style={{ color: "var(--ink-secondary)" }}>
+                          {(locale === "vi" ? edu.highlightsVi : edu.highlightsEn).map((h) => (
+                            <p key={h}>{h}</p>
+                          ))}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+
+            {/* M3: Kỹ năng & Năng lực số (Instrument Panel) */}
+            <DigitalCompetencySection
+              skills={snapshot.skills}
+              projects={snapshot.projects}
+              locale={locale}
+            />
+
+            {/* M4: Dự án & Sản phẩm (Asymmetric Flagship + 2-Column Showcase) */}
+            <section id="m4-du-an" aria-labelledby="m4-heading" className="scroll-mt-24 space-y-7">
+              <div
+                className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
+                style={{ borderColor: "var(--border-hairline)" }}
+              >
+                <div className="space-y-1">
+                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    M4 / {locale === "vi" ? "Dự án và sản phẩm" : "Projects and products"}
+                  </p>
+                  <h2 id="m4-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
+                    {locale === "vi"
+                      ? "Dự án kỹ thuật và minh chứng triển khai"
+                      : "Technical projects and verifiable evidence"}
+                  </h2>
+                </div>
+                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  {snapshot.projects.length} {locale === "vi" ? "dự án" : "projects"}
+                </span>
+              </div>
+
+              {snapshot.projects.length === 0 ? (
+                <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
+                  {locale === "vi"
+                    ? "Chưa có dự án nào. Đăng nhập trang Quản trị (/admin) để thêm ít nhất 02 dự án M4."
+                    : "No projects recorded yet. Sign in to Admin (/admin) to add at least 2 projects."}
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  {/* Flagship Project Showcase (Full Width) */}
+                  {featuredProjects.map((project, idx) => {
+                    const ver = project.verifyCode
+                      ? verificationMap.get(project.verifyCode)
+                      : undefined;
+                    const ordinal = String(idx + 1).padStart(2, "0");
+
+                    return (
+                      <article
+                        key={project.id}
+                        id={`project-${project.slug}`}
+                        className="rounded-lg border p-6 sm:p-7 space-y-6"
+                        style={{
+                          backgroundColor: "var(--bg-surface)",
+                          borderColor: "var(--border-hairline)",
+                          borderTopWidth: "2px",
+                          borderTopColor: "var(--accent-seal)",
+                        }}
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                          <div className="flex items-start gap-3.5 max-w-2xl">
+                            <span
+                              className="font-mono-tech text-sm font-bold pt-1 shrink-0"
+                              style={{ color: "var(--accent-seal)" }}
+                            >
+                              {ordinal}
+                            </span>
+                            <div className="space-y-1">
+                              <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                                {project.period} / {locale === "vi" ? "Dự án trọng tâm" : "Flagship project"}
+                              </p>
+                              <h3 className="text-xl sm:text-2xl font-bold tracking-tight" style={{ color: "var(--ink-primary)" }}>
+                                {locale === "vi" ? project.titleVi : project.titleEn}
+                              </h3>
+                            </div>
+                          </div>
+                          <VerificationBadge status={project.verifyStatus} locale={locale} />
+                        </div>
+
+                        {/* Live Cryptographic Pipeline Schematic (Engineering Artifact) */}
+                        <div
+                          aria-label={locale === "vi" ? "Sơ đồ chuỗi xác thực chữ ký số" : "Cryptographic verification pipeline"}
+                          className="grid grid-cols-1 md:grid-cols-3 rounded-lg border divide-y md:divide-y-0 md:divide-x overflow-hidden"
+                          style={{
+                            backgroundColor: "var(--bg-canvas)",
+                            borderColor: "var(--border-hairline)",
+                          }}
+                        >
+                          <div className="p-3.5 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                            <p className="font-mono-tech text-[10px] uppercase tracking-wider" style={{ color: "var(--accent-seal)" }}>
+                              01 / {locale === "vi" ? "Định danh .id.vn" : "Domain Anchor"}
+                            </p>
+                            <p className="font-mono-tech text-xs font-semibold truncate" style={{ color: "var(--ink-primary)" }}>
+                              https://{profile.domainName}
+                            </p>
+                            <p className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                              {locale === "vi" ? "Chủ thể xác thực eKYC" : "eKYC verified holder"}
+                            </p>
+                          </div>
+
+                          <div className="p-3.5 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                            <p className="font-mono-tech text-[10px] uppercase tracking-wider" style={{ color: "var(--accent-seal)" }}>
+                              02 / {locale === "vi" ? "Khóa công khai" : "Public Key Doc"}
+                            </p>
+                            <p className="font-mono-tech text-xs font-semibold truncate" style={{ color: "var(--ink-primary)" }}>
+                              /.well-known/did.json
+                            </p>
+                            <p className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                              Ed25519 ({keyFragment})
+                            </p>
+                          </div>
+
+                          <div className="p-3.5 space-y-1" style={{ borderColor: "var(--border-hairline)" }}>
+                            <p className="font-mono-tech text-[10px] uppercase tracking-wider" style={{ color: "var(--accent-seal)" }}>
+                              03 / {locale === "vi" ? "Đối chiếu toàn vẹn" : "Integrity Check"}
+                            </p>
+                            <p className="font-mono-tech text-xs font-semibold truncate" style={{ color: "var(--ink-primary)" }}>
+                              {project.verifyCode || "SHA-256"}
+                            </p>
+                            <p className="font-mono-tech text-[11px] truncate" style={{ color: "var(--ink-muted)" }}>
+                              {ver ? `SHA-256: ${ver.payloadHash.slice(0, 14)}...` : "SHA-256 + Ed25519"}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* 3-Column Editorial Case Study Analysis */}
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 text-sm">
+                          <div className="space-y-1.5">
+                            <h4 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                              {locale === "vi" ? "Bài toán đặt ra" : "Problem"}
+                            </h4>
+                            <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                              {locale === "vi" ? project.problemVi : project.problemEn}
+                            </p>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <h4 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                              {locale === "vi" ? "Phần trực tiếp làm" : "Implementation"}
+                            </h4>
+                            <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                              {locale === "vi" ? project.roleVi : project.roleEn}
+                            </p>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <h4 className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
+                              {locale === "vi" ? "Kết quả chạy thực tế" : "Deployed Outcome"}
+                            </h4>
+                            <p className="leading-relaxed font-medium" style={{ color: "var(--ink-primary)" }}>
+                              {locale === "vi" ? project.resultVi : project.resultEn}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Stack & Verification Footer */}
+                        <div
+                          className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-4 border-t"
+                          style={{ borderColor: "var(--border-hairline)" }}
+                        >
+                          <div className="space-y-2 min-w-0">
+                            <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                              {project.tools.join(" / ")}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
+                              {project.repoUrl && (
+                                <a
+                                  href={project.repoUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-semibold hover:underline underline-offset-4"
+                                  style={{ color: "var(--ink-primary)" }}
+                                >
+                                  {locale === "vi" ? "Mã nguồn GitHub" : "GitHub"}
+                                </a>
+                              )}
+                              {project.evidenceUrl && (
+                                <a
+                                  href={project.evidenceUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-semibold hover:underline underline-offset-4"
+                                  style={{ color: "var(--ink-primary)" }}
+                                >
+                                  {locale === "vi" ? "Minh chứng trực tiếp" : "Live deployment"}
+                                </a>
+                              )}
+                            </div>
+                          </div>
+
+                          {project.verifyCode && (
+                            <div className="flex flex-wrap items-center gap-2 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setQrState({
+                                    open: true,
+                                    title: project.titleVi,
+                                    verifyCode: project.verifyCode!,
+                                    payloadHash: ver?.payloadHash,
+                                  })
+                                }
+                                className="btn-secondary text-xs"
+                              >
+                                <QrCodeIcon />
+                                <span>{locale === "vi" ? "Mã QR" : "QR"}</span>
+                              </button>
+                              <Link
+                                href={`/verify/${encodeURIComponent(project.verifyCode)}`}
+                                className={
+                                  project.verifyStatus === "VERIFIED"
+                                    ? "btn-seal text-xs"
+                                    : "btn-secondary text-xs"
+                                }
+                              >
+                                <ShieldSealIcon />
+                                <span>{locale === "vi" ? "Kiểm tra toàn vẹn" : "Verify"}</span>
+                              </Link>
+                            </div>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+
+                  {/* Secondary Projects 2-Column Editorial Grid */}
+                  {standardProjects.length > 0 && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                      {standardProjects.map((project, idx) => {
+                        const ver = project.verifyCode
+                          ? verificationMap.get(project.verifyCode)
+                          : undefined;
+                        const ordinal = String(featuredProjects.length + idx + 1).padStart(2, "0");
+
+                        return (
+                          <article
+                            key={project.id}
+                            id={`project-${project.slug}`}
+                            className="monograph-card p-6 flex flex-col justify-between gap-5"
+                          >
+                            <div className="space-y-4">
+                              <div className="flex items-start justify-between gap-3">
+                                <div className="space-y-1 min-w-0">
+                                  <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                                    <span className="font-semibold" style={{ color: "var(--accent-seal)" }}>
+                                      {ordinal}
+                                    </span>{" "}
+                                    / {project.period}
+                                  </p>
+                                  <h3 className="text-lg font-bold leading-snug tracking-tight" style={{ color: "var(--ink-primary)" }}>
+                                    {locale === "vi" ? project.titleVi : project.titleEn}
+                                  </h3>
+                                </div>
+                                <VerificationBadge status={project.verifyStatus} locale={locale} />
+                              </div>
+
+                              <div className="space-y-3 text-sm leading-relaxed">
+                                <p style={{ color: "var(--ink-secondary)" }}>
+                                  <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                                    {locale === "vi" ? "Bài toán: " : "Context: "}
+                                  </strong>
+                                  {locale === "vi" ? project.problemVi : project.problemEn}
+                                </p>
+                                <p style={{ color: "var(--ink-secondary)" }}>
+                                  <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                                    {locale === "vi" ? "Thực hiện: " : "Role: "}
+                                  </strong>
+                                  {locale === "vi" ? project.roleVi : project.roleEn}
+                                </p>
+                                <p style={{ color: "var(--ink-primary)" }}>
+                                  <strong className="font-semibold">
+                                    {locale === "vi" ? "Kết quả: " : "Outcome: "}
+                                  </strong>
+                                  {locale === "vi" ? project.resultVi : project.resultEn}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div
+                              className="space-y-3.5 pt-4 border-t"
+                              style={{ borderColor: "var(--border-hairline)" }}
+                            >
+                              <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                                {project.tools.join(" / ")}
+                              </p>
+
+                              <div className="flex flex-wrap items-center justify-between gap-3">
+                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                                  {project.repoUrl && (
+                                    <a
+                                      href={project.repoUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="font-semibold hover:underline underline-offset-4"
+                                      style={{ color: "var(--ink-primary)" }}
+                                    >
+                                      {locale === "vi" ? "GitHub" : "GitHub"}
+                                    </a>
+                                  )}
+                                  {project.evidenceUrl && (
+                                    <a
+                                      href={project.evidenceUrl}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="font-semibold hover:underline underline-offset-4"
+                                      style={{ color: "var(--accent-seal)" }}
+                                    >
+                                      {locale === "vi" ? "Xem trực tiếp" : "Live demo"}
+                                    </a>
+                                  )}
+                                </div>
+
+                                {project.verifyCode && (
+                                  <div className="flex items-center gap-2 shrink-0">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setQrState({
+                                          open: true,
+                                          title: project.titleVi,
+                                          verifyCode: project.verifyCode!,
+                                          payloadHash: ver?.payloadHash,
+                                        })
+                                      }
+                                      className="btn-secondary text-xs px-2.5"
+                                    >
+                                      <QrCodeIcon />
+                                      <span>QR</span>
+                                    </button>
+                                    <Link
+                                      href={`/verify/${encodeURIComponent(project.verifyCode)}`}
+                                      className="btn-secondary text-xs px-3"
+                                    >
+                                      <ShieldSealIcon />
+                                      <span>{locale === "vi" ? "Xác thực" : "Verify"}</span>
+                                    </Link>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+
+            {/* M5: Thành tích & Chứng chỉ (Swiss Certificate Ledger) */}
+            <section id="m5-chung-chi" aria-labelledby="m5-heading" className="scroll-mt-24 space-y-5">
+              <div
+                className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
+                style={{ borderColor: "var(--border-hairline)" }}
+              >
+                <div className="space-y-1">
+                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    M5 / {locale === "vi" ? "Thành tích và chứng chỉ" : "Achievements and certificates"}
+                  </p>
+                  <h2 id="m5-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
+                    {locale === "vi"
+                      ? "Sổ cái chứng chỉ xác thực (Link đối chiếu, QR, Chữ ký số)"
+                      : "Verifiable certificate ledger"}
+                  </h2>
+                </div>
+                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  {snapshot.achievements.length} {locale === "vi" ? "mục" : "items"}
+                </span>
+              </div>
+
+              {snapshot.achievements.length === 0 ? (
+                <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
+                  {locale === "vi"
+                    ? "Chưa có thành tích hoặc chứng chỉ nào. Đăng nhập trang Quản trị (/admin) để bổ sung."
+                    : "No certificates recorded yet. Add entries via Admin (/admin)."}
+                </div>
+              ) : (
+                <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
+                  {snapshot.achievements.map((ach) => {
+                    const ver = ach.verifyCode ? verificationMap.get(ach.verifyCode) : undefined;
+                    return (
+                      <div
+                        key={ach.id}
+                        className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+                        style={{ borderColor: "var(--border-hairline)" }}
+                      >
+                        <div className="space-y-1.5 min-w-0 flex-1 max-w-2xl">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                              {ach.issuedDate}
+                            </span>
+                            <VerificationBadge status={ach.verifyStatus} locale={locale} />
+                          </div>
+                          <h3 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+                            {locale === "vi" ? ach.titleVi : ach.titleEn}
+                          </h3>
+                          <p className="text-xs font-medium" style={{ color: "var(--ink-secondary)" }}>
+                            {ach.issuer}
+                          </p>
+                          <p className="text-sm leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                            {locale === "vi" ? ach.descriptionVi : ach.descriptionEn}
+                          </p>
+                          {ver && (
+                            <p className="font-mono-tech text-[11px] break-all pt-0.5" style={{ color: "var(--ink-muted)" }}>
+                              {ver.verifyCode} | SHA-256: {ver.payloadHash.slice(0, 20)}...
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="flex flex-wrap items-center lg:justify-end gap-2 shrink-0">
+                          {ach.credentialUrl && (
+                            <a
+                              href={ach.credentialUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="btn-ghost text-xs px-3"
+                            >
+                              {locale === "vi" ? "Nguồn gốc" : "Source"}
+                            </a>
+                          )}
+                          {ach.verifyCode && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setQrState({
+                                    open: true,
+                                    title: ach.titleVi,
+                                    verifyCode: ach.verifyCode!,
+                                    payloadHash: ver?.payloadHash,
+                                  })
+                                }
+                                className="btn-secondary text-xs px-3"
+                              >
+                                <QrCodeIcon />
+                                <span>QR</span>
+                              </button>
+                              <Link
+                                href={`/verify/${encodeURIComponent(ach.verifyCode)}`}
+                                className="btn-seal text-xs px-3.5"
+                              >
+                                <ShieldSealIcon />
+                                <span>{locale === "vi" ? "Xác thực" : "Verify"}</span>
+                              </Link>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+
+            {/* M6: Hoạt động & Kinh nghiệm (Open Read.cv Yearly Ledger) */}
+            <section id="m6-hoat-dong" aria-labelledby="m6-heading" className="scroll-mt-24 space-y-6">
+              <div
+                className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
+                style={{ borderColor: "var(--border-hairline)" }}
+              >
+                <div className="space-y-1">
+                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    M6 / {locale === "vi" ? "Hoạt động và kinh nghiệm" : "Activities and experience"}
+                  </p>
+                  <h2 id="m6-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
+                    {locale === "vi" ? "Danh sách hoạt động, CLB và trải nghiệm theo năm" : "Activities, clubs, and experience by year"}
+                  </h2>
+                </div>
+                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  {activities.length} {locale === "vi" ? "hoạt động" : "records"}
+                </span>
+              </div>
+
+              {groupedActivities.length === 0 ? (
+                <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
+                  {locale === "vi"
+                    ? "Chưa có hoạt động nào. Thêm tại trang Quản trị (/admin)."
+                    : "No activities yet. Add entries in Admin (/admin)."}
+                </div>
+              ) : (
+                <div className="space-y-8">
+                  {groupedActivities.map(([year, items]) => (
+                    <div
+                      key={year}
+                      className="grid grid-cols-1 md:grid-cols-[88px_minmax(0,1fr)] gap-4 sm:gap-6 items-start"
+                    >
+                      <div className="pt-0.5">
+                        <span className="font-mono-tech tabular-nums text-base font-bold" style={{ color: "var(--ink-primary)" }}>
+                          {year}
+                        </span>
+                      </div>
+                      <div
+                        className="divide-y border-t md:border-t-0"
+                        style={{ borderColor: "var(--border-hairline)" }}
+                      >
+                        {items.map((act) => (
+                          <div
+                            key={act.id}
+                            className="py-5 first:pt-0 space-y-1.5"
+                            style={{ borderColor: "var(--border-hairline)" }}
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
+                                {act.category} / {act.organization}
+                              </span>
+                              <VerificationBadge status={act.verifyStatus} locale={locale} />
+                            </div>
+                            <h3 className="text-base font-semibold" style={{ color: "var(--ink-primary)" }}>
+                              {locale === "vi" ? act.titleVi : act.titleEn}
+                            </h3>
+                            <p className="text-xs font-medium" style={{ color: "var(--accent-seal)" }}>
+                              {locale === "vi" ? act.roleVi : act.roleEn}
+                            </p>
+                            <p className="text-sm leading-relaxed max-w-[66ch]" style={{ color: "var(--ink-secondary)" }}>
+                              {locale === "vi" ? act.summaryVi : act.summaryEn}
+                            </p>
+                            {act.verifyCode && (
+                              <div className="pt-1">
+                                <Link
+                                  href={`/verify/${encodeURIComponent(act.verifyCode)}`}
+                                  className="text-xs font-semibold hover:underline underline-offset-4"
+                                  style={{ color: "var(--ink-primary)" }}
+                                >
+                                  {locale === "vi"
+                                    ? `Xem biên bản xác thực (${act.verifyCode})`
+                                    : `Inspect verification (${act.verifyCode})`}
+                                </Link>
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+              )}
+            </section>
 
-      {/* M7: Blog, Nhật ký phát triển (Open Editorial Reading List) */}
-      <section id="m7-nhat-ky" aria-labelledby="m7-heading" className="scroll-mt-24 space-y-6">
-        <div
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <div className="space-y-1">
-            <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-              M7 / {locale === "vi" ? "Blog và Nhật ký phát triển" : "Blog and learning journal"}
-            </p>
-            <h2 id="m7-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
-              {locale === "vi"
-                ? "Bài viết chia sẻ kiến thức và quá trình học tập"
-                : "Latest technical notes and learning journal"}
-            </h2>
-          </div>
-          <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-            {snapshot.posts.length} {locale === "vi" ? "bài viết" : "posts"}
-          </span>
-        </div>
-
-        {snapshot.posts.length === 0 ? (
-          <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
-            {locale === "vi"
-              ? "Chưa có bài viết nào. Đăng nhập trang Quản trị (/admin) để viết nhật ký học tập."
-              : "No posts published yet. Sign in to Admin (/admin) to write a technical note."}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-            {snapshot.posts.map((post) => (
-              <article
-                key={post.id}
-                className="pt-5 border-t-2 flex flex-col justify-between gap-5"
-                style={{ borderColor: "var(--border-control)" }}
+            {/* M7: Blog, Nhật ký phát triển (Editorial Reading Cards) */}
+            <section id="m7-nhat-ky" aria-labelledby="m7-heading" className="scroll-mt-24 space-y-6">
+              <div
+                className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
+                style={{ borderColor: "var(--border-hairline)" }}
               >
-                <div className="space-y-2.5 flex-1">
-                  <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-                    {post.publishedAt}
+                <div className="space-y-1">
+                  <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    M7 / {locale === "vi" ? "Blog và Nhật ký phát triển" : "Blog and learning journal"}
                   </p>
-                  <h3 className="text-lg sm:text-xl font-bold leading-snug tracking-tight" style={{ color: "var(--ink-primary)" }}>
-                    <Link
-                      href={`/posts/${encodeURIComponent(post.slug)}`}
-                      className="hover:underline underline-offset-4"
-                    >
-                      {locale === "vi" ? post.titleVi : post.titleEn}
-                    </Link>
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                    {locale === "vi" ? post.excerptVi : post.excerptEn}
-                  </p>
+                  <h2 id="m7-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
+                    {locale === "vi"
+                      ? "Bài viết chia sẻ kiến thức và quá trình học tập"
+                      : "Latest technical notes and learning journal"}
+                  </h2>
                 </div>
+                <span className="font-mono-tech text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
+                  {snapshot.posts.length} {locale === "vi" ? "bài viết" : "posts"}
+                </span>
+              </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    {post.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[11px] font-mono-tech"
-                        style={{ color: "var(--ink-muted)" }}
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                  <Link
-                    href={`/posts/${encodeURIComponent(post.slug)}`}
-                    className="min-h-[44px] sm:min-h-[36px] inline-flex items-center text-xs font-semibold hover:underline underline-offset-4 shrink-0"
-                    style={{ color: "var(--accent-seal)" }}
-                  >
-                    {locale === "vi" ? "Đọc bài viết" : "Read note"}
-                  </Link>
+              {snapshot.posts.length === 0 ? (
+                <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
+                  {locale === "vi"
+                    ? "Chưa có bài viết nào. Đăng nhập trang Quản trị (/admin) để viết nhật ký học tập."
+                    : "No posts published yet. Sign in to Admin (/admin) to write a technical note."}
                 </div>
-              </article>
-            ))}
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                  {snapshot.posts.map((post) => (
+                    <article
+                      key={post.id}
+                      className="monograph-card p-6 flex flex-col justify-between gap-5"
+                    >
+                      <div className="space-y-2.5 flex-1">
+                        <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                          {post.publishedAt}
+                        </p>
+                        <h3 className="text-lg font-bold leading-snug tracking-tight" style={{ color: "var(--ink-primary)" }}>
+                          <Link
+                            href={`/posts/${encodeURIComponent(post.slug)}`}
+                            className="hover:underline underline-offset-4"
+                          >
+                            {locale === "vi" ? post.titleVi : post.titleEn}
+                          </Link>
+                        </h3>
+                        <p className="text-sm leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
+                          {locale === "vi" ? post.excerptVi : post.excerptEn}
+                        </p>
+                      </div>
+
+                      <div
+                        className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t"
+                        style={{ borderColor: "var(--border-hairline)" }}
+                      >
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          {post.tags.slice(0, 3).map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[11px] font-mono-tech"
+                              style={{ color: "var(--ink-muted)" }}
+                            >
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+                        <Link
+                          href={`/posts/${encodeURIComponent(post.slug)}`}
+                          className="min-h-[44px] sm:min-h-[36px] inline-flex items-center text-xs font-semibold hover:underline underline-offset-4 shrink-0"
+                          style={{ color: "var(--accent-seal)" }}
+                        >
+                          {locale === "vi" ? "Đọc bài viết" : "Read note"}
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
           </div>
-        )}
-      </section>
+        </div>
+      </div>
 
       <QrModal
         open={qrState.open}
