@@ -8,6 +8,7 @@ node_modules/
 out/
 build/
 tsconfig.tsbuildinfo
+.vercel/
 
 # Environment & secrets (NEVER commit real secrets - K9)
 .env
