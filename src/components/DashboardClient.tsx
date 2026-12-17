@@ -70,7 +70,7 @@ export function DashboardClient({
   ];
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-12 space-y-16 sm:space-y-20">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-14 space-y-16 sm:space-y-20">
       {/* M1: Thẻ hồ sơ đầu trang (Giới thiệu & Định danh) */}
       <section
         id="m1-dinh-danh"
@@ -238,50 +238,30 @@ export function DashboardClient({
           </div>
         </div>
 
-        {/* Clean Sequential M1-M7 Dashboard Index Strip */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 px-1">
-          <nav
-            aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
-            className="flex flex-wrap items-center gap-2"
-          >
-            {quickNav.map((item) => (
-              <a
-                key={item.id}
-                href={item.id}
-                className="min-h-[44px] px-3 py-1.5 rounded-lg border inline-flex items-center gap-1.5 text-xs font-medium transition-colors hover:bg-[var(--bg-subtle)]"
-                style={{
-                  backgroundColor: "var(--bg-surface)",
-                  borderColor: "var(--border-hairline)",
-                  color: "var(--ink-secondary)",
-                }}
-              >
-                <span className="font-mono-tech font-semibold" style={{ color: "var(--accent-seal)" }}>
-                  {item.code}
-                </span>
-                <span>{item.label}</span>
-              </a>
-            ))}
-          </nav>
-
-          {profile.isPlaceholder && (
-            <p className="text-xs shrink-0" style={{ color: "var(--ink-muted)" }}>
-              {locale === "vi"
-                ? "Bản Vòng 1 (có mục khung mẫu) | "
-                : "Round 1 draft (sample items noted) | "}
-              <Link
-                href="/blueprint"
-                className="font-semibold hover:underline underline-offset-4"
-                style={{ color: "var(--ink-primary)" }}
-              >
-                {locale === "vi" ? "Xem phác thảo K3" : "Blueprint"}
-              </Link>
-            </p>
-          )}
-        </div>
+        {/* Hairline Sequential M1-M7 Dashboard Index Rail */}
+        <nav
+          aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 pb-4 border-b px-1"
+          style={{ borderColor: "var(--border-hairline)" }}
+        >
+          {quickNav.map((item) => (
+            <a
+              key={item.id}
+              href={item.id}
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium transition-colors hover:underline underline-offset-4"
+              style={{ color: "var(--ink-secondary)" }}
+            >
+              <span className="font-mono-tech font-semibold" style={{ color: "var(--accent-seal)" }}>
+                {item.code}
+              </span>
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </nav>
       </section>
 
-      {/* M2: Học vấn (Dòng thời gian / Timeline) */}
-      <section id="m2-hoc-van" aria-labelledby="m2-heading" className="scroll-mt-24 space-y-5">
+      {/* M2: Học vấn (Open Architectural Timeline - Zero Box Clutter) */}
+      <section id="m2-hoc-van" aria-labelledby="m2-heading" className="scroll-mt-24 space-y-6">
         <div
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
           style={{ borderColor: "var(--border-hairline)" }}
@@ -306,12 +286,20 @@ export function DashboardClient({
               : "No education entries yet. Update in Admin (/admin)."}
           </div>
         ) : (
-          <ol className="space-y-4">
+          <ol className="relative border-l-2 pl-6 sm:pl-8 space-y-8 ml-1" style={{ borderColor: "var(--accent-seal)" }}>
             {snapshot.educations.map((edu) => (
               <li
                 key={edu.id}
-                className="dossier-panel p-6 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start"
+                className="relative grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-2.5 h-2.5 rounded-full border-2"
+                  style={{
+                    backgroundColor: "var(--bg-canvas)",
+                    borderColor: "var(--accent-seal)",
+                  }}
+                />
                 <div className="md:col-span-3 space-y-1">
                   <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
                     {edu.period}
@@ -349,15 +337,15 @@ export function DashboardClient({
         )}
       </section>
 
-      {/* M3: Kỹ năng & Năng lực số (6 miền Thông tư 02/2025/TT-BGDĐT) */}
+      {/* M3: Kỹ năng & Năng lực số (Instrument Panel) */}
       <DigitalCompetencySection
         skills={snapshot.skills}
         projects={snapshot.projects}
         locale={locale}
       />
 
-      {/* M4: Dự án & Sản phẩm (Vấn đề - Vai trò - Công cụ - Kết quả - Minh chứng) */}
-      <section id="m4-du-an" aria-labelledby="m4-heading" className="scroll-mt-24 space-y-5">
+      {/* M4: Dự án & Sản phẩm (Open Architectural Case Studies) */}
+      <section id="m4-du-an" aria-labelledby="m4-heading" className="scroll-mt-24 space-y-2">
         <div
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
           style={{ borderColor: "var(--border-hairline)" }}
@@ -378,13 +366,13 @@ export function DashboardClient({
         </div>
 
         {snapshot.projects.length === 0 ? (
-          <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
+          <div className="dossier-panel p-6 text-sm mt-4" style={{ color: "var(--ink-secondary)" }}>
             {locale === "vi"
               ? "Chưa có dự án nào. Đăng nhập trang Quản trị (/admin) để thêm ít nhất 02 dự án M4."
               : "No projects recorded yet. Sign in to Admin (/admin) to add at least 2 projects."}
           </div>
         ) : (
-          <div className="space-y-5">
+          <div className="divide-y" style={{ borderColor: "var(--border-hairline)" }}>
             {snapshot.projects.map((project, idx) => {
               const ver = project.verifyCode
                 ? verificationMap.get(project.verifyCode)
@@ -394,28 +382,37 @@ export function DashboardClient({
                 <article
                   key={project.id}
                   id={`project-${project.slug}`}
-                  className="dossier-panel p-6 sm:p-7 space-y-5"
+                  className="py-8 sm:py-10 space-y-6"
+                  style={{ borderColor: "var(--border-hairline)" }}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-                        #{ordinal} · {project.period}
-                        {project.featured
-                          ? locale === "vi"
-                            ? " · Dự án trọng tâm"
-                            : " · Flagship"
-                          : ""}
-                      </p>
-                      <h3 className="text-lg sm:text-xl font-bold tracking-tight" style={{ color: "var(--ink-primary)" }}>
-                        {locale === "vi" ? project.titleVi : project.titleEn}
-                      </h3>
+                    <div className="flex items-start gap-4 max-w-3xl">
+                      <span
+                        className="font-mono-tech text-sm font-semibold pt-1 shrink-0"
+                        style={{ color: "var(--accent-seal)" }}
+                      >
+                        {ordinal}
+                      </span>
+                      <div className="space-y-1">
+                        <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                          {project.period}
+                          {project.featured
+                            ? locale === "vi"
+                              ? " · Dự án trọng tâm"
+                              : " · Flagship"
+                            : ""}
+                        </p>
+                        <h3 className="text-xl sm:text-2xl font-bold tracking-tight" style={{ color: "var(--ink-primary)" }}>
+                          {locale === "vi" ? project.titleVi : project.titleEn}
+                        </h3>
+                      </div>
                     </div>
                     <VerificationBadge status={project.verifyStatus} locale={locale} />
                   </div>
 
                   {/* Problem - Role - Outcome grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
-                    <div className="space-y-1">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 sm:pl-9 text-sm">
+                    <div className="space-y-1.5">
                       <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
                         {locale === "vi" ? "Vấn đề cần giải quyết" : "Problem"}
                       </h4>
@@ -423,7 +420,7 @@ export function DashboardClient({
                         {locale === "vi" ? project.problemVi : project.problemEn}
                       </p>
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
                         {locale === "vi" ? "Vai trò thực hiện" : "Role"}
                       </h4>
@@ -431,7 +428,7 @@ export function DashboardClient({
                         {locale === "vi" ? project.roleVi : project.roleEn}
                       </p>
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <h4 className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--ink-muted)" }}>
                         {locale === "vi" ? "Kết quả & minh chứng" : "Result & Evidence"}
                       </h4>
@@ -442,10 +439,7 @@ export function DashboardClient({
                   </div>
 
                   {/* Tools & Verification Footer */}
-                  <div
-                    className="pt-4 border-t flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-                    style={{ borderColor: "var(--border-hairline)" }}
-                  >
+                  <div className="sm:pl-9 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
                     <div className="space-y-2.5">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {project.tools.map((tool) => (
@@ -530,7 +524,7 @@ export function DashboardClient({
         )}
       </section>
 
-      {/* M5: Thành tích & Chứng chỉ (Minh chứng xác thực) */}
+      {/* M5: Thành tích & Chứng chỉ (Elevated Ledger Surface) */}
       <section id="m5-chung-chi" aria-labelledby="m5-heading" className="scroll-mt-24 space-y-5">
         <div
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
@@ -635,8 +629,8 @@ export function DashboardClient({
         )}
       </section>
 
-      {/* M6: Hoạt động & Kinh nghiệm (Danh sách theo năm) */}
-      <section id="m6-hoat-dong" aria-labelledby="m6-heading" className="scroll-mt-24 space-y-5">
+      {/* M6: Hoạt động & Kinh nghiệm (Open Read.cv Yearly Ledger) */}
+      <section id="m6-hoat-dong" aria-labelledby="m6-heading" className="scroll-mt-24 space-y-6">
         <div
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
           style={{ borderColor: "var(--border-hairline)" }}
@@ -661,25 +655,25 @@ export function DashboardClient({
               : "No activities yet. Add entries in Admin (/admin)."}
           </div>
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-8">
             {groupedActivities.map(([year, items]) => (
               <div
                 key={year}
-                className="dossier-panel p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-start"
+                className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start"
               >
-                <div className="md:col-span-2">
-                  <span className="font-mono-tech text-lg font-bold" style={{ color: "var(--ink-primary)" }}>
+                <div className="md:col-span-2 pt-1">
+                  <span className="font-mono-tech text-base font-bold" style={{ color: "var(--ink-primary)" }}>
                     {year}
                   </span>
                 </div>
                 <div
-                  className="md:col-span-10 divide-y"
+                  className="md:col-span-10 divide-y border-t md:border-t-0"
                   style={{ borderColor: "var(--border-hairline)" }}
                 >
                   {items.map((act) => (
                     <div
                       key={act.id}
-                      className="py-4 first:pt-0 last:pb-0 space-y-1.5"
+                      className="py-5 first:pt-0 space-y-1.5"
                       style={{ borderColor: "var(--border-hairline)" }}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -719,8 +713,8 @@ export function DashboardClient({
         )}
       </section>
 
-      {/* M7: Blog, Nhật ký phát triển (Khuyến khích) */}
-      <section id="m7-nhat-ky" aria-labelledby="m7-heading" className="scroll-mt-24 space-y-5">
+      {/* M7: Blog, Nhật ký phát triển (Open Editorial Reading List) */}
+      <section id="m7-nhat-ky" aria-labelledby="m7-heading" className="scroll-mt-24 space-y-6">
         <div
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
           style={{ borderColor: "var(--border-hairline)" }}
@@ -747,17 +741,18 @@ export function DashboardClient({
               : "No posts published yet. Sign in to Admin (/admin) to write a technical note."}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
             {snapshot.posts.map((post) => (
               <article
                 key={post.id}
-                className="dossier-panel p-6 flex flex-col justify-between gap-5"
+                className="pt-5 border-t-2 flex flex-col justify-between gap-5"
+                style={{ borderColor: "var(--border-control)" }}
               >
                 <div className="space-y-2.5 flex-1">
                   <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
                     {post.publishedAt}
                   </p>
-                  <h3 className="text-lg font-bold leading-snug tracking-tight" style={{ color: "var(--ink-primary)" }}>
+                  <h3 className="text-lg sm:text-xl font-bold leading-snug tracking-tight" style={{ color: "var(--ink-primary)" }}>
                     <Link
                       href={`/posts/${encodeURIComponent(post.slug)}`}
                       className="hover:underline underline-offset-4"
@@ -770,7 +765,7 @@ export function DashboardClient({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style={{ borderColor: "var(--border-hairline)" }}>
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {post.tags.slice(0, 3).map((tag) => (
                       <span
@@ -787,7 +782,7 @@ export function DashboardClient({
                   </div>
                   <Link
                     href={`/posts/${encodeURIComponent(post.slug)}`}
-                    className="min-h-[36px] inline-flex items-center text-xs font-semibold hover:underline underline-offset-4 shrink-0"
+                    className="min-h-[44px] sm:min-h-[36px] inline-flex items-center text-xs font-semibold hover:underline underline-offset-4 shrink-0"
                     style={{ color: "var(--accent-seal)" }}
                   >
                     {locale === "vi" ? "Đọc bài viết" : "Read note"}
