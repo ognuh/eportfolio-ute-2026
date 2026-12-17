@@ -23,18 +23,18 @@ Reading this as: Clean International Engineering CV & e-Portfolio Dashboard (`ph
 - Hairline Divider: `#E2DFD7`
 - Control Border: `#737B84` (`4.04:1` non-text contrast)
 
-### Dark Mode
-- Canvas: `#0B0E14`
-- Card Surface: `#121721`
-- Subtle Surface: `#1A2130`
-- Seal Tint: `#0B2923`
-- Primary Ink: `#F1F3F5` (`17.37:1`)
-- Secondary Ink: `#C6CDD5` (`12.04:1`)
-- Muted Ink: `#8E99A6` (`6.68:1`)
-- Primary CTA: `#F1F3F5` with `#0B0E14` ink (`17.37:1`)
-- Seal Accent: `#34D399` (`9.84:1` on dark surface)
-- Hairline Divider: `#1E2634`
-- Control Border: `#6B7685` (`4.19:1` non-text contrast)
+### Dark Mode (Warm Charcoal Ink)
+- Canvas: `#141413`
+- Card Surface: `#1C1C1A`
+- Subtle Surface: `#262522`
+- Seal Tint: `#152823`
+- Primary Ink: `#ECEAE4` (`15.32:1`)
+- Secondary Ink: `#C5C1B8` (`10.27:1`)
+- Muted Ink: `#969288` (`5.94:1`)
+- Primary CTA: `#ECEAE4` with `#141413` ink (`15.32:1`)
+- Seal Accent: `#5BB89D` (`7.71:1` on canvas, `7.14:1` on surface)
+- Hairline Divider: `#2A2925`
+- Control Border: `#76736B` (`3.89:1` non-text contrast)
 
 ## Typography
 - **Unified Sans (`--font-sans`):** `Be Vietnam Pro` across all headings, UI controls, and body copy to guarantee the typographic consistency specified in Appendix 3.

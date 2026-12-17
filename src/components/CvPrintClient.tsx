@@ -34,24 +34,24 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
   const templates: { id: CvTemplateId; name: string; desc: string }[] = [
     {
       id: "swiss",
-      name: "Swiss Editorial (Read.cv)",
+      name: isEn ? "Minimalist Editorial" : "Tối giản 2 cột",
       desc: isEn
-        ? "Two-column left-label grid, hairline dividers, generous editorial spacing."
-        : "Chia cột nhãn mục bên trái kiểu Read.cv, đường kẻ mảnh, thoáng mắt chuẩn quốc tế.",
+        ? "Clean left-label grid with clear spacing for both screen and PDF."
+        : "Nhãn mục bên trái, bố cục gọn rõ khi xem trên web và in PDF.",
     },
     {
       id: "ats",
-      name: isEn ? "Classic Tech ATS (LaTeX)" : "Chuẩn Tech ATS (Jake's / Harvard)",
+      name: isEn ? "Classic ATS" : "Cổ điển 1 cột (ATS)",
       desc: isEn
-        ? "Single-column LaTeX hierarchy engineered for global ATS and engineering recruiters."
-        : "Một cột cổ điển theo chuẩn Jake's Resume (LaTeX), tối ưu hệ thống lọc ATS quốc tế.",
+        ? "Traditional single-column layout formatted for ATS resume parsers."
+        : "Bố cục một cột truyền thống, tối ưu cho hệ thống lọc hồ sơ tự động.",
     },
     {
       id: "architectural",
-      name: isEn ? "Modern Split Dossier (A4)" : "Hồ sơ 2 Cột Kiến trúc (A4)",
+      name: isEn ? "Two-Column Split" : "Hồ sơ chia cột",
       desc: isEn
-        ? "Stone-tinted identity sidebar paired with structured security and engineering work."
-        : "Thanh bên tông giấy đá nhạt chứa định danh, QR và 6 miền năng lực số cạnh cột dự án.",
+        ? "Warm-stone sidebar with domain levels and QR beside project work."
+        : "Thanh bên tóm tắt năng lực số và QR định danh, cột phải trình bày dự án.",
     },
   ];
 
@@ -78,7 +78,7 @@ export function CvPrintClient({ snapshot }: { snapshot: PortfolioSnapshot }) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-0.5 min-w-0">
             <h1 className="text-base sm:text-lg font-bold tracking-tight" style={{ color: "var(--ink-primary)" }}>
-              {isEn ? "International Resume Studio (A4)" : "Trình xuất CV Quốc tế chuẩn A4"}
+              {isEn ? "Curriculum Vitae (PDF)" : "Bản in Hồ sơ (CV)"}
             </h1>
             <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
               {activeTemplateMeta.desc}

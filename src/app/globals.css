@@ -41,43 +41,43 @@
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #0b0e14;
-  --bg-surface: #121721;
-  --bg-subtle: #1a2130;
-  --bg-seal: #0b2923;
-  --bg-alert: #351519;
-  --bg-warn: #2c210b;
+  --bg-canvas: #141413;
+  --bg-surface: #1c1c1a;
+  --bg-subtle: #262522;
+  --bg-seal: #152823;
+  --bg-alert: #31191a;
+  --bg-warn: #2a2212;
 
-  --ink-primary: #f1f3f5;
-  --ink-secondary: #c6cdd5;
-  --ink-muted: #8e99a6;
+  --ink-primary: #eceae4;
+  --ink-secondary: #c5c1b8;
+  --ink-muted: #969288;
 
-  --brand-primary: #f1f3f5;
+  --brand-primary: #eceae4;
   --brand-primary-hover: #ffffff;
-  --brand-on-primary: #0b0e14;
+  --brand-on-primary: #141413;
 
-  --btn-primary-bg: #f1f3f5;
-  --btn-primary-hover: #e2e6eb;
-  --btn-primary-fg: #0b0e14;
+  --btn-primary-bg: #eceae4;
+  --btn-primary-hover: #dcd9d0;
+  --btn-primary-fg: #141413;
 
   --btn-seal-bg: #0b6e5d;
   --btn-seal-hover: #0e826f;
   --btn-seal-fg: #ffffff;
 
-  --accent-seal: #34d399;
-  --accent-seal-hover: #6ee7b7;
-  --accent-on-seal: #042f2e;
+  --accent-seal: #5bb89d;
+  --accent-seal-hover: #7ccab3;
+  --accent-on-seal: #0e241e;
 
-  --alert-crimson: #fca5a5;
-  --warn-amber: #fde68a;
+  --alert-crimson: #f2a0a0;
+  --warn-amber: #ebd082;
 
-  --border-subtle: #1e2634;
-  --border-hairline: #1e2634;
-  --border-control: #6b7685;
+  --border-subtle: #2c2b27;
+  --border-hairline: #2a2925;
+  --border-control: #76736b;
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-sheet: 0 20px 48px -18px rgba(0, 0, 0, 0.6);
-  --shadow-overlay: 0 20px 48px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sheet: 0 16px 40px -18px rgba(0, 0, 0, 0.5);
+  --shadow-overlay: 0 18px 42px rgba(0, 0, 0, 0.58);
 }
 
 @layer base {
@@ -185,15 +185,15 @@
   animation: heroFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Tactile monochrome & seal button system */
+/* Tactile editorial button system (consistent crisp radius, zero giant pills) */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.65rem 1.3rem;
-  border-radius: 9999px;
+  padding: 0.62rem 1.25rem;
+  border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;
   background-color: var(--btn-primary-bg);

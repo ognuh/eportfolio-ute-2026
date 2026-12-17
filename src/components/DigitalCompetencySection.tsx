@@ -51,9 +51,9 @@ export function DigitalCompetencySection({
   const [selectedDomain, setSelectedDomain] = useState<number>(4);
 
   const isDark = theme === "dark";
-  const gridStroke = isDark ? "#253142" : "#dcd8ce";
-  const tickColor = isDark ? "#c6cdd5" : "#3a4149";
-  const radarColor = isDark ? "#34d399" : "#0b6e5d";
+  const gridStroke = isDark ? "#2e2d2a" : "#dcd8ce";
+  const tickColor = isDark ? "#c5c1b8" : "#3a4149";
+  const radarColor = isDark ? "#5bb89d" : "#0b6e5d";
 
   const chartData = useMemo(() => {
     return DIGITAL_DOMAINS.map((d) => {
@@ -156,10 +156,10 @@ export function DigitalCompetencySection({
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: isDark ? "#121721" : "#ffffff",
-                        borderColor: isDark ? "#334155" : "#e2dfd7",
+                        backgroundColor: isDark ? "#1c1c1a" : "#ffffff",
+                        borderColor: isDark ? "#3a3833" : "#e2dfd7",
                         borderRadius: "8px",
-                        color: isDark ? "#f1f3f5" : "#111315",
+                        color: isDark ? "#eceae4" : "#111315",
                         fontSize: "12px",
                       }}
                       formatter={(value: number) => [

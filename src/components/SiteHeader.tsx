@@ -44,7 +44,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
     { href: "/", label: locale === "vi" ? "Hồ sơ" : "Portfolio" },
     { href: "/blueprint", label: locale === "vi" ? "Phác thảo V1" : "Blueprint" },
     { href: "/verify", label: locale === "vi" ? "Xác thực" : "Verify" },
-    { href: "/cv", label: locale === "vi" ? "CV Quốc tế" : "Resume" },
+    { href: "/cv", label: locale === "vi" ? "CV / PDF" : "Resume" },
     ...(session?.role === "ADMIN"
       ? [{ href: "/admin", label: locale === "vi" ? "Quản trị" : "Admin" }]
       : []),
@@ -65,7 +65,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
       className="no-print sticky top-0 z-40 border-b backdrop-blur-md"
       style={{
         backgroundColor:
-          theme === "dark" ? "rgba(11, 14, 20, 0.88)" : "rgba(249, 248, 245, 0.9)",
+          theme === "dark" ? "rgba(20, 20, 19, 0.9)" : "rgba(249, 248, 245, 0.92)",
         borderColor: "var(--border-hairline)",
       }}
     >
@@ -164,7 +164,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                 {locale === "vi" ? "Đăng xuất" : "Sign out"} ({session.role})
               </button>
             ) : (
-              <Link href="/login" className="btn-primary text-xs py-2 px-4 min-h-[40px]">
+              <Link href="/login" className="btn-secondary text-xs py-2 px-3.5 min-h-[40px]">
                 {locale === "vi" ? "Đăng nhập" : "Sign in"}
               </Link>
             )}
