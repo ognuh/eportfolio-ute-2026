@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentSession } from "@/lib/auth";
-import { resetDemoDatabase } from "@/lib/store";
+import { invalidatePortfolioCache, resetDemoDatabase } from "@/lib/store";
 import { verifySameOrigin } from "@/lib/security";
 
 export async function POST(req: NextRequest) {
@@ -17,6 +17,7 @@ export async function POST(req: NextRequest) {
 
   try {
     await resetDemoDatabase(session);
+    invalidatePortfolioCache();
     return NextResponse.json({ ok: true, message: "Đã khôi phục dữ liệu demo mặc định." });
   } catch (err) {
     console.error("[admin/reset] Error:", err);

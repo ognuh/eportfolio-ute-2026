@@ -5,6 +5,7 @@ import {
   decideVerification,
   evaluateVerificationOnSnapshot,
   getPortfolioSnapshot,
+  invalidatePortfolioCache,
 } from "@/lib/store";
 import { parseJsonBodyWithLimit, verifySameOrigin } from "@/lib/security";
 
@@ -69,6 +70,7 @@ export async function POST(req: NextRequest) {
       parsed.data.note,
       session
     );
+    invalidatePortfolioCache(parsed.data.verifyCode);
     return NextResponse.json({ verification: updated });
   } catch (err) {
     if (err instanceof Error && err.message === "Không tìm thấy mã xác thực này.") {

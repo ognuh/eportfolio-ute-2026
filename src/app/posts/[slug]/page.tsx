@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPortfolioSnapshot } from "@/lib/store";
+import { getPublicPortfolioSnapshot } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,7 @@ export default async function PostDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const snapshot = await getPortfolioSnapshot();
+  const snapshot = await getPublicPortfolioSnapshot();
   const post = snapshot.posts.find((p) => p.slug === slug);
 
   if (!post) {

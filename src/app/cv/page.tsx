@@ -1,10 +1,10 @@
 import React from "react";
-import { getCachedPortfolioSnapshot } from "@/lib/store";
+import { getPublicPortfolioSnapshot } from "@/lib/store";
 import { CvPrintClient } from "@/components/CvPrintClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function CvPage() {
-  const snapshot = await getCachedPortfolioSnapshot();
+  const snapshot = await getPublicPortfolioSnapshot();
   return <CvPrintClient snapshot={snapshot} />;
 }

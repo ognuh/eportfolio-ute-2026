@@ -5,7 +5,7 @@ import { AppProviders } from "@/components/AppProviders";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getCachedCurrentSession } from "@/lib/auth";
-import { getSiteChromeMeta } from "@/lib/store";
+import { getPublicSiteChromeMeta } from "@/lib/store";
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ep-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}var l=localStorage.getItem("ep-locale");if(l==="vi"||l==="en"){document.documentElement.lang=l;}}catch(e){}})();`;
 
@@ -74,7 +74,7 @@ export default async function RootLayout({
 }>) {
   const [session, chromeMeta] = await Promise.all([
     getCachedCurrentSession(),
-    getSiteChromeMeta(),
+    getPublicSiteChromeMeta(),
   ]);
 
   return (

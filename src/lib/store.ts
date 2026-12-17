@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
@@ -134,6 +135,54 @@ async function getSiteChromeMetaImpl(): Promise<SiteChromeMeta> {
 
 export const getSiteChromeMeta = cache(getSiteChromeMetaImpl);
 
+export function invalidatePortfolioCache(verifyCode?: string): void {
+  try {
+    revalidateTag("portfolio");
+    revalidatePath("/");
+    revalidatePath("/blueprint");
+    revalidatePath("/verify");
+    revalidatePath("/cv");
+    if (verifyCode) {
+      revalidatePath(`/verify/${encodeURIComponent(verifyCode)}`);
+    }
+  } catch {
+    // Safe no-op outside Next.js request/runtime contexts
+  }
+}
+
+export async function checkStorageHealth(): Promise<{
+  storageEngine: "postgresql" | "local-dev-json";
+  postgresConfigured: boolean;
+  domain: string;
+}> {
+  const configured = isPostgresConfigured();
+  if (configured) {
+    const prisma = getPrisma();
+    let profile = await prisma.profile.findUnique({
+      where: { id: "primary" },
+      select: { domainName: true },
+    });
+    if (!profile) {
+      await resetDemoDatabase();
+      profile = await prisma.profile.findUnique({
+        where: { id: "primary" },
+        select: { domainName: true },
+      });
+    }
+    return {
+      storageEngine: "postgresql",
+      postgresConfigured: true,
+      domain: profile?.domainName || "phamhung08.id.vn",
+    };
+  }
+  const data = ensureLocalStore();
+  return {
+    storageEngine: "local-dev-json",
+    postgresConfigured: false,
+    domain: data.profile.domainName,
+  };
+}
+
 export async function getPortfolioSnapshot(): Promise<PortfolioSnapshot> {
   if (isPostgresConfigured()) {
     const prisma = getPrisma();
@@ -196,6 +245,32 @@ export async function getPortfolioSnapshot(): Promise<PortfolioSnapshot> {
 }
 
 export const getCachedPortfolioSnapshot = cache(getPortfolioSnapshot);
+
+const getSharedPublicSnapshot = unstable_cache(
+  async () => getPortfolioSnapshot(),
+  ["eportfolio-public-snapshot-v1"],
+  { tags: ["portfolio"], revalidate: 300 }
+);
+
+const getSharedSiteChromeMeta = unstable_cache(
+  async () => getSiteChromeMetaImpl(),
+  ["eportfolio-site-chrome-v1"],
+  { tags: ["portfolio"], revalidate: 300 }
+);
+
+export const getPublicPortfolioSnapshot = cache(async (): Promise<PortfolioSnapshot> => {
+  if (!isPostgresConfigured()) {
+    return getPortfolioSnapshot();
+  }
+  return getSharedPublicSnapshot();
+});
+
+export const getPublicSiteChromeMeta = cache(async (): Promise<SiteChromeMeta> => {
+  if (!isPostgresConfigured()) {
+    return getSiteChromeMetaImpl();
+  }
+  return getSharedSiteChromeMeta();
+});
 
 export async function authenticateUser(
   email: string,
@@ -1087,6 +1162,11 @@ export function evaluateVerificationOnSnapshot(
 
 export async function inspectVerificationByCode(verifyCode: string) {
   const snapshot = await getPortfolioSnapshot();
+  return evaluateVerificationOnSnapshot(snapshot, verifyCode);
+}
+
+export async function inspectPublicVerificationByCode(verifyCode: string) {
+  const snapshot = await getPublicPortfolioSnapshot();
   return evaluateVerificationOnSnapshot(snapshot, verifyCode);
 }
 

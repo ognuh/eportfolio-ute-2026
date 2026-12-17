@@ -1,6 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { inspectVerificationByCode } from "@/lib/store";
+import { inspectPublicVerificationByCode } from "@/lib/store";
 import { buildVerifiableCredentialJsonLd } from "@/lib/crypto";
 import { VerifyDetailClient } from "@/components/VerifyDetailClient";
 
@@ -12,7 +12,7 @@ export default async function VerifyDetailPage({
   params: Promise<{ code: string }>;
 }) {
   const { code } = await params;
-  const result = await inspectVerificationByCode(code);
+  const result = await inspectPublicVerificationByCode(code);
   if (!result) {
     notFound();
   }

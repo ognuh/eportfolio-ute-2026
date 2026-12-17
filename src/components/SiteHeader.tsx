@@ -118,6 +118,8 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onMouseEnter={() => router.prefetch(item.href)}
+                  onFocus={() => router.prefetch(item.href)}
                   aria-current={active ? "page" : undefined}
                   className="group relative min-h-[44px] px-3 inline-flex items-center text-sm transition-colors duration-150 whitespace-nowrap hover:text-[var(--ink-primary)]"
                   style={{
@@ -241,6 +243,8 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                   <Link
                     key={item.href}
                     href={item.href}
+                    onMouseEnter={() => router.prefetch(item.href)}
+                    onFocus={() => router.prefetch(item.href)}
                     aria-current={active ? "page" : undefined}
                     className="min-h-[44px] px-3 rounded-md flex items-center text-sm"
                     style={{

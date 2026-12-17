@@ -13,6 +13,7 @@ import {
   deletePost,
   deleteProject,
   deleteSkill,
+  invalidatePortfolioCache,
   updateProfile,
   upsertAchievement,
   upsertActivity,
@@ -117,6 +118,7 @@ export async function POST(req: NextRequest) {
           },
           session
         );
+        invalidatePortfolioCache();
         return NextResponse.json({ item: saved });
       }
       case "EDUCATION": {
@@ -132,6 +134,7 @@ export async function POST(req: NextRequest) {
         });
         const v = schema.parse(data);
         const saved = await upsertEducation({ ...v, gpaNote: v.gpaNote ?? null }, session);
+        invalidatePortfolioCache();
         return NextResponse.json({ item: saved });
       }
       case "SKILL": {
@@ -148,6 +151,7 @@ export async function POST(req: NextRequest) {
         });
         const v = schema.parse(data);
         const saved = await upsertSkill({ ...v, evidenceRef: v.evidenceRef ?? null }, session);
+        invalidatePortfolioCache();
         return NextResponse.json({ item: saved });
       }
       case "PROJECT": {
@@ -183,6 +187,7 @@ export async function POST(req: NextRequest) {
           },
           session
         );
+        invalidatePortfolioCache(saved.verifyCode || undefined);
         return NextResponse.json({ item: saved });
       }
       case "ACHIEVEMENT": {
@@ -209,6 +214,7 @@ export async function POST(req: NextRequest) {
           },
           session
         );
+        invalidatePortfolioCache(saved.verifyCode || undefined);
         return NextResponse.json({ item: saved });
       }
       case "ACTIVITY": {
@@ -235,6 +241,7 @@ export async function POST(req: NextRequest) {
           },
           session
         );
+        invalidatePortfolioCache(saved.verifyCode || undefined);
         return NextResponse.json({ item: saved });
       }
       case "POST": {
@@ -259,6 +266,7 @@ export async function POST(req: NextRequest) {
           },
           session
         );
+        invalidatePortfolioCache();
         return NextResponse.json({ item: saved });
       }
     }
@@ -318,6 +326,7 @@ export async function DELETE(req: NextRequest) {
       default:
         return NextResponse.json({ error: "Không thể xóa mục định danh chính." }, { status: 400 });
     }
+    invalidatePortfolioCache();
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json(

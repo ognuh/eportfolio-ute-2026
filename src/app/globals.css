@@ -41,9 +41,9 @@
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-fast: 150ms;
-  --motion-base: 220ms;
-  --motion-reveal: 360ms;
+  --motion-fast: 120ms;
+  --motion-base: 170ms;
+  --motion-reveal: 240ms;
 }
 
 [data-theme="dark"] {
@@ -241,7 +241,7 @@ html[data-theme-transitioning="true"] .monograph-card {
   @keyframes pageEnter {
     from {
       opacity: 0;
-      transform: translate3d(0, 8px, 0);
+      transform: translate3d(0, 5px, 0);
     }
     to {
       opacity: 1;
@@ -294,7 +294,7 @@ html[data-theme-transitioning="true"] .monograph-card {
   @keyframes staggerReveal {
     from {
       opacity: 0;
-      transform: translate3d(0, 10px, 0);
+      transform: translate3d(0, 6px, 0);
     }
     to {
       opacity: 1;
@@ -359,46 +359,46 @@ html[data-theme-transitioning="true"] .monograph-card {
   }
 
   .stagger-1 { animation-delay: 0ms; }
-  .stagger-2 { animation-delay: 55ms; }
-  .stagger-3 { animation-delay: 110ms; }
-  .stagger-4 { animation-delay: 165ms; }
-  .stagger-5 { animation-delay: 220ms; }
+  .stagger-2 { animation-delay: 28ms; }
+  .stagger-3 { animation-delay: 56ms; }
+  .stagger-4 { animation-delay: 84ms; }
+  .stagger-5 { animation-delay: 112ms; }
 
   .bar-step-enter {
     transform-origin: left center;
-    animation: barStepIn 260ms var(--ease-out-expo) both;
+    animation: barStepIn 200ms var(--ease-out-expo) both;
   }
 
   .cv-sheet-enter {
-    animation: cvSheetEnter 240ms var(--ease-out-expo) both;
+    animation: cvSheetEnter 180ms var(--ease-out-expo) both;
   }
 
   .media-fade-enter {
-    animation: mediaCrossFade 220ms var(--ease-out-expo) both;
+    animation: mediaCrossFade 160ms var(--ease-out-expo) both;
   }
 
   .toast-enter {
-    animation: toastSlideUp 200ms var(--ease-out-quart) both;
+    animation: toastSlideUp 170ms var(--ease-out-quart) both;
   }
 
   .page-enter {
-    animation: pageEnter 260ms var(--ease-out-expo) both;
+    animation: pageEnter 180ms var(--ease-out-expo) both;
   }
 
   .tab-panel-enter {
-    animation: tabPanelEnter 200ms var(--ease-out-expo) both;
+    animation: tabPanelEnter 150ms var(--ease-out-expo) both;
   }
 
   .overlay-enter {
-    animation: overlayFadeIn 160ms ease-out both;
+    animation: overlayFadeIn 130ms ease-out both;
   }
 
   .dialog-enter {
-    animation: dialogPopIn 200ms var(--ease-out-quart) both;
+    animation: dialogPopIn 160ms var(--ease-out-quart) both;
   }
 
   .drawer-enter {
-    animation: drawerSlideDown 190ms var(--ease-out-expo) both;
+    animation: drawerSlideDown 150ms var(--ease-out-expo) both;
   }
 
   @supports (animation-timeline: scroll()) {
