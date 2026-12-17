@@ -73,7 +73,7 @@ export function SiteFooter({
             className="min-h-[44px] inline-flex items-center whitespace-nowrap hover:underline underline-offset-4"
             style={{ color: "var(--ink-secondary)" }}
           >
-            {locale === "vi" ? "Xuất CV PDF" : "CV PDF"}
+            {locale === "vi" ? "CV Quốc tế (PDF)" : "Resume (PDF)"}
           </Link>
           <a
             href="/.well-known/did.json"

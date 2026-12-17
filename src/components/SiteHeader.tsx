@@ -44,7 +44,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
     { href: "/", label: locale === "vi" ? "Hồ sơ" : "Portfolio" },
     { href: "/blueprint", label: locale === "vi" ? "Phác thảo V1" : "Blueprint" },
     { href: "/verify", label: locale === "vi" ? "Xác thực" : "Verify" },
-    { href: "/cv", label: locale === "vi" ? "CV PDF" : "CV PDF" },
+    { href: "/cv", label: locale === "vi" ? "CV Quốc tế" : "Resume" },
     ...(session?.role === "ADMIN"
       ? [{ href: "/admin", label: locale === "vi" ? "Quản trị" : "Admin" }]
       : []),
@@ -65,7 +65,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
       className="no-print sticky top-0 z-40 border-b backdrop-blur-md"
       style={{
         backgroundColor:
-          theme === "dark" ? "rgba(9, 13, 22, 0.86)" : "rgba(250, 250, 248, 0.88)",
+          theme === "dark" ? "rgba(11, 14, 20, 0.88)" : "rgba(249, 248, 245, 0.9)",
         borderColor: "var(--border-hairline)",
       }}
     >
