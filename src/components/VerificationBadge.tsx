@@ -17,11 +17,11 @@ export function VerificationBadge({ status, locale }: VerificationBadgeProps) {
   if (status === "VERIFIED" || status === "VALID") {
     return (
       <span
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold border"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border shrink-0 whitespace-nowrap"
         style={{
           backgroundColor: "var(--bg-seal)",
           color: "var(--accent-seal)",
-          borderColor: "var(--accent-seal)",
+          borderColor: "color-mix(in srgb, var(--accent-seal) 30%, transparent)",
         }}
       >
         <ShieldSealIcon className="w-3.5 h-3.5 shrink-0" />
@@ -35,11 +35,11 @@ export function VerificationBadge({ status, locale }: VerificationBadgeProps) {
   if (status === "TAMPERED" || status === "REJECTED") {
     return (
       <span
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold border"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border shrink-0 whitespace-nowrap"
         style={{
           backgroundColor: "var(--bg-alert)",
           color: "var(--alert-crimson)",
-          borderColor: "var(--alert-crimson)",
+          borderColor: "color-mix(in srgb, var(--alert-crimson) 32%, transparent)",
         }}
       >
         <AlertStatusIcon className="w-3.5 h-3.5 shrink-0" />
@@ -59,11 +59,11 @@ export function VerificationBadge({ status, locale }: VerificationBadgeProps) {
   if (status === "PENDING") {
     return (
       <span
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold border"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border shrink-0 whitespace-nowrap"
         style={{
           backgroundColor: "var(--bg-warn)",
           color: "var(--warn-amber)",
-          borderColor: "var(--warn-amber)",
+          borderColor: "color-mix(in srgb, var(--warn-amber) 32%, transparent)",
         }}
       >
         <ClockStatusIcon className="w-3.5 h-3.5 shrink-0" />
@@ -74,7 +74,7 @@ export function VerificationBadge({ status, locale }: VerificationBadgeProps) {
 
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium border"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border shrink-0 whitespace-nowrap"
       style={{
         backgroundColor: "var(--bg-subtle)",
         color: "var(--ink-secondary)",

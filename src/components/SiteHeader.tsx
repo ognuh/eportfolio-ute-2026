@@ -42,15 +42,15 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
   }, [mobileOpen]);
 
   const navItems = [
-    { href: "/", label: locale === "vi" ? "Dashboard" : "Dashboard" },
-    { href: "/blueprint", label: locale === "vi" ? "Phác thảo V1" : "Blueprint R1" },
+    { href: "/", label: locale === "vi" ? "Hồ sơ" : "Portfolio" },
+    { href: "/blueprint", label: locale === "vi" ? "Phác thảo V1" : "Blueprint" },
     { href: "/verify", label: locale === "vi" ? "Xác thực" : "Verify" },
     { href: "/cv", label: locale === "vi" ? "CV PDF" : "CV PDF" },
     ...(session?.role === "ADMIN"
       ? [{ href: "/admin", label: locale === "vi" ? "Quản trị" : "Admin" }]
       : []),
     ...(session?.role === "VERIFIER"
-      ? [{ href: "/verifier", label: locale === "vi" ? "Duyệt minh chứng" : "Verifier" }]
+      ? [{ href: "/verifier", label: locale === "vi" ? "Duyệt" : "Verifier" }]
       : []),
   ];
 
@@ -63,33 +63,37 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
 
   return (
     <header
-      className="no-print sticky top-0 z-40 border-b"
+      className="no-print sticky top-0 z-40 border-b backdrop-blur-md"
       style={{
-        backgroundColor: "var(--bg-surface)",
+        backgroundColor:
+          theme === "dark" ? "rgba(17, 26, 46, 0.88)" : "rgba(255, 255, 255, 0.9)",
         borderColor: "var(--border-subtle)",
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 min-h-[44px] pr-2"
+          className="flex items-center gap-2.5 min-h-[44px] min-w-0 flex-1 md:flex-none"
           aria-label={`${ownerName} (${domainName})`}
         >
           <span
-            className="w-8 h-8 rounded flex items-center justify-center font-bold text-xs tracking-tight shrink-0"
+            className="w-8 h-8 rounded-md flex items-center justify-center font-bold text-[11px] tracking-tight shrink-0"
             style={{
-              backgroundColor: "var(--brand-primary)",
-              color: "var(--brand-on-primary)",
+              backgroundColor: "var(--btn-primary-bg)",
+              color: "var(--btn-primary-fg)",
             }}
           >
-            PH
+            PNH
           </span>
           <span className="flex flex-col leading-tight min-w-0">
-            <span className="font-bold text-sm truncate" style={{ color: "var(--ink-primary)" }}>
+            <span
+              className="font-bold text-sm truncate"
+              style={{ color: "var(--ink-primary)" }}
+            >
               {ownerName}
             </span>
             <span
-              className="font-mono-tech text-xs truncate"
+              className="font-mono-tech text-[11px] truncate"
               style={{ color: "var(--accent-seal)" }}
             >
               {domainName}
@@ -112,11 +116,11 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="min-h-[44px] px-3 inline-flex items-center text-sm font-medium rounded-md transition-colors"
+                className="min-h-[44px] px-3.5 inline-flex items-center text-sm rounded-lg transition-colors whitespace-nowrap"
                 style={{
                   color: active ? "var(--brand-primary)" : "var(--ink-secondary)",
                   backgroundColor: active ? "var(--bg-subtle)" : "transparent",
-                  fontWeight: active ? 700 : 500,
+                  fontWeight: active ? 600 : 500,
                 }}
               >
                 {item.label}
@@ -126,14 +130,14 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
         </nav>
 
         {/* Utility controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleLocale}
-            className="min-h-[44px] min-w-[44px] px-2.5 rounded-md border text-xs font-semibold"
+            className="hidden sm:inline-flex min-h-[44px] min-w-[44px] px-2.5 rounded-lg border items-center justify-center text-xs font-semibold transition-colors"
             style={{
-              borderColor: "var(--border-control)",
-              color: "var(--ink-primary)",
+              borderColor: "var(--border-subtle)",
+              color: "var(--ink-secondary)",
               backgroundColor: "var(--bg-surface)",
             }}
             aria-label={
@@ -148,10 +152,10 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           <button
             type="button"
             onClick={toggleTheme}
-            className="min-h-[44px] min-w-[44px] px-2.5 rounded-md border inline-flex items-center justify-center"
+            className="min-h-[44px] min-w-[44px] px-2.5 rounded-lg border inline-flex items-center justify-center transition-colors"
             style={{
-              borderColor: "var(--border-control)",
-              color: "var(--ink-primary)",
+              borderColor: "var(--border-subtle)",
+              color: "var(--ink-secondary)",
               backgroundColor: "var(--bg-surface)",
             }}
             aria-label={
@@ -177,21 +181,21 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                 {locale === "vi" ? "Đăng xuất" : "Sign out"} ({session.role})
               </button>
             ) : (
-              <Link href="/login" className="btn-primary text-xs">
+              <Link href="/login" className="btn-primary text-xs px-3.5">
                 <ShieldSealIcon className="w-4 h-4" />
                 <span>{locale === "vi" ? "Đăng nhập" : "Sign in"}</span>
               </Link>
             )}
           </div>
 
-          {/* Mobile Menu Trigger with explicit text label (antislop-layoutmobile) */}
+          {/* Mobile Menu Trigger (fits cleanly at 375px with >= 44px touch target) */}
           <button
             ref={menuBtnRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="md:hidden min-h-[44px] px-3 rounded-md border inline-flex items-center gap-1.5 text-sm font-semibold"
+            className="md:hidden min-h-[44px] px-3 rounded-lg border inline-flex items-center gap-1.5 text-xs font-semibold shrink-0"
             style={{
               borderColor: "var(--border-control)",
               color: "var(--ink-primary)",
@@ -210,7 +214,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           id="mobile-nav-drawer"
           role="dialog"
           aria-label={locale === "vi" ? "Trình đơn di động" : "Mobile navigation"}
-          className="md:hidden border-t px-4 py-4 space-y-2"
+          className="md:hidden border-t px-4 py-4 space-y-3"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-subtle)",
@@ -228,11 +232,11 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className="min-h-[44px] px-3 rounded-md flex items-center text-sm"
+                  className="min-h-[44px] px-3 rounded-lg flex items-center text-sm"
                   style={{
                     backgroundColor: active ? "var(--bg-subtle)" : "transparent",
                     color: active ? "var(--brand-primary)" : "var(--ink-primary)",
-                    fontWeight: active ? 700 : 500,
+                    fontWeight: active ? 600 : 500,
                   }}
                 >
                   {item.label}
@@ -240,7 +244,17 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
               );
             })}
           </div>
-          <div className="pt-2 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+          <div
+            className="pt-3 border-t flex flex-col gap-2"
+            style={{ borderColor: "var(--border-subtle)" }}
+          >
+            <button
+              type="button"
+              onClick={toggleLocale}
+              className="sm:hidden btn-secondary w-full text-sm"
+            >
+              {locale === "vi" ? "Ngôn ngữ: Tiếng Việt (đổi sang EN)" : "Language: English (switch to VI)"}
+            </button>
             {session ? (
               <button
                 type="button"
