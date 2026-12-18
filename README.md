@@ -3,12 +3,14 @@
 > Sản phẩm dự thi Cuộc thi Thiết kế hồ sơ năng lực số e-Portfolio năm 2026, chủ đề **"Dấu ấn UTE - Định danh số, kiến tạo năng lực"** (Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng và Trung tâm Internet Việt Nam VNNIC).
 
 ## 1. Giới thiệu sản phẩm
-- **Thí sinh:** Phạm Nguyễn Hưng (MSSV: `26115053126321`, Lớp `26T3`, Khóa `K26`, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật, ĐH Đà Nẵng)
-- **Bảng thi:** Bảng A (Tự phát triển Full-stack, thi cá nhân)
+- **Tên nhóm dự thi:** **T3Sec** *(Bảng A — Tự phát triển Full-stack, hình thức Nhóm 2 thành viên)*
+- **Thành viên 1 (Đại diện nhóm / Hiển thị hồ sơ chính):** Phạm Nguyễn Hưng (MSSV: `26115053126321`, Lớp `26T3`, Khóa `K26`, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật, ĐH Đà Nẵng, `phamnguyenhung.dev@gmail.com`)
+- **Thành viên 2 (Đồng tác giả):** Phạm Trường Kiên (MSSV: `26115053126326`, Lớp `26T3`, Khóa `K26`, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật, ĐH Đà Nẵng, `truongkienpham170@gmail.com`)
+- **Phân công vai trò:** Phạm Nguyễn Hưng phụ trách kiến trúc hệ thống Next.js/Prisma, tầng mật mã `did:web` + `Ed25519` và triển khai Vercel/Neon; Phạm Trường Kiên phụ trách kiểm thử phân quyền 3 vai trò (`ADMIN`/`VERIFIER`/`Khách`), rà soát trải nghiệm đa thiết bị, nội dung năng lực số M1–M7 và hoàn thiện hồ sơ/tài liệu dự thi.
 - **Định hướng chuyên môn:** Phát triển An toàn thông tin
-- **Tên miền public (`.id.vn`):** `https://phamhung08.id.vn` *(đã xác thực eKYC tại Tino / VNNIC và gắn HTTPS trên Vercel)*
+- **Tên miền public (`.id.vn`):** `https://phamhung08.id.vn` *(đã xác thực eKYC tại Tino / VNNIC và gắn HTTPS trên Vercel; đại diện cho nhóm `T3Sec` theo Mục 3 thể lệ)*
 - **CV Số VNNIC:** `https://cvso.danhba.id.vn/cv/phamhung08`
-- **Link Video thuyết minh (Vòng 2, 3–5 phút):** `[Chờ cập nhật sau kết quả Vòng 1 / trước hạn nộp Vòng 2 ngày 25/01/2027]`
+- **Link Video thuyết minh (Vòng 2, 3–5 phút):** `[Chờ cập nhật sau kết quả Vòng 1 / trước hạn nộp Vòng 2]`
 - **Hồ sơ tài liệu đính kèm:** Thư mục [`docs/submission/`](docs/submission/) chứa Bản mô tả sản phẩm PDF (`<= 5` trang), Kịch bản Video Vòng 2 (4 phút) và Bản in Phác thảo Vòng 1 (`K3`).
 
 ### Các tính năng trọng tâm
@@ -134,6 +136,6 @@ npm run dev
 ---
 
 ## 7. Khai báo minh bạch công cụ AI & Thư viện bên thứ ba (Mục 9 & Phụ lục 2)
-- **Công cụ AI hỗ trợ:** Trong quá trình phát triển, thí sinh sử dụng trợ lý lập trình AI (Antigravity / Gemini) ở vai trò hỗ trợ rà soát kiến trúc hệ thống, chuẩn hóa giao diện WCAG AA (Light/Dark), viết bộ kiểm thử tự động và biên tập cấu trúc tài liệu kỹ thuật. Toàn bộ định hướng ý tưởng, thông tin cá nhân, 3 dự án thực tế, quá trình kiểm chứng mã nguồn, cấu hình tên miền `.id.vn` và chịu trách nhiệm trước Hội đồng chấm thi do thí sinh **Phạm Nguyễn Hưng (MSSV `26115053126321`)** trực tiếp thực hiện.
+- **Công cụ AI hỗ trợ:** Trong quá trình phát triển, nhóm sử dụng trợ lý lập trình AI (Antigravity / Gemini) ở vai trò hỗ trợ rà soát kiến trúc hệ thống, chuẩn hóa giao diện WCAG AA (Light/Dark), viết bộ kiểm thử tự động và biên tập cấu trúc tài liệu kỹ thuật. Toàn bộ định hướng ý tưởng, thông tin thành viên, 3 dự án thực tế, quá trình kiểm chứng mã nguồn, cấu hình tên miền `.id.vn` và chịu trách nhiệm trước Hội đồng chấm thi do 2 thành viên nhóm **T3Sec** (**Phạm Nguyễn Hưng** - `26115053126321` và **Phạm Trường Kiên** - `26115053126326`) trực tiếp thực hiện.
 - **Thư viện mã nguồn mở:** Next.js, React, Tailwind CSS, Prisma ORM, Recharts, `qrcode`, `bcryptjs`, `jose`, `zod` (theo giấy phép MIT / Apache-2.0).
 - **Quy chuẩn tham chiếu:** W3C Decentralized Identifiers (`did:web`), W3C Verifiable Credentials / Open Badges 3.0, Khung năng lực số Thông tư `02/2025/TT-BGDĐT` và thể lệ cuộc thi Thiết kế e-Portfolio UTE Đà Nẵng × VNNIC 2026.

@@ -183,20 +183,19 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               className="label-eyebrow text-[10px]"
               style={{ color: "var(--ink-muted)" }}
             >
-              Thí sinh (Bảng A)
+              Nhóm <span className="font-mono-tech">T3Sec</span> (Bảng A)
             </dt>
             <dd
-              className="text-xs font-semibold truncate"
+              className="text-xs font-semibold tabular-nums"
               style={{ color: "var(--ink-primary)" }}
             >
-              Phạm Nguyễn Hưng
+              Phạm Nguyễn Hưng (<span className="font-mono-tech">26115053126321</span>)
             </dd>
             <dd
-              className="text-[11px] tabular-nums truncate"
+              className="text-[11px] font-medium tabular-nums"
               style={{ color: "var(--ink-secondary)" }}
             >
-              MSSV <span className="font-mono-tech">26115053126321</span> | Lớp{" "}
-              <span className="font-mono-tech">26T3</span>
+              Phạm Trường Kiên (<span className="font-mono-tech">26115053126326</span>)
             </dd>
           </div>
 
@@ -208,7 +207,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               className="label-eyebrow text-[10px]"
               style={{ color: "var(--ink-muted)" }}
             >
-              Định hướng
+              Định hướng &amp; Đơn vị
             </dt>
             <dd
               className="text-xs font-semibold truncate"
@@ -220,7 +219,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               className="text-[11px] tabular-nums truncate"
               style={{ color: "var(--ink-secondary)" }}
             >
-              ĐH SPKT Đà Nẵng (<span className="font-mono-tech">K26</span>)
+              Lớp <span className="font-mono-tech">26T3</span> | ĐH SPKT Đà Nẵng (<span className="font-mono-tech">K26</span>)
             </dd>
           </div>
 
