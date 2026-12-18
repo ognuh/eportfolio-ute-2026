@@ -4,7 +4,7 @@
 ---
 
 ## 1. Thông tin Nhóm dự thi & Định danh số
-- **Tên nhóm:** **T3Sec** *(Bảng A — Tự phát triển Full-stack, hình thức Nhóm 02 thành viên; chọn hiển thị 01 hồ sơ cá nhân đại diện nhóm theo Mục 3 Thể lệ)*
+- **Tên nhóm:** **UTE-26T3** *(Bảng A — Tự phát triển Full-stack, hình thức Nhóm 02 thành viên; chọn hiển thị 01 hồ sơ cá nhân đại diện nhóm theo Mục 3 Thể lệ)*
 - **Thành viên 1 (Đại diện nhóm):** **Phạm Nguyễn Hưng** | MSSV: `26115053126321` | Lớp: `26T3` (Khóa `K26`) | Email: `phamnguyenhung.dev@gmail.com`
 - **Thành viên 2 (Đồng tác giả):** **Phạm Trường Kiên** | MSSV: `26115053126326` | Lớp: `26T3` (Khóa `K26`) | Email: `truongkienpham170@gmail.com`
 - **Đơn vị đào tạo:** Khoa Công nghệ số, Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng
@@ -19,7 +19,7 @@
 
 ## 2. Mục tiêu thiết kế & Giá trị cốt lõi của sản phẩm
 Sản phẩm giải quyết trực tiếp bài toán **"Làm sao chứng minh năng lực và minh chứng trên e-Portfolio sinh viên là thật và không bị chỉnh sửa tùy tiện?"**. Thay vì chỉ dừng lại ở một trang web giới thiệu tĩnh, hệ thống kết hợp **định danh tên miền quốc gia `.id.vn`** với **chứng thực mật mã học chuẩn W3C (`did:web` + `SHA-256` + `Ed25519`)** trên nền kiến trúc full-stack PostgreSQL:
-1. **Trang công khai tuần tự M1 đến M7 (`/`)**: Hiển thị chân dung thật, định danh số, thông tin nhóm `T3Sec`, học vấn K26, Radar 6 miền năng lực số (Thông tư `02/2025/TT-BGDĐT`), 3 dự án thật kèm ảnh chụp sản phẩm và sơ đồ kiến trúc, sổ cái chứng chỉ, hoạt động theo năm và nhật ký kỹ thuật. Hỗ trợ song ngữ Việt/Anh, Light/Dark mode chuẩn WCAG AA (`>= 4.5:1`), bảng lệnh nhanh `Ctrl+K` và responsive không tràn ngang ở mọi kích thước màn hình.
+1. **Trang công khai tuần tự M1 đến M7 (`/`)**: Hiển thị chân dung thật, định danh số, thông tin nhóm `UTE-26T3`, học vấn K26, Radar 6 miền năng lực số (Thông tư `02/2025/TT-BGDĐT`), 3 dự án thật kèm ảnh chụp sản phẩm và sơ đồ kiến trúc, sổ cái chứng chỉ, hoạt động theo năm và nhật ký kỹ thuật. Hỗ trợ song ngữ Việt/Anh, Light/Dark mode chuẩn WCAG AA (`>= 4.5:1`), bảng lệnh nhanh `Ctrl+K` và responsive không tràn ngang ở mọi kích thước màn hình.
 2. **Phác thảo Vòng 1 (`/blueprint`) & Xuất CV PDF (`/cv`)**: Trang `/blueprint` cho phép in 1 chạm bản phác thảo Vòng 1 (`K3`); trang `/cv` hỗ trợ 3 mẫu CV chuẩn giấy A4 kèm mã QR trỏ trực tiếp về tên miền `.id.vn`.
 3. **Hệ thống phân quyền 3 vai trò (RBAC) & Chống làm giả (`TAMPERED`)**:
    - **Khách:** Xem hồ sơ, xuất CV, kiểm tra toàn vẹn bất kỳ mã minh chứng nào tại `/verify/[code]` hoặc đối chiếu khóa công khai tại `/.well-known/did.json`.
@@ -71,11 +71,11 @@ Hồ sơ đại diện đánh giá trung thực theo thực tế sinh viên năm
 ---
 
 ## 6. Cam kết Bản quyền, Trung thực Dữ liệu & Minh bạch AI (Mục 9 & Tiêu chí K7)
-Nhóm dự thi **T3Sec** xin cam kết trước Ban Tổ chức và Ban Giám khảo Cuộc thi e-Portfolio UTE Đà Nẵng × VNNIC 2026:
+Nhóm dự thi **UTE-26T3** xin cam kết trước Ban Tổ chức và Ban Giám khảo Cuộc thi e-Portfolio UTE Đà Nẵng × VNNIC 2026:
 1. Toàn bộ thông tin thành viên, bậc năng lực số M3, 3 dự án kỹ thuật M4, chứng thực tên miền `.id.vn` và kết quả kiểm thử đều là sự thật, không ngụy tạo chứng chỉ hoặc dữ liệu giả.
-2. Mã nguồn và tài liệu dự án do 2 thành viên nhóm **T3Sec** trực tiếp xây dựng, phối hợp kiểm thử và triển khai hoàn chỉnh cho Bảng A (Nhóm).
+2. Mã nguồn và tài liệu dự án do 2 thành viên nhóm **UTE-26T3** trực tiếp xây dựng, phối hợp kiểm thử và triển khai hoàn chỉnh cho Bảng A (Nhóm).
 3. Trong quá trình phát triển, nhóm có sử dụng công cụ AI (Antigravity / Gemini) để hỗ trợ rà soát kiến trúc, chuẩn hóa giao diện WCAG AA, viết unit test tự động và rà soát tài liệu; mọi mã nguồn và kết quả đầu ra đều được thành viên nhóm trực tiếp kiểm tra, chạy thử và chịu trách nhiệm hoàn toàn.
 
 *Đà Nẵng, ngày 18 tháng 12 năm 2026*  
-**Đại diện Nhóm T3Sec:** **Phạm Nguyễn Hưng** (`26115053126321` - Lớp `26T3`)  
-**Thành viên Nhóm T3Sec:** **Phạm Trường Kiên** (`26115053126326` - Lớp `26T3`)
+**Đại diện Nhóm UTE-26T3:** **Phạm Nguyễn Hưng** (`26115053126321` - Lớp `26T3`)  
+**Thành viên Nhóm UTE-26T3:** **Phạm Trường Kiên** (`26115053126326` - Lớp `26T3`)

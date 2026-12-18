@@ -1,6 +1,6 @@
-# KỊCH BẢN VIDEO THUYẾT MINH VÒNG 2 — NHÓM T3SEC (4 PHÚT 15 GIÂY - TIÊU CHÍ K6*)
+# KỊCH BẢN VIDEO THUYẾT MINH VÒNG 2 — NHÓM UTE-26T3 (4 PHÚT 15 GIÂY - TIÊU CHÍ K6*)
 
-- **Tên tệp MP4 khuyến nghị khi nộp:** `T3Sec_PNH_PTK_BangA.mp4` *(đúng quy cách `TenNhom_HoTenVietTatSV1_SV2_BangA` ở trang 5 thể lệ)*
+- **Tên tệp MP4 khuyến nghị khi nộp:** `UTE26T3_PNH_PTK_BangA.mp4` *(đúng quy cách `TenNhom_HoTenVietTatSV1_SV2_BangA` ở trang 5 thể lệ)*
 - **Thành viên tham gia:** **Phạm Nguyễn Hưng** (`26115053126321`) & **Phạm Trường Kiên** (`26115053126326`), Lớp `26T3`, Khoa Công nghệ số, UTE Đà Nẵng.
 - **Thông số kỹ thuật:** Độ phân giải `1080p` (tối thiểu `720p`), hiển thị khuôn mặt 2 thành viên + giọng nói rõ ràng (trao đổi luân phiên theo phân công, không dùng giọng đọc AI).
 - **Chuẩn bị trước khi bấm quay:**
@@ -12,10 +12,10 @@
 
 ## Timeline Thuyết minh & Phân công 2 Thành viên
 
-### [00:00 - 00:40] Giới thiệu Nhóm T3Sec & Định danh số `.id.vn` *(Hưng + Kiên cùng chào, Hưng trình bày chính)*
-- **Màn hình:** Đứng tại trang chủ `https://phamhung08.id.vn` (`M1`). Chỉ chuột vào URL HTTPS, ảnh chân dung, dòng thông tin Nhóm `T3Sec`, `did:web:phamhung08.id.vn`, `CV Số VNNIC`.
+### [00:00 - 00:40] Giới thiệu Nhóm UTE-26T3 & Định danh số `.id.vn` *(Hưng + Kiên cùng chào, Hưng trình bày chính)*
+- **Màn hình:** Đứng tại trang chủ `https://phamhung08.id.vn` (`M1`). Chỉ chuột vào URL HTTPS, ảnh chân dung, dòng thông tin Nhóm `UTE-26T3`, `did:web:phamhung08.id.vn`, `CV Số VNNIC`.
 - **Lời thoại gợi ý:**
-  > **Hưng:** "Em chào quý thầy cô Ban Giám khảo. Chúng em là nhóm **T3Sec**, sinh viên lớp 26T3, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật Đà Nẵng, dự thi Bảng A theo hình thức nhóm 2 thành viên. Em là Phạm Nguyễn Hưng..."
+  > **Hưng:** "Em chào quý thầy cô Ban Giám khảo. Chúng em là nhóm **UTE-26T3**, sinh viên lớp 26T3, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật Đà Nẵng, dự thi Bảng A theo hình thức nhóm 2 thành viên. Em là Phạm Nguyễn Hưng..."
   > **Kiên:** "...còn em là Phạm Trường Kiên. Nhóm chúng em lựa chọn hiển thị 1 hồ sơ cá nhân đại diện trên tên miền quốc gia chính chủ `https://phamhung08.id.vn` theo đúng thể lệ Mục 3, kết hợp chuẩn W3C `did:web` và chữ ký số `Ed25519` để mọi minh chứng đều kiểm chứng được độ nguyên vẹn."
 
 ### [00:40 - 01:45] Trải nghiệm M1 đến M7, Radar M3, Dự án thật M4 & Xuất CV PDF *(Kiên trình bày chính)*
@@ -47,4 +47,4 @@
 ### [03:50 - 04:15] Tổng kết kỹ thuật & Lời chào *(Cả 2 thành viên)*
 - **Màn hình:** Mở nhanh `/api/health` (`storageEngine: "postgresql"`) và màn hình chính `https://phamhung08.id.vn`.
 - **Lời thoại gợi ý:**
-  > **Hưng & Kiên:** "Toàn bộ mã nguồn đã qua kiểm tra TypeScript, ESLint, 8 unit test mật mã/bảo mật trên GitHub Actions và hỗ trợ chạy tái lập bằng `docker compose up --build`. Nhóm **T3Sec** xin cảm ơn quý thầy cô đã lắng nghe và rất mong được trình bày tại Vòng Chung kết."
+  > **Hưng & Kiên:** "Toàn bộ mã nguồn đã qua kiểm tra TypeScript, ESLint, 8 unit test mật mã/bảo mật trên GitHub Actions và hỗ trợ chạy tái lập bằng `docker compose up --build`. Nhóm **UTE-26T3** xin cảm ơn quý thầy cô đã lắng nghe và rất mong được trình bày tại Vòng Chung kết."

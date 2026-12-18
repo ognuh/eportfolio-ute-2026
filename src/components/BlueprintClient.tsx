@@ -183,7 +183,7 @@ export function BlueprintClient({ domainName, didWeb }: BlueprintClientProps) {
               className="label-eyebrow text-[10px]"
               style={{ color: "var(--ink-muted)" }}
             >
-              Nhóm <span className="font-mono-tech">T3Sec</span> (Bảng A)
+              Nhóm <span className="font-mono-tech">UTE-26T3</span> (Bảng A)
             </dt>
             <dd
               className="text-xs font-semibold tabular-nums"

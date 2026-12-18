@@ -525,11 +525,11 @@ export function DashboardClient({
                   <p className="stagger-2 text-xs font-medium tabular-nums" style={{ color: "var(--ink-muted)" }}>
                     {locale === "vi" ? (
                       <>
-                        Nhóm dự thi Bảng A (<span className="font-mono-tech">T3Sec</span>): Đại diện Phạm Nguyễn Hưng (<span className="font-mono-tech">26115053126321</span>) &amp; Đồng tác giả Phạm Trường Kiên (<span className="font-mono-tech">26115053126326</span>)
+                        Nhóm dự thi Bảng A (<span className="font-mono-tech">UTE-26T3</span>): Đại diện Phạm Nguyễn Hưng (<span className="font-mono-tech">26115053126321</span>) &amp; Đồng tác giả Phạm Trường Kiên (<span className="font-mono-tech">26115053126326</span>)
                       </>
                     ) : (
                       <>
-                        Track A Team (<span className="font-mono-tech">T3Sec</span>): Lead Pham Nguyen Hung (<span className="font-mono-tech">26115053126321</span>) &amp; Co-author Pham Truong Kien (<span className="font-mono-tech">26115053126326</span>)
+                        Track A Team (<span className="font-mono-tech">UTE-26T3</span>): Lead Pham Nguyen Hung (<span className="font-mono-tech">26115053126321</span>) &amp; Co-author Pham Truong Kien (<span className="font-mono-tech">26115053126326</span>)
                       </>
                     )}
                   </p>
