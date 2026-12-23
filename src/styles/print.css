@@ -1,0 +1,54 @@
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .scroll-reveal,
+  .hero-reveal,
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4,
+  .stagger-5,
+  .bar-step-enter,
+  .cv-sheet-enter,
+  .media-fade-enter,
+  .toast-enter,
+  .page-enter,
+  .tab-panel-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    color: #0e1116 !important;
+  }
+  .cv-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  .cv-sheet a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .cv-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .dossier-panel {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  @page {
+    size: A4;
+    margin: 9mm;
+  }
+}

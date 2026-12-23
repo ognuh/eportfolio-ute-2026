@@ -2,15 +2,20 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { useAppContext } from "@/components/AppProviders";
-import { CommandPalette } from "@/components/CommandPalette";
 import {
   CloseMarkIcon,
   MenuLinesIcon,
   MoonModeIcon,
   SunModeIcon,
 } from "@/components/Icons";
+
+const CommandPalette = dynamic(
+  () => import("@/components/CommandPalette").then((mod) => mod.CommandPalette),
+  { ssr: false }
+);
 
 interface SiteHeaderProps {
   domainName: string;
@@ -20,8 +25,7 @@ interface SiteHeaderProps {
 export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { theme, toggleTheme, locale, toggleLocale, session, setSession } =
-    useAppContext();
+  const { theme, toggleTheme, locale, toggleLocale, session, setSession } = useAppContext();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -89,12 +93,15 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           style={{ backgroundColor: "var(--accent-seal)" }}
         />
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
-          {/* Clean typographic domain wordmark */}
           <Link
             href="/"
             className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 lg:flex-none"
             aria-label={`${ownerName} (${domainName})`}
-            title={locale === "vi" ? "Tên miền .id.vn đã xác thực eKYC" : "eKYC verified .id.vn domain"}
+            title={
+              locale === "vi"
+                ? "Tên miền .id.vn đã xác thực eKYC"
+                : "eKYC verified .id.vn domain"
+            }
           >
             <span
               className="font-mono-tech font-semibold text-sm tracking-tight truncate"
@@ -104,16 +111,13 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             </span>
           </Link>
 
-          {/* Crisp Desktop Navigation */}
           <nav
             aria-label={locale === "vi" ? "Điều hướng chính" : "Primary navigation"}
             className="hidden lg:flex items-center gap-1"
           >
             {navItems.map((item) => {
               const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
@@ -142,7 +146,6 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             })}
           </nav>
 
-          {/* Minimal Utility Controls */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
@@ -152,7 +155,11 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                 borderColor: "var(--border-hairline)",
                 color: "var(--ink-muted)",
               }}
-              aria-label={locale === "vi" ? "Mở bảng điều hướng nhanh (Ctrl+K)" : "Open quick command palette (Ctrl+K)"}
+              aria-label={
+                locale === "vi"
+                  ? "Mở bảng điều hướng nhanh (Ctrl+K)"
+                  : "Open quick command palette (Ctrl+K)"
+              }
             >
               <span>Ctrl K</span>
             </button>
@@ -163,9 +170,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
               className="hidden sm:inline-flex min-h-[44px] min-w-[40px] px-2 rounded-md items-center justify-center text-xs font-semibold transition-colors hover:bg-[var(--bg-subtle)]"
               style={{ color: "var(--ink-secondary)" }}
               aria-label={
-                locale === "vi"
-                  ? "Chuyển sang tiếng Anh"
-                  : "Switch to Vietnamese"
+                locale === "vi" ? "Chuyển sang tiếng Anh" : "Switch to Vietnamese"
               }
             >
               {locale === "vi" ? "EN" : "VI"}
@@ -220,7 +225,6 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
@@ -236,9 +240,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             <div className="flex flex-col gap-1">
               {navItems.map((item) => {
                 const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
@@ -299,12 +301,14 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
         )}
       </header>
 
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        domainName={domainName}
-        locale={locale}
-      />
+      {paletteOpen && (
+        <CommandPalette
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          domainName={domainName}
+          locale={locale}
+        />
+      )}
     </>
   );
 }

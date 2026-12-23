@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { getPublicSiteChromeMeta } from "@/lib/store";
 import { getDidWebId } from "@/lib/crypto";
-import { BlueprintClient } from "@/components/BlueprintClient";
+import { BlueprintWorkspace } from "@/features/blueprint/components/BlueprintWorkspace";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +16,7 @@ export default async function BlueprintPage() {
   const chromeMeta = await getPublicSiteChromeMeta();
   const didWeb = getDidWebId(chromeMeta.domainName);
   return (
-    <BlueprintClient
+    <BlueprintWorkspace
       domainName={chromeMeta.domainName}
       didWeb={didWeb}
     />

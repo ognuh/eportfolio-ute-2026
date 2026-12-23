@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import { CloseMarkIcon } from "@/components/Icons";
 import type { Locale } from "@/types/portfolio";
 
@@ -116,19 +117,16 @@ export function ProjectPreviewImage({
           borderColor: "var(--border-hairline)",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- Local verified project preview with lightbox */}
-        <img
+        <Image
           key={activeView.src}
           src={activeView.src}
           alt={`${title} - ${isVi ? activeView.labelVi : activeView.labelEn}`}
-          width={1200}
-          height={750}
-          loading="lazy"
-          decoding="async"
+          fill
+          sizes="(max-width: 768px) 100vw, 560px"
           onError={() =>
             setFailedSrcs((prev) => ({ ...prev, [activeView.src]: true }))
           }
-          className={`media-fade-enter w-full h-full block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.015] ${
+          className={`media-fade-enter transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.015] ${
             activeView.fitMode === "contain"
               ? "object-contain"
               : "object-cover object-top"

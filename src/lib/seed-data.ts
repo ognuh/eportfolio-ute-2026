@@ -120,15 +120,27 @@ export function createSeedBundle(): SeedBundle {
     },
     {
       id: "skill-d2",
-      name: "Quản trị danh tính số (.id.vn, did:web), làm việc nhóm Git/GitHub và đọc hiểu tài liệu kỹ thuật tiếng Anh",
-      category: "Định danh, Hợp tác & Ngoại ngữ",
+      name: "Quản trị danh tính số (.id.vn, did:web) và đọc hiểu tài liệu kỹ thuật tiếng Anh",
+      category: "Định danh số & Ngoại ngữ",
       domainCode: 2,
       proficiency: 4,
       levelLabel: "Bậc 4 (Trung cấp)",
       evidenceNote:
-        "Hoàn tất eKYC tên miền phamhung08.id.vn, làm việc theo nhánh Git/Pull Request trên GitHub và đọc hiểu trực tiếp tài liệu tiếng Anh (Next.js, W3C DID, Firebase, MediaPipe).",
+        "Hoàn tất eKYC tên miền phamhung08.id.vn, công bố hồ sơ CV Số VNNIC và đọc hiểu trực tiếp tài liệu gốc tiếng Anh (Next.js, W3C DID, Prisma, Firebase, MediaPipe).",
       evidenceRef: "eportfolio-verifiable-identity",
       sortOrder: 2,
+    },
+    {
+      id: "skill-d2-soft",
+      name: "Kỹ năng mềm: Làm việc nhóm Git/PR (UTE-26T3), viết tài liệu kỹ thuật và thuyết trình phản biện",
+      category: "Kỹ năng mềm",
+      domainCode: 2,
+      proficiency: 4,
+      levelLabel: "Bậc 4 (Trung cấp)",
+      evidenceNote:
+        "Phân công rõ vai trò nhóm 2 thành viên UTE-26T3, kiểm thử chéo 3 vai trò RBAC, biên soạn bản mô tả kỹ thuật và kịch bản trình diễn trước Hội đồng.",
+      evidenceRef: "eportfolio-verifiable-identity",
+      sortOrder: 3,
     },
     {
       id: "skill-d3",

@@ -2,7 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { inspectPublicVerificationByCode } from "@/lib/store";
 import { buildVerifiableCredentialJsonLd } from "@/lib/crypto";
-import { VerifyDetailClient } from "@/components/VerifyDetailClient";
+import { VerifyDetailWorkspace } from "@/features/verification/components/VerifyDetailWorkspace";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +24,10 @@ export default async function VerifyDetailPage({
   );
 
   return (
-    <VerifyDetailClient
+    <VerifyDetailWorkspace
       verification={result.verification}
+      canonicalPayload={result.canonicalPayload}
+      domainName={result.profile.domainName}
       integrityState={result.integrityState}
       hashMatches={result.hashMatches}
       signatureValid={result.signatureValid}

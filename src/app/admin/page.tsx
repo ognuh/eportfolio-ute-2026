@@ -2,7 +2,7 @@ import React from "react";
 import { redirect } from "next/navigation";
 import { getCachedCurrentSession } from "@/lib/auth";
 import { getCachedPortfolioSnapshot } from "@/lib/store";
-import { AdminClient } from "@/components/AdminClient";
+import { AdminWorkspace } from "@/features/admin/components/AdminWorkspace";
 
 export const dynamic = "force-dynamic";
 
@@ -16,5 +16,5 @@ export default async function AdminPage() {
   }
 
   const snapshot = await getCachedPortfolioSnapshot();
-  return <AdminClient initialSnapshot={snapshot} />;
+  return <AdminWorkspace initialSnapshot={snapshot} />;
 }

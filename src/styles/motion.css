@@ -1,0 +1,278 @@
+html[data-theme-transitioning="true"] body,
+html[data-theme-transitioning="true"] header,
+html[data-theme-transitioning="true"] footer,
+html[data-theme-transitioning="true"] .dossier-panel,
+html[data-theme-transitioning="true"] .monograph-card {
+  transition:
+    background-color 200ms var(--ease-out-expo),
+    border-color 200ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo);
+}
+
+.scroll-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: 150ms var(--ease-out-expo) both fadeOutRoute;
+  }
+
+  ::view-transition-new(root) {
+    animation: 200ms var(--ease-out-expo) both pageEnter;
+  }
+
+  @keyframes fadeOutRoute {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes heroFadeIn {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 5px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes tabPanelEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 5px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes overlayFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes dialogPopIn {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes drawerSlideDown {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes staggerReveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes barStepIn {
+    from {
+      opacity: 0.25;
+      transform: scaleX(0.35);
+    }
+    to {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes cvSheetEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.992);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes mediaCrossFade {
+    from {
+      opacity: 0;
+      transform: scale(1.012);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes toastSlideUp {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .hero-reveal {
+    animation: heroFadeIn var(--motion-reveal) var(--ease-out-expo) both;
+  }
+
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4,
+  .stagger-5 {
+    animation: staggerReveal var(--motion-reveal) var(--ease-out-expo) both;
+  }
+
+  .stagger-1 { animation-delay: 0ms; }
+  .stagger-2 { animation-delay: 28ms; }
+  .stagger-3 { animation-delay: 56ms; }
+  .stagger-4 { animation-delay: 84ms; }
+  .stagger-5 { animation-delay: 112ms; }
+
+  .bar-step-enter {
+    transform-origin: left center;
+    animation: barStepIn 200ms var(--ease-out-expo) both;
+  }
+
+  .cv-sheet-enter {
+    animation: cvSheetEnter 180ms var(--ease-out-expo) both;
+  }
+
+  .media-fade-enter {
+    animation: mediaCrossFade 160ms var(--ease-out-expo) both;
+  }
+
+  .toast-enter {
+    animation: toastSlideUp 170ms var(--ease-out-quart) both;
+  }
+
+  .page-enter {
+    animation: pageEnter 180ms var(--ease-out-expo) both;
+  }
+
+  .tab-panel-enter {
+    animation: tabPanelEnter 150ms var(--ease-out-expo) both;
+  }
+
+  .overlay-enter {
+    animation: overlayFadeIn 130ms ease-out both;
+  }
+
+  .dialog-enter {
+    animation: dialogPopIn 160ms var(--ease-out-quart) both;
+  }
+
+  .drawer-enter {
+    animation: drawerSlideDown 150ms var(--ease-out-expo) both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes scrollProgressScale {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: scrollProgressScale auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes sectionScrollReveal {
+      from {
+        opacity: 0.15;
+        transform: translate3d(0, 14px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .scroll-reveal {
+      animation: sectionScrollReveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-reveal,
+  .stagger-1,
+  .stagger-2,
+  .stagger-3,
+  .stagger-4,
+  .stagger-5,
+  .bar-step-enter,
+  .cv-sheet-enter,
+  .media-fade-enter,
+  .toast-enter,
+  .page-enter,
+  .tab-panel-enter,
+  .overlay-enter,
+  .dialog-enter,
+  .drawer-enter,
+  .scroll-reveal,
+  .scroll-progress-bar {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .scroll-progress-bar {
+    display: none;
+  }
+}

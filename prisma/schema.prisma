@@ -185,6 +185,8 @@ model Verification {
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
   verifier      User?              @relation(fields: [verifierId], references: [id], onDelete: SetNull)
+
+  @@index([status, updatedAt])
 }
 
 model AuditLog {
@@ -199,6 +201,8 @@ model AuditLog {
   entryHash String?
   createdAt DateTime @default(now())
   actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt, id])
 }
 
 model RevokedToken {

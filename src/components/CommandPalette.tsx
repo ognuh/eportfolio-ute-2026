@@ -153,6 +153,15 @@ export function CommandPalette({
         run: () => copy("phamnguyenhung.dev@gmail.com", "Đã sao chép email"),
       },
       {
+        id: "tamper-sandbox",
+        group: isEn ? "Pages" : "Trang",
+        label: isEn
+          ? "Open Zero-Trust Tamper Sandbox (UTE-PRJ-2026-01)"
+          : "Mở Sandbox Mô phỏng Giả mạo Ed25519 (UTE-PRJ-2026-01)",
+        hint: "/verify/UTE-PRJ-2026-01",
+        run: () => go("/verify/UTE-PRJ-2026-01"),
+      },
+      {
         id: "copy-did",
         group: isEn ? "Actions" : "Thao tác nhanh",
         label: isEn

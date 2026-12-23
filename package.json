@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/crypto.test.ts tests/security.test.ts tests/seed-data.test.ts",
+    "test": "tsx --test tests/crypto.test.ts tests/security.test.ts tests/seed-data.test.ts tests/client-crypto.test.ts tests/evidence-trace.test.ts tests/repository.test.ts",
     "check": "npm run typecheck && npm run lint && npm test",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
@@ -23,7 +23,6 @@
     "qrcode": "^1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "recharts": "^2.15.3",
     "server-only": "^0.0.1",
     "zod": "^3.24.4"
   },

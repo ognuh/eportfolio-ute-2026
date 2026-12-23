@@ -85,7 +85,14 @@ export function AppProviders({
 
   return (
     <AppContext.Provider
-      value={{ theme, toggleTheme, locale, toggleLocale, session, setSession }}
+      value={{
+        theme,
+        toggleTheme,
+        locale,
+        toggleLocale,
+        session,
+        setSession,
+      }}
     >
       {children}
     </AppContext.Provider>

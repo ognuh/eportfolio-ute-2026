@@ -2,12 +2,30 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import QRCode from "qrcode";
+import dynamic from "next/dynamic";
 import { VerificationBadge } from "@/components/VerificationBadge";
 import type { VerificationRecord } from "@/types/portfolio";
+import { buildOfflineProofBundle } from "../utils/client-crypto";
 
-interface VerifyDetailClientProps {
+const TamperSandbox = dynamic(
+  () => import("./TamperSandbox").then((mod) => mod.TamperSandbox),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="dossier-panel p-6 text-xs"
+        style={{ color: "var(--ink-muted)" }}
+      >
+        Đang khởi tạo Web Crypto Sandbox...
+      </div>
+    ),
+  }
+);
+
+export interface VerifyDetailWorkspaceProps {
   verification: VerificationRecord;
+  canonicalPayload: Record<string, unknown> | null;
+  domainName: string;
   integrityState: "VALID" | "TAMPERED" | "PENDING" | "REJECTED" | "UNVERIFIED";
   hashMatches: boolean;
   signatureValid: boolean;
@@ -15,41 +33,68 @@ interface VerifyDetailClientProps {
   credentialJsonLd: Record<string, unknown>;
 }
 
-export function VerifyDetailClient({
+export function VerifyDetailWorkspace({
   verification,
+  canonicalPayload,
+  domainName,
   integrityState,
   hashMatches,
   signatureValid,
   recomputedHash,
   credentialJsonLd,
-}: VerifyDetailClientProps) {
+}: VerifyDetailWorkspaceProps) {
   const [qrUrl, setQrUrl] = useState("");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    let active = true;
     const fullUrl =
       typeof window !== "undefined"
         ? window.location.href
-        : `https://phamhung08.id.vn/verify/${verification.verifyCode}`;
-    QRCode.toDataURL(fullUrl, {
-      width: 180,
-      margin: 1,
-      color: { dark: "#0f172a", light: "#ffffff" },
-    })
-      .then(setQrUrl)
-      .catch(() => setQrUrl(""));
-  }, [verification.verifyCode]);
+        : `https://${domainName}/verify/${verification.verifyCode}`;
+    import("qrcode")
+      .then((QRCode) =>
+        QRCode.toDataURL(fullUrl, {
+          width: 180,
+          margin: 1,
+          color: { dark: "#0f172a", light: "#ffffff" },
+        })
+      )
+      .then((url) => {
+        if (active) setQrUrl(url);
+      })
+      .catch(() => {
+        if (active) setQrUrl("");
+      });
+    return () => {
+      active = false;
+    };
+  }, [verification.verifyCode, domainName]);
 
-  const handleDownloadJsonLd = () => {
-    const blob = new Blob([JSON.stringify(credentialJsonLd, null, 2)], {
+  const triggerJsonDownload = (data: unknown, filename: string) => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: "application/ld+json",
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${verification.verifyCode}-credential.jsonld`;
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handleDownloadJsonLd = () => {
+    triggerJsonDownload(credentialJsonLd, `${verification.verifyCode}-credential.jsonld`);
+  };
+
+  const handleDownloadOfflineBundle = () => {
+    const bundle = buildOfflineProofBundle({
+      domainName,
+      verifyCode: verification.verifyCode,
+      credentialJsonLd,
+      canonicalPayload,
+    });
+    triggerJsonDownload(bundle, `${verification.verifyCode}-offline-proof.jsonld`);
   };
 
   const handleCopyJson = async () => {
@@ -81,20 +126,12 @@ export function VerifyDetailClient({
       <section
         className="dossier-panel p-6 space-y-5"
         style={{
-          borderLeftWidth: "3px",
-          borderLeftColor:
-            integrityState === "VALID"
-              ? "var(--accent-seal)"
-              : integrityState === "TAMPERED" || integrityState === "REJECTED"
-                ? "var(--alert-crimson)"
-                : integrityState === "PENDING"
-                  ? "var(--warn-amber)"
-                  : "var(--border-hairline)",
-          ...(integrityState === "TAMPERED"
-            ? {
-                borderColor: "var(--alert-crimson)",
-              }
-            : {}),
+          borderColor:
+            integrityState === "TAMPERED"
+              ? "var(--alert-crimson)"
+              : integrityState === "VALID"
+                ? "var(--accent-seal)"
+                : "var(--border-subtle)",
         }}
       >
         {integrityState === "TAMPERED" && (
@@ -107,7 +144,8 @@ export function VerifyDetailClient({
               color: "var(--alert-crimson)",
             }}
           >
-            CẢNH BÁO TOÀN VẸN (TAMPERED): Dữ liệu hiện tại trong CSDL không khớp với mã băm SHA-256 đã được ký số Ed25519. Minh chứng này đã bị chỉnh sửa sau khi ký duyệt.
+            CẢNH BÁO TOÀN VẸN (TAMPERED): Dữ liệu hiện tại trong CSDL không khớp với mã băm SHA-256
+            đã được ký số Ed25519. Minh chứng này đã bị chỉnh sửa sau khi ký duyệt.
           </div>
         )}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -144,36 +182,56 @@ export function VerifyDetailClient({
           className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t text-xs"
           style={{ borderColor: "var(--border-subtle)" }}
         >
-          <div className="p-3.5 rounded-lg border space-y-1.5" style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}>
+          <div
+            className="p-3.5 rounded-lg border space-y-1.5"
+            style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
+          >
             <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
               1. Đối chiếu SHA-256 (Đã ký vs Hiện tại)
             </dt>
-            <dd className="font-semibold" style={{ color: hashMatches ? "var(--accent-seal)" : "var(--alert-crimson)" }}>
+            <dd
+              className="font-semibold"
+              style={{ color: hashMatches ? "var(--accent-seal)" : "var(--alert-crimson)" }}
+            >
               {hashMatches ? "KHỚP (Nguyên vẹn)" : "KHÔNG KHỚP (Đã thay đổi)"}
             </dd>
             <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Đã ký:</span>{" "}
+              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
+                Đã ký:
+              </span>{" "}
               <span className="font-mono-tech">{verification.payloadHash}</span>
             </dd>
             <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Hiện tại:</span>{" "}
+              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
+                Hiện tại:
+              </span>{" "}
               <span className="font-mono-tech">{recomputedHash}</span>
             </dd>
           </div>
 
-          <div className="p-3.5 rounded-lg border space-y-1.5" style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}>
+          <div
+            className="p-3.5 rounded-lg border space-y-1.5"
+            style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
+          >
             <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
               2. Xác minh chữ ký số Ed25519
             </dt>
-            <dd className="font-semibold" style={{ color: signatureValid ? "var(--accent-seal)" : "var(--ink-muted)" }}>
+            <dd
+              className="font-semibold"
+              style={{ color: signatureValid ? "var(--accent-seal)" : "var(--ink-muted)" }}
+            >
               {signatureValid ? "HỢP LỆ (Ed25519 Verified)" : "Chưa có chữ ký hợp lệ"}
             </dd>
             <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Người ký:</span>{" "}
+              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
+                Người ký:
+              </span>{" "}
               {verification.verifierName || "Chưa ký"}
             </dd>
             <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>Thời điểm:</span>{" "}
+              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
+                Thời điểm:
+              </span>{" "}
               {verification.verifiedAt ? (
                 <span className="font-mono-tech">{verification.verifiedAt}</span>
               ) : (
@@ -204,7 +262,14 @@ export function VerifyDetailClient({
         )}
       </section>
 
-      {/* W3C Verifiable Credential JSON-LD Export */}
+      {/* Zero-Trust Browser Verifier & Tamper Sandbox */}
+      <TamperSandbox
+        verification={verification}
+        canonicalPayload={canonicalPayload}
+        domainName={domainName}
+      />
+
+      {/* W3C Verifiable Credential JSON-LD & Offline Bundle Export */}
       <section className="dossier-panel p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -212,12 +277,16 @@ export function VerifyDetailClient({
               Chứng chỉ số W3C Verifiable Credential (Open Badges 3.0 JSON-LD)
             </h2>
             <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
-              Có thể tải xuống để lưu trữ hoặc kiểm chứng độc lập bằng khóa công khai tại /.well-known/did.json.
+              Tải xuống gói chứng chỉ hoặc bộ đối chiếu ngoại tuyến để kiểm chứng độc lập bằng khóa
+              công khai tại /.well-known/did.json.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={handleCopyJson} className="btn-secondary text-xs">
               {copied ? "Đã sao chép JSON" : "Sao chép JSON"}
+            </button>
+            <button type="button" onClick={handleDownloadOfflineBundle} className="btn-seal text-xs">
+              Tải Gói đối chiếu ngoại tuyến
             </button>
             <button type="button" onClick={handleDownloadJsonLd} className="btn-primary text-xs">
               Tải tệp .jsonld

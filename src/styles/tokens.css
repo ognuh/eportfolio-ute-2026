@@ -1,0 +1,184 @@
+:root {
+  --bg-canvas: #fcfcfb;
+  --bg-surface: #f4f5f7;
+  --bg-subtle: #eaecef;
+  --bg-seal: #edf4fc;
+  --bg-alert: #fef2f2;
+  --bg-warn: #fffbeb;
+
+  --ink-primary: #0e1116;
+  --ink-secondary: #333b48;
+  --ink-muted: #555f6e;
+
+  --brand-primary: #0e1116;
+  --brand-primary-hover: #232a35;
+  --brand-on-primary: #fcfcfb;
+
+  --btn-primary-bg: #0e1116;
+  --btn-primary-hover: #232a35;
+  --btn-primary-fg: #fcfcfb;
+
+  --btn-seal-bg: #0f4c81;
+  --btn-seal-hover: #0b3a63;
+  --btn-seal-fg: #ffffff;
+
+  --accent-seal: #0f4c81;
+  --accent-seal-hover: #0b3a63;
+  --accent-on-seal: #ffffff;
+
+  --alert-crimson: #b91c1c;
+  --warn-amber: #92400e;
+
+  --border-subtle: #e4e7ec;
+  --border-hairline: #e4e7ec;
+  --border-control: #737c8a;
+
+  --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04);
+  --shadow-sheet: 0 12px 32px -18px rgba(14, 17, 22, 0.12);
+  --shadow-overlay: 0 22px 48px -12px rgba(14, 17, 22, 0.2);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-fast: 120ms;
+  --motion-base: 170ms;
+  --motion-reveal: 240ms;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0e0e10;
+  --bg-surface: #16161a;
+  --bg-subtle: #222228;
+  --bg-seal: #15223b;
+  --bg-alert: #351519;
+  --bg-warn: #2c210b;
+
+  --ink-primary: #f4f4f6;
+  --ink-secondary: #c9ced6;
+  --ink-muted: #8e95a2;
+
+  --brand-primary: #f4f4f6;
+  --brand-primary-hover: #ffffff;
+  --brand-on-primary: #0e0e10;
+
+  --btn-primary-bg: #f4f4f6;
+  --btn-primary-hover: #e4e7ec;
+  --btn-primary-fg: #0e0e10;
+
+  --btn-seal-bg: #1d4ed8;
+  --btn-seal-hover: #1e40af;
+  --btn-seal-fg: #ffffff;
+
+  --accent-seal: #60a5fa;
+  --accent-seal-hover: #93c5fd;
+  --accent-on-seal: #0e0e10;
+
+  --alert-crimson: #fca5a5;
+  --warn-amber: #fde68a;
+
+  --border-subtle: #25252c;
+  --border-hairline: #25252c;
+  --border-control: #6b7280;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.38);
+  --shadow-sheet: 0 16px 40px -18px rgba(0, 0, 0, 0.65);
+  --shadow-overlay: 0 24px 54px -12px rgba(0, 0, 0, 0.78);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.65;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    caret-color: var(--accent-seal);
+  }
+
+  ::selection {
+    background-color: var(--bg-seal);
+    color: var(--ink-primary);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-seal);
+    outline-offset: 2px;
+  }
+
+  code,
+  pre,
+  .font-mono-tech {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+  }
+
+  .label-eyebrow {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.heading-hero {
+  font-size: clamp(2.2rem, 3.8vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.heading-section {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  line-height: 1.24;
+  letter-spacing: -0.024em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.heading-sub {
+  font-size: clamp(1.05rem, 1.35vw, 1.15rem);
+  line-height: 1.35;
+  letter-spacing: -0.016em;
+  font-weight: 600;
+}

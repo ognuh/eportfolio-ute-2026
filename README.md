@@ -14,12 +14,13 @@
 - **Hồ sơ tài liệu đính kèm:** Thư mục [`docs/submission/`](docs/submission/) chứa Bản mô tả sản phẩm PDF (`<= 5` trang), Kịch bản Video Vòng 2 (4 phút) và Bản in Phác thảo Vòng 1 (`K3`).
 
 ### Các tính năng trọng tâm
-- **Dashboard động từ Neon PostgreSQL (M1 đến M7):** Đầy đủ ảnh chân dung thật (fallback monogram `PNH`), thông tin học vấn (M2), khung 6 miền năng lực số (M3), 3 dự án thật kèm ảnh chụp sản phẩm triển khai & sơ đồ kiến trúc vector (M4), sổ cái chứng chỉ (M5), hoạt động theo năm (M6) và nhật ký kỹ thuật (M7). Hỗ trợ song ngữ **Việt / Anh**, bảng lệnh `Ctrl+K` và chế độ **Sáng / Tối** đạt chuẩn tương phản WCAG AA (`>= 4.5:1`), không nháy trắng (FOUC-free) khi tải lại.
-- **Biểu đồ Radar 6 miền năng lực số (Thông tư 02/2025/TT-BGDĐT):** Thang 8 bậc (Dữ liệu `3/8`, Giao tiếp `4/8`, Sáng tạo `6/8`, An toàn `6/8`, Giải quyết VĐ `6/8`, Ứng dụng AI `7/8`), hỗ trợ điều hướng bàn phím chuẩn ARIA `tablist` và liên kết trực tiếp với dự án minh chứng.
-- **Định danh chuẩn W3C `did:web` (`/.well-known/did.json`) & Chữ ký số Ed25519 + SHA-256:** Chống làm giả hồ sơ; khi bản ghi đã ký bị chỉnh sửa sau thời điểm duyệt, cổng `/verify/[code]` lập tức phát hiện và bật cảnh báo **`TAMPERED`**.
-- **Phân quyền 3 vai trò (RBAC):** Khách công khai (`/`, `/blueprint`, `/verify`, `/cv`, `/posts/[slug]`), Quản trị (`/admin` thêm/sửa/xóa M1–M7 + kiểm tra chuỗi Audit Log + Reset Demo) và Người xác thực (`/verifier` đối chiếu SHA-256, ký số Ed25519 / từ chối).
-- **Trang Phác thảo Vòng 1 (`/blueprint`) & Xuất CV PDF động (`/cv`):** Bản Phác thảo 1 trang chuẩn `K3` kèm bản in 3 mẫu CV A4 có mã QR trỏ về `.id.vn`.
-- **Tối ưu hiệu năng & Chuyển động GPU:** Dedupe truy vấn theo request bằng `React.cache`, hiệu ứng chuyển trang/Scroll-Driven Animations thuần compositor, `IntersectionObserver` Scrollspy không gây reflow, kèm `robots.txt` và `sitemap.xml` chuẩn SEO.
+- **Dashboard động từ Neon PostgreSQL (M1 đến M7):** Đầy đủ ảnh chân dung thật (fallback monogram `PNH`), thông tin học vấn (M2), khung 6 miền năng lực số (M3), 3 dự án thật kèm ảnh chụp sản phẩm triển khai và sơ đồ kiến trúc vector (M4), sổ cái chứng chỉ (M5), hoạt động theo năm (M6) và nhật ký kỹ thuật (M7). Hỗ trợ song ngữ **Việt / Anh**, bảng lệnh `Ctrl+K` và chế độ **Sáng / Tối** đạt chuẩn tương phản WCAG AA (`>= 4.5:1`), không nháy trắng (FOUC-free) khi tải lại.
+- **Chuỗi tin cậy sống (`.id.vn` Cryptographic Trust Ribbon):** Thanh 4 mắt xích xác thực (`eKYC .id.vn` -> `TLS 1.3 HTTPS` -> `W3C did:web` -> `Ed25519`) đặt gọn trong M1 cho phép mở trực tiếp `/.well-known/did.json`, `/api/health` và `/verify/UTE-PRJ-2026-01` để đối chiếu thực tế.
+- **Biểu đồ Radar 6 miền thuần SVG & Ma trận Truy vết Minh chứng (Thông tư 02/2025/TT-BGDĐT):** Biểu đồ Radar thuần SVG không dùng thư viện chart ngoài, bấm trực tiếp vào từng đỉnh để mở Ma trận truy vết (Dữ liệu `3/8`, Giao tiếp/Kỹ năng mềm/Ngoại ngữ `4/8`, Sáng tạo `6/8`, An toàn `6/8`, Giải quyết VĐ `6/8`, Ứng dụng AI `7/8`) và điều hướng bàn phím chuẩn ARIA `tablist`.
+- **Kiểm chứng Zero-Trust trên trình duyệt, Kéo-thả `.jsonld` & Tamper Sandbox (`/verify`, `/verify/[code]`):** Trang `/verify` tích hợp **Tự chẩn đoán hệ thống trực tiếp** (`/api/health` latency + JWK SHA-256 thumbprint từ `/.well-known/did.json`) và **Trình kiểm chứng kéo-thả tệp `.jsonld` ngoại tuyến** (Web Crypto API). Tại `/verify/[code]`, Hội đồng có thể bấm **"Thử sửa 1 ký tự (Simulate Tamper)"** để quan sát hiệu ứng tuyết lở SHA-256 (đếm từng bit đổi trong 256 bit) và trạng thái chuyển `VALID -> TAMPERED` ngay trong bộ nhớ mà không cần đăng nhập hay thay đổi CSDL, kèm lệnh kiểm chứng Node.js CLI 1 dòng.
+- **Phân quyền 3 vai trò (RBAC):** Khách công khai (`/`, `/blueprint`, `/verify`, `/cv`, `/posts/[slug]`), Quản trị (`/admin` thêm/sửa/xóa M1 đến M7, kiểm tra chuỗi băm `AuditLog` SHA-256 trực tiếp và Reset Demo) và Người xác thực (`/verifier` đối chiếu SHA-256, ký số Ed25519 / từ chối).
+- **Trang Phác thảo Vòng 1 (`/blueprint`), Xuất CV PDF A4 + Hộ chiếu `.jsonld` + Thẻ `.id.vn` (`.svg`) (`/cv`):** Bản Phác thảo 1 trang chuẩn `K3`, 3 mẫu CV A4 (liên kết bấm được trên PDF, chế độ gọn 1 trang A4, bật/tắt ảnh chân dung & QR, cố định 2 cột khi in), nút tải **Hộ chiếu Năng lực số chuẩn W3C Open Badges 3.0 (`.jsonld`)** và **Thẻ định danh số `.id.vn` (`.svg`)**.
+- **Tối ưu hiệu năng, Kiến trúc Feature-Sliced & Lộ trình 2027–2030:** Tách mã nguồn theo miền (`src/features/*`, `src/server/adapters/*`, `src/server/services/*`, `src/styles/*`), thay Recharts bằng Radar thuần SVG, tối ưu ảnh AVIF/WebP (`next/image`), tối ưu subset font `JetBrains Mono` (`latin`), composite index Prisma cho Neon PostgreSQL và đính kèm lộ trình duy trì 3 năm `.id.vn` (2027–2030).
 
 ### Ảnh chụp màn hình thực tế trên Production (`https://phamhung08.id.vn`)
 
@@ -39,30 +40,30 @@
 
 ## 2. Công nghệ sử dụng & Lớp Bảo mật OWASP
 - **Frontend & Backend:** Next.js 15 (App Router, TypeScript), React 19, Tailwind CSS v4
-- **Cơ sở dữ liệu & ORM:** PostgreSQL 16 (Neon Cloud Free trên production) + Prisma ORM v6
+- **Cơ sở dữ liệu & ORM:** PostgreSQL 16 (Neon Cloud Free trên production) + Prisma ORM v6 (qua tầng Repository/Adapter `PrismaPortfolioRepository` và `JsonFallbackRepository`)
 - **Mật mã học & Bảo mật:**
-  - Chữ ký số **Ed25519** + băm chuẩn hóa **SHA-256** (`Node.js crypto`), tài liệu khóa công khai W3C `did:web`.
+  - Chữ ký số **Ed25519** + băm chuẩn hóa **SHA-256** (`Node.js crypto` phía server và **Web Crypto API** phía trình duyệt), tài liệu khóa công khai W3C `did:web`.
   - Xác thực phiên **JWT (`jose`, khóa cứng `HS256`, `iss`, `aud`, `jti`)** lưu trong cookie `__Host-eportfolio_session` (`HttpOnly`, `SameSite=Lax`, `Secure` trên HTTPS); thu hồi token ngay lập tức qua bảng `revoked_tokens` khi gọi `/api/auth/logout`.
   - Bảo vệ **CSRF theo `Origin`/`Referer`** và `Content-Type: application/json`, **Rate Limit đăng nhập (`429`)** chống brute-force theo cặp `(IP, Email)`, chống **Timing Enumeration** trong `authenticateUser`.
-  - **Hash-chained `AuditLog`** nối chuỗi SHA-256 chống sửa xóa ngược lịch sử, kiểm chứng qua `/api/admin/audit-verify`.
+  - **Hash-chained `AuditLog`** nối chuỗi SHA-256 chống sửa xóa ngược lịch sử, kiểm chứng trực tiếp qua `/api/admin/audit-verify` và tab `Audit Log` trong `/admin`.
   - Kiểm tra đầu vào bằng `zod`, chặn SSRF URL nội bộ, tắt `productionBrowserSourceMaps` và áp đầy đủ Security Headers (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`).
-- **Biểu đồ & QR:** Recharts, `qrcode`
-- **Container hóa:** Docker (multi-stage standalone) + Docker Compose
+- **Biểu đồ & QR:** Radar thuần SVG (0 thư viện biểu đồ ngoài), `qrcode` (nạp động theo nhu cầu)
+- **Container hóa & Registry:** Docker (multi-stage standalone) + Docker Compose + GitHub Actions xuất bản image lên **GitHub Container Registry (`ghcr.io`)**
 
 ---
 
-## 3. Sơ đồ kiến trúc & Cơ sở dữ liệu (11 bảng)
+## 3. Sơ đồ kiến trúc, Cấu trúc mã nguồn & Cơ sở dữ liệu (11 bảng)
 ```text
 [Trình duyệt: Khách / Admin / Verifier]
         |  HTTPS (phamhung08.id.vn) + CSP / HSTS / COOP / CORP
         v
-[Next.js 15 App Router + Route Handlers]
-  |-- Public UI:  /, /blueprint, /verify/[code], /cv, /posts/[slug]
-  |-- Discovery:  /robots.txt, /sitemap.xml, /.well-known/did.json
-  |-- Auth RBAC:  /api/auth/* (JWT jti + RevokedToken + Rate-limit 429)
-  |-- Admin API:  /api/admin/items, /api/admin/reset, /api/admin/audit-verify
-  |-- Verify API: /api/verify, /api/verify/[code] (Ed25519 + SHA-256)
-  |-- Health:     /api/health (storageEngine: "postgresql")
+[Next.js 15 App Router + Feature-Sliced Modules]
+  |-- src/features/portfolio:    M1..M7, TrustChain, Pure-SVG Radar & M3 Evidence Matrix
+  |-- src/features/verification: /verify (Live Probe + Drag-Drop .jsonld), /verify/[code] (Tamper Sandbox & CLI)
+  |-- src/features/admin:        CRUD tabs M1..M7, AuditLog SHA-256 chain verifier, Reset Demo
+  |-- src/features/cv|blueprint: 3 mẫu CV A4 + Hộ chiếu .jsonld + Thẻ .svg, Phác thảo K3
+  |-- src/server/services:       portfolio, verification, audit, auth
+  |-- src/server/adapters:       PortfolioRepository (Prisma / JSON Fallback)
         |
         v
 [Prisma ORM v6] ---> [Neon PostgreSQL 16 (11 bảng: users, profile, educations,
@@ -73,10 +74,10 @@
 ---
 
 ## 4. Kịch bản kiểm thử 3 vai trò dành cho Ban Giám khảo
-1. **Vai trò Khách (Public):** Truy cập `https://phamhung08.id.vn`, chuyển Light/Dark, VI/EN, xem `/blueprint`, `/cv`, và mở `/verify/UTE-PRJ-2026-01` để kiểm chứng trạng thái `VALID` bằng khóa công khai tại `/.well-known/did.json`.
-2. **Vai trò Thí sinh (`ADMIN`):** Đăng nhập tại `/login`, mở `/admin`, thêm/sửa một mục rồi tải lại trang chủ `/` để xác nhận dữ liệu lưu bền vững vào Neon PostgreSQL.
+1. **Vai trò Khách (Public):** Truy cập `https://phamhung08.id.vn`, bấm vào từng đỉnh biểu đồ Radar M3 để xem Ma trận truy vết, mở `/verify/UTE-PRJ-2026-01` để bấm **"Thử sửa 1 ký tự (Simulate Tamper)"** hoặc tải tệp `.jsonld`, sửa 1 ký tự rồi kéo thả vào `/verify` để kiểm chứng ngoại tuyến bằng Web Crypto API.
+2. **Vai trò Thí sinh (`ADMIN`):** Đăng nhập tại `/login`, mở `/admin`, thêm/sửa một mục rồi tải lại trang chủ `/` để xác nhận dữ liệu lưu bền vững vào Neon PostgreSQL; kiểm tra chuỗi băm trong tab `Audit Log`.
 3. **Vai trò Hội đồng (`VERIFIER`):** Đăng nhập tài khoản Verifier, vào `/verifier` — hai dự án `UTE-PRJ-2026-02` và `UTE-PRJ-2026-03` được để sẵn trạng thái **`PENDING`** trong hàng đợi để Hội đồng trực tiếp bấm **"Ký xác thực Ed25519"** và quan sát trạng thái chuyển sang `VALID`.
-4. **Thử nghiệm chống giả mạo (`TAMPERED`) & Khôi phục:** Sau khi ký duyệt một bản ghi, dùng tài khoản `ADMIN` sửa 1 trường nội dung của chính bản ghi đó mà không ký lại -> quay về `/verify/[code]` sẽ thấy cảnh báo **`TAMPERED`** (lệch SHA-256). Cuối cùng bấm **"Khôi phục dữ liệu demo"** trong `/admin` để đưa toàn hệ thống về trạng thái chuẩn ban đầu.
+4. **Thử nghiệm chống giả mạo trên CSDL (`TAMPERED`) & Khôi phục:** Sau khi ký duyệt một bản ghi, dùng tài khoản `ADMIN` sửa 1 trường nội dung của chính bản ghi đó mà không ký lại -> quay về `/verify/[code]` sẽ thấy cảnh báo **`TAMPERED`** (lệch SHA-256). Cuối cùng bấm **"Khôi phục dữ liệu demo"** trong `/admin` để đưa toàn hệ thống về trạng thái chuẩn ban đầu.
 
 ---
 
@@ -86,7 +87,7 @@
 ```bash
 npm run typecheck   # Kiểm tra kiểu TypeScript nghiêm ngặt
 npm run lint        # ESLint Next.js (0 errors, 0 warnings)
-npm test            # 8 unit tests (SHA-256, Ed25519, TAMPERED, AuditLog chain, SSRF, Rate-limit, Seed)
+npm test            # 16 unit tests (SHA-256, Ed25519, WebCrypto Sandbox, Offline .jsonld Verifier, Avalanche Diff, Evidence Trace, Repository/AuditLog chain, SSRF, Rate-limit, Seed)
 npm run check       # Chạy gộp typecheck + lint + test
 ```
 Pipeline CI tại [`.github/workflows/ci.yml`](.github/workflows/ci.yml) tự động chạy `prisma generate`, `typecheck`, `lint`, `test`, quét Anti-Slop, kiểm tra cú pháp `docker compose config -q` và `npm run build` trên mỗi lần push/PR vào `main`.

@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { VerificationBadge } from "@/components/VerificationBadge";
 import { ShieldSealIcon } from "@/components/Icons";
 import type { VerificationRecord } from "@/types/portfolio";
+import { LiveSystemSelfCheck } from "@/features/verification/components/LiveSystemSelfCheck";
+import { OfflineJsonLdVerifier } from "@/features/verification/components/OfflineJsonLdVerifier";
 
 interface EnrichedVerification extends VerificationRecord {
   integrityState: "VALID" | "TAMPERED" | "PENDING" | "REJECTED" | "UNVERIFIED";
@@ -76,6 +78,10 @@ export function VerifyIndexClient({
           .
         </p>
       </header>
+
+      <LiveSystemSelfCheck />
+
+      <OfflineJsonLdVerifier />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Lookup by Verify Code */}

@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import QRCode from "qrcode";
 import { CloseMarkIcon, ShieldSealIcon } from "@/components/Icons";
 
 interface QrModalProps {
@@ -25,17 +24,25 @@ export function QrModal({
 
   useEffect(() => {
     if (!open) return;
+    let active = true;
     const origin =
       typeof window !== "undefined" ? window.location.origin : "https://phamhung08.id.vn";
     const fullUrl = `${origin}/verify/${encodeURIComponent(verifyCode)}`;
     setVerifyUrl(fullUrl);
-    QRCode.toDataURL(fullUrl, {
-      width: 240,
-      margin: 2,
-      color: { dark: "#0f172a", light: "#ffffff" },
-    })
-      .then(setQrDataUrl)
-      .catch(() => setQrDataUrl(""));
+    import("qrcode")
+      .then((QRCode) =>
+        QRCode.toDataURL(fullUrl, {
+          width: 240,
+          margin: 2,
+          color: { dark: "#0f172a", light: "#ffffff" },
+        })
+      )
+      .then((url) => {
+        if (active) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (active) setQrDataUrl("");
+      });
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -44,6 +51,7 @@ export function QrModal({
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      active = false;
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
     };
@@ -133,7 +141,10 @@ export function QrModal({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+        <div
+          className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t"
+          style={{ borderColor: "var(--border-subtle)" }}
+        >
           <button type="button" onClick={onClose} className="btn-secondary text-sm">
             Đóng
           </button>
