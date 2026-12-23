@@ -75,7 +75,7 @@ export default function LoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="email@phamhung08.id.vn"
+              placeholder="Nhập email tài khoản"
               className="input-field"
               required
             />
