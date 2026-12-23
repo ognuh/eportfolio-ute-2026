@@ -20,9 +20,9 @@ interface CompetencyRadarChartProps {
   locale: Locale;
 }
 
-const CX = 160;
-const CY = 128;
-const MAX_R = 82;
+const CX = 170;
+const CY = 124;
+const MAX_R = 78;
 const RINGS = [2, 4, 6, 8];
 
 function polarPoint(index: number, total: number, radius: number) {
@@ -31,6 +31,26 @@ function polarPoint(index: number, total: number, radius: number) {
     x: CX + radius * Math.cos(angle),
     y: CY + radius * Math.sin(angle),
   };
+}
+
+function getLabelAnchor(index: number) {
+  // 0: top, 1: top-right, 2: bottom-right, 3: bottom, 4: bottom-left, 5: top-left
+  switch (index) {
+    case 0:
+      return { x: CX, y: 18, anchor: "middle" as const };
+    case 1:
+      return { x: CX + 79, y: 77, anchor: "start" as const };
+    case 2:
+      return { x: CX + 79, y: 162, anchor: "start" as const };
+    case 3:
+      return { x: CX, y: 221, anchor: "middle" as const };
+    case 4:
+      return { x: CX - 79, y: 162, anchor: "end" as const };
+    case 5:
+      return { x: CX - 79, y: 77, anchor: "end" as const };
+    default:
+      return { x: CX, y: 18, anchor: "middle" as const };
+  }
 }
 
 export function CompetencyRadarChart({
@@ -43,9 +63,10 @@ export function CompetencyRadarChart({
 }: CompetencyRadarChartProps) {
   const count = chartData.length || 6;
   const strokeAccent = isDark ? "#60A5FA" : "#0F4C81";
-  const fillAccent = isDark ? "rgba(96, 165, 250, 0.22)" : "rgba(15, 76, 129, 0.16)";
+  const fillAccent = isDark ? "rgba(96, 165, 250, 0.22)" : "rgba(15, 76, 129, 0.14)";
   const gridColor = isDark ? "#2a2b34" : "#dde2ea";
-  const labelMuted = isDark ? "#c9ced6" : "#333b48";
+  const labelPrimary = isDark ? "#e5e7eb" : "#1f2937";
+  const labelMuted = isDark ? "#9ca3af" : "#64748b";
 
   const dataVertices = chartData.map((pt, idx) => {
     const ratio = Math.max(0, Math.min(1, pt.score / (pt.maxScale || 8)));
@@ -53,7 +74,7 @@ export function CompetencyRadarChart({
       ...pt,
       ...polarPoint(idx, count, ratio * MAX_R),
       axisEnd: polarPoint(idx, count, MAX_R),
-      labelPos: polarPoint(idx, count, MAX_R + 22),
+      labelMeta: getLabelAnchor(idx),
     };
   });
 
@@ -61,12 +82,12 @@ export function CompetencyRadarChart({
 
   return (
     <svg
-      viewBox="0 0 320 256"
-      className="w-full h-full select-none overflow-visible"
+      viewBox="0 0 340 246"
+      className="w-full h-full select-none"
       role="img"
       aria-label={
         locale === "vi"
-          ? "Biểu đồ Radar 6 miền năng lực số Thông tư 02/2025, bấm vào từng đỉnh để xem minh chứng"
+          ? "Biểu đồ Radar 6 miền năng lực số Thông tư 02/2025, chạm từng đỉnh để đối chiếu minh chứng"
           : "6-domain Circular 02/2025 competency radar chart, click any vertex to inspect proofs"
       }
     >
@@ -81,9 +102,9 @@ export function CompetencyRadarChart({
           <polygon
             key={ringVal}
             points={pts}
-            fill="none"
+            fill={ringVal === 8 ? (isDark ? "rgba(255,255,255,0.015)" : "rgba(15,76,129,0.02)") : "none"}
             stroke={gridColor}
-            strokeWidth={ringVal === 8 ? 1.2 : 0.9}
+            strokeWidth={ringVal === 8 ? 1.2 : 0.85}
             strokeDasharray={ringVal === 8 ? undefined : "2 2"}
           />
         );
@@ -98,7 +119,7 @@ export function CompetencyRadarChart({
           x2={v.axisEnd.x.toFixed(1)}
           y2={v.axisEnd.y.toFixed(1)}
           stroke={gridColor}
-          strokeWidth={0.9}
+          strokeWidth={0.85}
         />
       ))}
 
@@ -111,7 +132,7 @@ export function CompetencyRadarChart({
             x={CX + 4}
             y={y + 3}
             fontSize="9"
-            fill={isDark ? "#8e95a2" : "#64748b"}
+            fill={labelMuted}
             className="font-mono-tech"
           >
             {tick}
@@ -131,16 +152,9 @@ export function CompetencyRadarChart({
         }}
       />
 
-      {/* Interactive domain vertices and clickable labels */}
+      {/* Interactive domain vertices and tightly aligned labels + scores */}
       {dataVertices.map((v) => {
         const isActive = v.domainCode === selectedDomain;
-        const textAnchor =
-          Math.abs(v.labelPos.x - CX) < 8
-            ? "middle"
-            : v.labelPos.x > CX
-              ? "start"
-              : "end";
-        const dy = v.labelPos.y < CY - MAX_R * 0.7 ? -2 : v.labelPos.y > CY + MAX_R * 0.7 ? 10 : 4;
 
         return (
           <React.Fragment key={v.domainCode}>
@@ -160,7 +174,6 @@ export function CompetencyRadarChart({
               className="cursor-pointer focus:outline-none"
             >
               <title>{`${v.fullTitle} (${v.score}/8)`}</title>
-              {/* Generous hit target centered exactly on vertex */}
               <circle cx={v.x} cy={v.y} r={16} fill="transparent" />
               {isActive && (
                 <circle
@@ -181,18 +194,33 @@ export function CompetencyRadarChart({
                 strokeWidth={2}
               />
             </g>
-            <text
-              x={v.labelPos.x}
-              y={v.labelPos.y + dy}
-              textAnchor={textAnchor}
-              fontSize="11"
-              fontWeight={isActive ? 700 : 500}
-              fill={isActive ? strokeAccent : labelMuted}
+
+            <g
               onClick={() => onSelectDomain(v.domainCode)}
               className="cursor-pointer"
             >
-              {v.label}
-            </text>
+              <text
+                x={v.labelMeta.x}
+                y={v.labelMeta.y}
+                textAnchor={v.labelMeta.anchor}
+                fontSize="11"
+                fontWeight={isActive ? 700 : 600}
+                fill={isActive ? strokeAccent : labelPrimary}
+              >
+                {v.label}
+              </text>
+              <text
+                x={v.labelMeta.x}
+                y={v.labelMeta.y + 13}
+                textAnchor={v.labelMeta.anchor}
+                fontSize="10.5"
+                fontWeight={isActive ? 700 : 500}
+                fill={isActive ? strokeAccent : labelMuted}
+                className="font-mono-tech"
+              >
+                {v.score}/8
+              </text>
+            </g>
           </React.Fragment>
         );
       })}

@@ -19,12 +19,12 @@ test("createSeedBundle preserves immutable candidate profile, 6 Circular 02/2025
   );
 
   const expectedMaxByDomain: Record<number, number> = {
-    1: 3,
-    2: 4,
+    1: 5,
+    2: 5,
     3: 6,
-    4: 6,
+    4: 7,
     5: 6,
-    6: 7,
+    6: 6,
   };
   for (let d = 1; d <= 6; d++) {
     const domainSkills = bundle.skills.filter((s) => s.domainCode === d);

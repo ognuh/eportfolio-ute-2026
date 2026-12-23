@@ -108,13 +108,13 @@ export function createSeedBundle(): SeedBundle {
   const skills: SkillRecord[] = [
     {
       id: "skill-d1",
-      name: "Khai thác tài liệu kỹ thuật, tổ chức dữ liệu phiên và kiểm thử quy tắc truy cập",
-      category: "Dữ liệu & Kiểm thử",
+      name: "Thiết kế lược đồ CSDL (PostgreSQL/Prisma, Firestore) và kiểm thử quy tắc truy cập dữ liệu",
+      category: "Dữ liệu & CSDL",
       domainCode: 1,
-      proficiency: 3,
-      levelLabel: "Bậc 3 (Trung cấp)",
+      proficiency: 5,
+      levelLabel: "Bậc 5 (Nâng cao)",
       evidenceNote:
-        "Thiết kế mô hình dữ liệu Firestore ẩn danh và viết unit test kiểm tra quyền truy cập trong dự án Web Tư vấn tâm lý học đường.",
+        "Thiết kế 11 bảng PostgreSQL trên Neon kèm composite index cho e-Portfolio, mô hình Firestore ẩn danh và unit test quy tắc truy cập trong Web Tư vấn tâm lý học đường.",
       evidenceRef: "tu-van-tam-ly-hoc-duong",
       sortOrder: 1,
     },
@@ -123,10 +123,10 @@ export function createSeedBundle(): SeedBundle {
       name: "Quản trị danh tính số (.id.vn, did:web) và đọc hiểu tài liệu kỹ thuật tiếng Anh",
       category: "Định danh số & Ngoại ngữ",
       domainCode: 2,
-      proficiency: 4,
-      levelLabel: "Bậc 4 (Trung cấp)",
+      proficiency: 5,
+      levelLabel: "Bậc 5 (Nâng cao)",
       evidenceNote:
-        "Hoàn tất eKYC tên miền phamhung08.id.vn, công bố hồ sơ CV Số VNNIC và đọc hiểu trực tiếp tài liệu gốc tiếng Anh (Next.js, W3C DID, Prisma, Firebase, MediaPipe).",
+        "Hoàn tất eKYC tên miền phamhung08.id.vn, công bố tài liệu W3C did:web + CV Số VNNIC và đọc hiểu trực tiếp tài liệu gốc tiếng Anh (Next.js, W3C DID, Prisma, Firebase, MediaPipe).",
       evidenceRef: "eportfolio-verifiable-identity",
       sortOrder: 2,
     },
@@ -135,8 +135,8 @@ export function createSeedBundle(): SeedBundle {
       name: "Kỹ năng mềm: Làm việc nhóm Git/PR (UTE-26T3), viết tài liệu kỹ thuật và thuyết trình phản biện",
       category: "Kỹ năng mềm",
       domainCode: 2,
-      proficiency: 4,
-      levelLabel: "Bậc 4 (Trung cấp)",
+      proficiency: 5,
+      levelLabel: "Bậc 5 (Nâng cao)",
       evidenceNote:
         "Phân công rõ vai trò nhóm 2 thành viên UTE-26T3, kiểm thử chéo 3 vai trò RBAC, biên soạn bản mô tả kỹ thuật và kịch bản trình diễn trước Hội đồng.",
       evidenceRef: "eportfolio-verifiable-identity",
@@ -144,51 +144,51 @@ export function createSeedBundle(): SeedBundle {
     },
     {
       id: "skill-d3",
-      name: "Phát triển ứng dụng Web (React, TypeScript, Next.js, Tailwind CSS)",
+      name: "Phát triển ứng dụng Web Full-stack (Next.js, React, TypeScript, Tailwind CSS)",
       category: "Phát triển Web",
       domainCode: 3,
       proficiency: 6,
       levelLabel: "Bậc 6 (Nâng cao)",
       evidenceNote:
-        "Tự dựng và đưa lên mạng 3 ứng dụng web: e-Portfolio phamhung08.id.vn, Web Tư vấn tâm lý học đường và VisionArcade.",
+        "Tự dựng và đưa lên mạng 3 ứng dụng web chạy thực tế: e-Portfolio phamhung08.id.vn, Web Tư vấn tâm lý học đường và VisionArcade.",
       evidenceRef: "eportfolio-verifiable-identity",
-      sortOrder: 3,
-    },
-    {
-      id: "skill-d4",
-      name: "Bảo mật cơ bản cho ứng dụng web (Firestore Rules, SHA-256, Ed25519, HttpOnly Cookie)",
-      category: "An toàn thông tin",
-      domainCode: 4,
-      proficiency: 6,
-      levelLabel: "Bậc 6 (Nâng cao)",
-      evidenceNote:
-        "Thay cơ chế lưu recovery token thô bằng mã băm SHA-256 trong dự án Tâm lý học đường; băm mật khẩu bằng bcrypt và ký minh chứng Ed25519 trên e-Portfolio.",
-      evidenceRef: "tu-van-tam-ly-hoc-duong",
       sortOrder: 4,
     },
     {
+      id: "skill-d4",
+      name: "Bảo mật ứng dụng web & Mật mã học ứng dụng (Ed25519, SHA-256, WebCrypto, OWASP, Firestore Rules)",
+      category: "An toàn thông tin",
+      domainCode: 4,
+      proficiency: 7,
+      levelLabel: "Bậc 7 (Chuyên sâu)",
+      evidenceNote:
+        "Xây dựng tầng chứng thực Ed25519 + SHA-256 + WebCrypto Tamper Sandbox + AuditLog nối băm + JWT Revocation/CSP/HSTS trên e-Portfolio và băm SHA-256 recovery token + Firestore Rules trên Web Tư vấn tâm lý.",
+      evidenceRef: "eportfolio-verifiable-identity",
+      sortOrder: 5,
+    },
+    {
       id: "skill-d5",
-      name: "Xử lý bài toán thời gian thực trên trình duyệt và gỡ lỗi triển khai hệ thống",
+      name: "Xử lý bài toán thời gian thực trên trình duyệt, Docker hóa và gỡ lỗi triển khai hệ thống",
       category: "Giải quyết vấn đề",
       domainCode: 5,
       proficiency: 6,
       levelLabel: "Bậc 6 (Nâng cao)",
       evidenceNote:
-        "Giữ khung hình nhận diện cử chỉ ổn định trên WebGL2 trong VisionArcade và cấu hình chạy Docker / Vercel cho e-Portfolio.",
+        "Giữ khung hình nhận diện cử chỉ ổn định trên WebGL2 trong VisionArcade và tự động hóa build Docker/GHCR, CI/CD, Vercel + Neon PostgreSQL cho e-Portfolio.",
       evidenceRef: "vision-arcade",
-      sortOrder: 5,
+      sortOrder: 6,
     },
     {
       id: "skill-d6",
       name: "Ứng dụng Thị giác máy tính (MediaPipe), luồng tra cứu RAG và tích hợp AI vào sản phẩm",
       category: "Ứng dụng AI & CV",
       domainCode: 6,
-      proficiency: 7,
-      levelLabel: "Bậc 7 (Chuyên sâu)",
+      proficiency: 6,
+      levelLabel: "Bậc 6 (Nâng cao)",
       evidenceNote:
-        "Chạy mô hình nhận diện bàn tay @mediapipe/tasks-vision ngay trên trình duyệt cho VisionArcade và tích hợp tra cứu RAG trong Web Tư vấn tâm lý.",
+        "Chạy mô hình nhận diện 21 khớp bàn tay @mediapipe/tasks-vision cục bộ trên trình duyệt cho VisionArcade và tích hợp tra cứu RAG trong Web Tư vấn tâm lý.",
       evidenceRef: "vision-arcade",
-      sortOrder: 6,
+      sortOrder: 7,
     },
   ];
 
@@ -378,19 +378,19 @@ Each evidence record is serialized deterministically and hashed with SHA-256. Up
       titleVi: "Tự đánh giá 6 miền năng lực số Thông tư 02/2025 từ góc nhìn sinh viên năm nhất",
       titleEn: "Self-assessing the 6 Circular 02/2025 digital domains as a first-year student",
       excerptVi:
-        "Thay vì chấm phần trăm kỹ năng theo cảm tính, mình đối chiếu từng miền năng lực số (bậc 3 đến 7) với các dự án thực tế đã triển khai.",
+        "Thay vì chấm phần trăm kỹ năng theo cảm tính, mình đối chiếu từng miền năng lực số (bậc 5 đến 7) với các dự án thực tế đã triển khai.",
       excerptEn:
-        "Instead of arbitrary skill percentages, mapping Circular 02/2025 levels (3 to 7) directly to real deployed projects.",
+        "Instead of arbitrary skill percentages, mapping Circular 02/2025 levels (5 to 7) directly to real deployed projects.",
       contentVi: `Khi làm CV sinh viên, việc tự chấm "React 85%" hay "Security 70%" thường thiếu căn cứ đối chiếu.
 
 Thông tư 02/2025/TT-BGDĐT chia năng lực số thành 6 miền gồm Dữ liệu và thông tin, Giao tiếp và hợp tác, Sáng tạo nội dung số, An toàn, Giải quyết vấn đề và Ứng dụng AI trên thang 8 bậc (1-2 Cơ bản, 3-4 Trung cấp, 5-6 Nâng cao, 7-8 Chuyên sâu).
 
-Là sinh viên năm nhất K26, mình gắn từng bậc đánh giá từ Bậc 3 đến Bậc 7 trực tiếp vào 3 dự án đã triển khai (e-Portfolio .id.vn, Web Tư vấn tâm lý học đường và VisionArcade) thay vì ghi phần trăm cảm tính, làm rõ điểm đã làm được và phần còn phải học thêm ở các học kỳ sau.`,
+Là sinh viên năm nhất K26 định hướng An toàn thông tin, mình gắn từng bậc đánh giá từ Bậc 5 đến Bậc 7 (nổi bật nhất ở miền An toàn 7/8) trực tiếp vào 3 dự án đã triển khai (e-Portfolio .id.vn, Web Tư vấn tâm lý học đường và VisionArcade) thay vì ghi phần trăm cảm tính.`,
       contentEn: `Writing "React 85%" on a student resume lacks a shared rubric.
 
 Circular 02/2025/TT-BGDDT defines six digital domains across an 8-level scale (Data, Collaboration, Digital Creation, Safety, Problem Solving, and AI Use from Level 1 to 8).
 
-As a first-year K26 student, I mapped levels 3 through 7 directly to three deployed projects (e-Portfolio .id.vn, Anonymous School Counseling Web App, and VisionArcade) so every rating points to concrete code rather than arbitrary percentages.`,
+As a first-year K26 student focusing on Information Security, I mapped levels 5 through 7 (peaking in Safety at 7/8) directly to three deployed projects (e-Portfolio .id.vn, Anonymous School Counseling Web App, and VisionArcade) so every rating points to concrete code rather than arbitrary percentages.`,
       tags: ["Thông tư 02/2025", "Năng lực số", "K26"],
       publishedAt: "2026-12-17",
       isPlaceholder: false,

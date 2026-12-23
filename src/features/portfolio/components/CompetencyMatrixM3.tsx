@@ -54,6 +54,7 @@ export function CompetencyMatrixM3({
 }: CompetencyMatrixM3Props) {
   const { theme } = useAppContext();
   const [selectedDomain, setSelectedDomain] = useState<number>(4);
+  const [chartMode, setChartMode] = useState<"radar" | "bars">("radar");
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -107,10 +108,15 @@ export function CompetencyMatrixM3({
     [evidenceMap, locale]
   );
 
+  const rankedDomains = useMemo(
+    () =>
+      [...chartData].sort((a, b) => b.score - a.score || a.domainCode - b.domainCode),
+    [chartData]
+  );
+
   const activeDomainMeta =
     DIGITAL_DOMAINS.find((d) => d.code === selectedDomain) || DIGITAL_DOMAINS[0];
   const activeEvidence = evidenceMap[selectedDomain];
-  const activeDomainScore = activeEvidence?.score || 0;
   const activeSkills = activeEvidence?.skills || [];
   const linkedProjects = activeEvidence?.projects || [];
   const linkedAchievements = activeEvidence?.achievements || [];
@@ -163,83 +169,149 @@ export function CompetencyMatrixM3({
             : "No skills recorded yet. Sign in to Admin (/admin) to add skills mapped to the 6 domains."}
         </div>
       ) : (
-        <div className="pt-2">
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 xl:gap-8 items-start">
-            {/* Left: Lazy-Loaded Radar Chart */}
+        <div className="pt-1">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8 items-start">
+            {/* Left: Interactive Pure-SVG Radar / Ranked Horizontal Bars */}
             <div
-              className="isolated-widget xl:col-span-5 rounded-lg border p-5 space-y-4"
+              className="isolated-widget xl:col-span-5 rounded-lg border p-4 sm:p-5 space-y-3.5"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-hairline)",
               }}
             >
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-semibold" style={{ color: "var(--ink-primary)" }}>
-                  {locale === "vi" ? "Biểu đồ phân bố năng lực" : "Competency profile"}
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold" style={{ color: "var(--ink-primary)" }}>
+                  {locale === "vi" ? "Phân bố năng lực số" : "Competency distribution"}
                 </span>
-                <span
-                  className="tabular-nums font-semibold"
-                  style={{ color: "var(--accent-seal)" }}
+                <div
+                  role="group"
+                  aria-label={locale === "vi" ? "Kiểu biểu đồ năng lực" : "Chart view mode"}
+                  className="inline-flex items-center gap-0.5 p-0.5 rounded-md border"
+                  style={{
+                    backgroundColor: "var(--bg-canvas)",
+                    borderColor: "var(--border-hairline)",
+                  }}
                 >
-                  {locale === "vi" ? `Miền ${selectedDomain}` : `D${selectedDomain}`}:{" "}
-                  <span className="font-mono-tech">{activeDomainScore}/8</span>
-                </span>
+                  {(
+                    [
+                      { id: "radar", label: "Radar" },
+                      { id: "bars", label: locale === "vi" ? "Thanh ngang" : "Bars" },
+                    ] as const
+                  ).map((mode) => {
+                    const active = chartMode === mode.id;
+                    return (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setChartMode(mode.id)}
+                        className="px-2 py-1 rounded text-[11px] font-semibold transition-colors"
+                        style={{
+                          backgroundColor: active ? "var(--bg-seal)" : "transparent",
+                          color: active ? "var(--accent-seal)" : "var(--ink-muted)",
+                        }}
+                      >
+                        {mode.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              <div
-                className="w-full h-[240px] sm:h-[250px]"
-                aria-label="Biểu đồ Radar 6 miền năng lực số"
-              >
-                <CompetencyRadarChart
-                  chartData={chartData}
-                  selectedDomain={selectedDomain}
-                  onSelectDomain={setSelectedDomain}
-                  isDark={theme === "dark"}
-                  reducedMotion={reducedMotion}
-                  locale={locale}
-                />
-              </div>
+              {chartMode === "radar" ? (
+                <div
+                  className="w-full max-w-[340px] mx-auto aspect-[340/246]"
+                  aria-label="Biểu đồ Radar 6 miền năng lực số"
+                >
+                  <CompetencyRadarChart
+                    chartData={chartData}
+                    selectedDomain={selectedDomain}
+                    onSelectDomain={setSelectedDomain}
+                    isDark={theme === "dark"}
+                    reducedMotion={reducedMotion}
+                    locale={locale}
+                  />
+                </div>
+              ) : (
+                <div className="space-y-2 py-1" aria-label="Biểu đồ thanh ngang 6 miền năng lực số">
+                  {rankedDomains.map((item) => {
+                    const active = item.domainCode === selectedDomain;
+                    return (
+                      <button
+                        key={item.domainCode}
+                        type="button"
+                        onClick={() => setSelectedDomain(item.domainCode)}
+                        className="w-full text-left rounded-md border px-2.5 py-2 space-y-1.5 transition-colors"
+                        style={{
+                          backgroundColor: active ? "var(--bg-seal)" : "var(--bg-canvas)",
+                          borderColor: active ? "var(--accent-seal)" : "var(--border-hairline)",
+                        }}
+                      >
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span
+                            className="font-semibold truncate"
+                            style={{ color: active ? "var(--accent-seal)" : "var(--ink-primary)" }}
+                          >
+                            {item.domainCode}. {item.label}
+                          </span>
+                          <span
+                            className="font-mono-tech font-bold shrink-0"
+                            style={{ color: active ? "var(--accent-seal)" : "var(--ink-secondary)" }}
+                          >
+                            {item.score}/8
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-8 gap-1">
+                          {[1, 2, 3, 4, 5, 6, 7, 8].map((step) => (
+                            <span
+                              key={step}
+                              className="h-1.5 rounded-[2px]"
+                              style={{
+                                backgroundColor:
+                                  step <= item.score
+                                    ? "var(--accent-seal)"
+                                    : "var(--bg-subtle)",
+                              }}
+                            />
+                          ))}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
-              <p className="text-[11px] text-center" style={{ color: "var(--ink-muted)" }}>
-                {locale === "vi"
-                  ? "Bấm trực tiếp vào từng đỉnh biểu đồ để đối chiếu minh chứng"
-                  : "Click any vertex on the chart to inspect supporting proofs"}
-              </p>
-
               <div
-                className="grid grid-cols-2 gap-x-4 gap-y-1.5 pt-3 border-t text-xs"
+                className="pt-2.5 border-t flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] tabular-nums"
                 style={{ borderColor: "var(--border-hairline)", color: "var(--ink-muted)" }}
               >
-                <div>
+                <span className="whitespace-nowrap">
                   <strong className="font-mono-tech" style={{ color: "var(--ink-primary)" }}>
                     1-2
                   </strong>{" "}
-                  {locale === "vi" ? "Cơ bản" : "Foundation"}
-                </div>
-                <div>
+                  {locale === "vi" ? "Cơ bản" : "Basic"}
+                </span>
+                <span className="whitespace-nowrap">
                   <strong className="font-mono-tech" style={{ color: "var(--ink-primary)" }}>
                     3-4
                   </strong>{" "}
-                  {locale === "vi" ? "Trung cấp" : "Intermediate"}
-                </div>
-                <div>
+                  {locale === "vi" ? "Trung cấp" : "Inter."}
+                </span>
+                <span className="whitespace-nowrap">
                   <strong className="font-mono-tech" style={{ color: "var(--ink-primary)" }}>
                     5-6
                   </strong>{" "}
-                  {locale === "vi" ? "Nâng cao" : "Advanced"}
-                </div>
-                <div>
+                  {locale === "vi" ? "Nâng cao" : "Adv."}
+                </span>
+                <span className="whitespace-nowrap">
                   <strong className="font-mono-tech" style={{ color: "var(--ink-primary)" }}>
                     7-8
                   </strong>{" "}
-                  {locale === "vi" ? "Chuyên sâu" : "Specialized"}
-                </div>
+                  {locale === "vi" ? "Chuyên sâu" : "Spec."}
+                </span>
               </div>
 
-              <div
-                className="grid grid-cols-2 gap-2.5 pt-3 border-t"
-                style={{ borderColor: "var(--border-hairline)" }}
-              >
+              <div className="grid grid-cols-2 gap-2.5">
                 <div
                   className="rounded-md border px-3 py-2 space-y-0.5"
                   style={{
