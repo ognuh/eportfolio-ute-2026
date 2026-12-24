@@ -124,7 +124,7 @@ export function VerifyDetailWorkspace({
 
       {/* Primary Integrity Verdict */}
       <section
-        className="dossier-panel p-6 space-y-5"
+        className="dossier-panel archival-frame blueprint-canvas overflow-hidden"
         style={{
           borderColor:
             integrityState === "TAMPERED"
@@ -134,30 +134,43 @@ export function VerifyDetailWorkspace({
                 : "var(--border-subtle)",
         }}
       >
-        {integrityState === "TAMPERED" && (
-          <div
-            role="alert"
-            className="p-4 rounded-lg border text-xs sm:text-sm font-semibold"
-            style={{
-              backgroundColor: "var(--bg-alert)",
-              borderColor: "var(--alert-crimson)",
-              color: "var(--alert-crimson)",
-            }}
-          >
-            CẢNH BÁO TOÀN VẸN (TAMPERED): Dữ liệu hiện tại trong CSDL không khớp với mã băm SHA-256
-            đã được ký số Ed25519. Minh chứng này đã bị chỉnh sửa sau khi ký duyệt.
+        <div className="archival-bar">
+          <div className="flex items-center gap-2">
+            <span className="archival-dot" aria-hidden="true" />
+            <span className="label-eyebrow text-[10px]" style={{ color: "var(--ink-secondary)" }}>
+              Biên bản đối chiếu toàn vẹn mật mã
+            </span>
           </div>
-        )}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-          <div className="space-y-2">
-            <VerificationBadge status={integrityState} locale="vi" />
-            <h1 className="heading-section" style={{ color: "var(--ink-primary)" }}>
-              {verification.targetTitle}
-            </h1>
-            <p className="text-sm" style={{ color: "var(--ink-secondary)" }}>
-              {integrityState === "VALID"
-                ? "Dữ liệu hiện tại khớp tuyệt đối với mã băm SHA-256 đã ký và chữ ký số Ed25519 hợp lệ theo tài liệu /.well-known/did.json."
-                : integrityState === "TAMPERED"
+          <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
+            {verification.verifyCode} · STATE: {integrityState}
+          </span>
+        </div>
+
+        <div className="p-6 space-y-5">
+          {integrityState === "TAMPERED" && (
+            <div
+              role="alert"
+              className="p-4 rounded-lg border text-xs sm:text-sm font-semibold"
+              style={{
+                backgroundColor: "var(--bg-alert)",
+                borderColor: "var(--alert-crimson)",
+                color: "var(--alert-crimson)",
+              }}
+            >
+              CẢNH BÁO TOÀN VẸN (TAMPERED): Dữ liệu hiện tại trong CSDL không khớp với mã băm SHA-256
+              đã được ký số Ed25519. Minh chứng này đã bị chỉnh sửa sau khi ký duyệt.
+            </div>
+          )}
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="space-y-2">
+              <VerificationBadge status={integrityState} locale="vi" />
+              <h1 className="heading-section" style={{ color: "var(--ink-primary)" }}>
+                {verification.targetTitle}
+              </h1>
+              <p className="text-sm" style={{ color: "var(--ink-secondary)" }}>
+                {integrityState === "VALID"
+                  ? "Dữ liệu hiện tại khớp tuyệt đối với mã băm SHA-256 đã ký và chữ ký số Ed25519 hợp lệ theo tài liệu /.well-known/did.json."
+                  : integrityState === "TAMPERED"
                   ? "Cảnh báo: Nội dung bản ghi trong cơ sở dữ liệu đã bị thay đổi sau thời điểm Người xác thực ký số. Mã băm SHA-256 hiện tại không khớp với chữ ký lưu trữ."
                   : integrityState === "PENDING"
                     ? "Minh chứng đang chờ Người xác thực (Verifier) kiểm tra và ký xác nhận."
@@ -247,19 +260,20 @@ export function VerifyDetailWorkspace({
           </div>
         </dl>
 
-        {verification.note && (
-          <div
-            className="p-3.5 rounded border text-xs"
-            style={{
-              backgroundColor: "var(--bg-canvas)",
-              borderColor: "var(--border-subtle)",
-              color: "var(--ink-secondary)",
-            }}
-          >
-            <strong style={{ color: "var(--ink-primary)" }}>Ghi chú xác thực: </strong>
-            {verification.note}
-          </div>
-        )}
+          {verification.note && (
+            <div
+              className="p-3.5 rounded border text-xs"
+              style={{
+                backgroundColor: "var(--bg-canvas)",
+                borderColor: "var(--border-subtle)",
+                color: "var(--ink-secondary)",
+              }}
+            >
+              <strong style={{ color: "var(--ink-primary)" }}>Ghi chú xác thực: </strong>
+              {verification.note}
+            </div>
+          )}
+        </div>
       </section>
 
       {/* Zero-Trust Browser Verifier & Tamper Sandbox */}
@@ -270,7 +284,7 @@ export function VerifyDetailWorkspace({
       />
 
       {/* W3C Verifiable Credential JSON-LD & Offline Bundle Export */}
-      <section className="dossier-panel p-6 space-y-4">
+      <section className="dossier-panel archival-frame p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>

@@ -6,6 +6,84 @@
   transition: border-color var(--motion-base) var(--ease-out-expo);
 }
 
+/* Archival / Technical Blueprint Primitives */
+.blueprint-canvas {
+  background-color: var(--bg-surface);
+  background-image:
+    linear-gradient(to right, var(--blueprint-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+
+.blueprint-canvas-dense {
+  background-color: var(--bg-canvas);
+  background-image:
+    linear-gradient(to right, var(--blueprint-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: -1px -1px;
+}
+
+.archival-frame {
+  position: relative;
+}
+
+.archival-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.68;
+  transition: opacity var(--motion-base) var(--ease-out-expo);
+  background:
+    linear-gradient(to right, var(--blueprint-tick) 9px, transparent 9px) top left / 12px 1.5px no-repeat,
+    linear-gradient(to bottom, var(--blueprint-tick) 9px, transparent 9px) top left / 1.5px 12px no-repeat,
+    linear-gradient(to left, var(--blueprint-tick) 9px, transparent 9px) top right / 12px 1.5px no-repeat,
+    linear-gradient(to bottom, var(--blueprint-tick) 9px, transparent 9px) top right / 1.5px 12px no-repeat,
+    linear-gradient(to right, var(--blueprint-tick) 9px, transparent 9px) bottom left / 12px 1.5px no-repeat,
+    linear-gradient(to top, var(--blueprint-tick) 9px, transparent 9px) bottom left / 1.5px 12px no-repeat,
+    linear-gradient(to left, var(--blueprint-tick) 9px, transparent 9px) bottom right / 12px 1.5px no-repeat,
+    linear-gradient(to top, var(--blueprint-tick) 9px, transparent 9px) bottom right / 1.5px 12px no-repeat;
+}
+
+.archival-frame:hover::after {
+  opacity: 1;
+}
+
+.archival-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.875rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+}
+
+.archival-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background-color: var(--accent-seal);
+  flex-shrink: 0;
+}
+
+.archival-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+}
+
 .monograph-card {
   background-color: var(--bg-canvas);
   border: 1px solid var(--border-hairline);

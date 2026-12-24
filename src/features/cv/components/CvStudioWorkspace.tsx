@@ -174,8 +174,8 @@ export function CvStudioWorkspace({ snapshot }: { snapshot: PortfolioSnapshot })
 
   return (
     <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5">
-      <div className="no-print dossier-panel p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div className="no-print dossier-panel archival-frame p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-col gap-3">
           <div className="space-y-0.5 min-w-0">
             <p className="label-eyebrow text-[11px]" style={{ color: "var(--accent-seal)" }}>
               {isEn ? "A4 Print Studio & W3C Passport" : "Trình xuất bản CV chuẩn A4 & Thẻ định danh"}
@@ -191,7 +191,7 @@ export function CvStudioWorkspace({ snapshot }: { snapshot: PortfolioSnapshot })
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleDownloadIdentityCard}

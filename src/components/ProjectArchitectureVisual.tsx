@@ -52,94 +52,116 @@ export function ProjectArchitectureVisual({
             ? "Sơ đồ chuỗi xác thực chữ ký số 3 bước"
             : "Three-step cryptographic verification pipeline"
         }
-        className="grid grid-cols-1 md:grid-cols-3 rounded-lg border divide-y md:divide-y-0 md:divide-x overflow-hidden"
+        className="archival-frame blueprint-canvas-dense rounded-lg border overflow-hidden"
         style={{
-          backgroundColor: "var(--bg-canvas)",
           borderColor: "var(--border-hairline)",
         }}
       >
-        <div
-          className="p-3.5 sm:p-4 space-y-1 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <div className="min-w-0 space-y-1">
-            <p
-              className="label-eyebrow text-[10px]"
+        <div className="archival-bar">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="archival-dot" aria-hidden="true" />
+            <span
+              className="font-mono-tech text-[10px] font-bold shrink-0"
               style={{ color: "var(--accent-seal)" }}
             >
-              <span className="font-mono-tech">01</span> /{" "}
-              {isVi ? "Định danh .id.vn" : "Domain Anchor"}
-            </p>
-            <p
-              className="font-mono-tech text-xs font-semibold truncate"
-              style={{ color: "var(--ink-primary)" }}
-            >
-              https://{domainName}
-            </p>
-            <p className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
-              {isVi ? "Chủ thể xác thực eKYC" : "eKYC verified holder"}
-            </p>
+              FIG 01
+            </span>
+            <span className="text-[11px] font-medium truncate" style={{ color: "var(--ink-muted)" }}>
+              {isVi ? "Luồng xác thực mật mã 3 tầng" : "3-Layer Cryptographic Verification Flow"}
+            </span>
           </div>
-          <span className="hidden md:inline-flex pt-1">
-            <FlowArrowSvg />
+          <span className="font-mono-tech text-[10px] shrink-0" style={{ color: "var(--ink-muted)" }}>
+            W3C DID · ED25519 · SHA-256
           </span>
         </div>
 
-        <div
-          className="p-3.5 sm:p-4 space-y-1 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <div className="min-w-0 space-y-1">
-            <p
-              className="label-eyebrow text-[10px]"
-              style={{ color: "var(--accent-seal)" }}
-            >
-              <span className="font-mono-tech">02</span> /{" "}
-              {isVi ? "Khóa công khai" : "Public Key Doc"}
-            </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x" style={{ borderColor: "var(--border-hairline)" }}>
+          <div
+            className="p-3.5 sm:p-4 space-y-1.5 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]/80"
+            style={{ borderColor: "var(--border-hairline)" }}
+          >
+            <div className="min-w-0 space-y-1">
+              <div className="flex items-center gap-1.5">
+                <span className="font-mono-tech text-[10px] font-bold" style={{ color: "var(--accent-seal)" }}>
+                  [01]
+                </span>
+                <p className="label-eyebrow text-[10px]" style={{ color: "var(--accent-seal)" }}>
+                  {isVi ? "Định danh .id.vn" : "Domain Anchor"}
+                </p>
+              </div>
+              <p
+                className="font-mono-tech text-xs font-semibold truncate"
+                style={{ color: "var(--ink-primary)" }}
+              >
+                https://{domainName}
+              </p>
+              <p className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+                {isVi ? "Chủ thể xác thực eKYC" : "eKYC verified holder"}
+              </p>
+            </div>
+            <span className="hidden md:inline-flex pt-1">
+              <FlowArrowSvg />
+            </span>
+          </div>
+
+          <div
+            className="p-3.5 sm:p-4 space-y-1.5 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]/80"
+            style={{ borderColor: "var(--border-hairline)" }}
+          >
+            <div className="min-w-0 space-y-1">
+              <div className="flex items-center gap-1.5">
+                <span className="font-mono-tech text-[10px] font-bold" style={{ color: "var(--accent-seal)" }}>
+                  [02]
+                </span>
+                <p className="label-eyebrow text-[10px]" style={{ color: "var(--accent-seal)" }}>
+                  {isVi ? "Khóa công khai" : "Public Key Doc"}
+                </p>
+              </div>
+              <p
+                className="font-mono-tech text-xs font-semibold truncate"
+                style={{ color: "var(--ink-primary)" }}
+              >
+                /.well-known/did.json
+              </p>
+              <p
+                className="font-mono-tech text-[11px] truncate"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                Ed25519 ({keyFragment})
+              </p>
+            </div>
+            <span className="hidden md:inline-flex pt-1">
+              <FlowArrowSvg />
+            </span>
+          </div>
+
+          <div
+            className="p-3.5 sm:p-4 space-y-1.5 transition-colors duration-200 hover:bg-[var(--bg-surface)]/80"
+            style={{ borderColor: "var(--border-hairline)" }}
+          >
+            <div className="flex items-center gap-1.5">
+              <span className="font-mono-tech text-[10px] font-bold" style={{ color: "var(--accent-seal)" }}>
+                [03]
+              </span>
+              <p className="label-eyebrow text-[10px]" style={{ color: "var(--accent-seal)" }}>
+                {isVi ? "Đối chiếu toàn vẹn" : "Integrity Check"}
+              </p>
+            </div>
             <p
               className="font-mono-tech text-xs font-semibold truncate"
               style={{ color: "var(--ink-primary)" }}
             >
-              /.well-known/did.json
+              {verifyCode || "SHA-256"}
             </p>
             <p
               className="font-mono-tech text-[11px] truncate"
               style={{ color: "var(--ink-muted)" }}
             >
-              Ed25519 ({keyFragment})
+              {payloadHash
+                ? `SHA-256: ${payloadHash.slice(0, 14)}...`
+                : "SHA-256 + Ed25519"}
             </p>
           </div>
-          <span className="hidden md:inline-flex pt-1">
-            <FlowArrowSvg />
-          </span>
-        </div>
-
-        <div
-          className="p-3.5 sm:p-4 space-y-1 transition-colors duration-200 hover:bg-[var(--bg-surface)]"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <p
-            className="label-eyebrow text-[10px]"
-            style={{ color: "var(--accent-seal)" }}
-          >
-            <span className="font-mono-tech">03</span> /{" "}
-            {isVi ? "Đối chiếu toàn vẹn" : "Integrity Check"}
-          </p>
-          <p
-            className="font-mono-tech text-xs font-semibold truncate"
-            style={{ color: "var(--ink-primary)" }}
-          >
-            {verifyCode || "SHA-256"}
-          </p>
-          <p
-            className="font-mono-tech text-[11px] truncate"
-            style={{ color: "var(--ink-muted)" }}
-          >
-            {payloadHash
-              ? `SHA-256: ${payloadHash.slice(0, 14)}...`
-              : "SHA-256 + Ed25519"}
-          </p>
         </div>
       </div>
     );
@@ -205,9 +227,8 @@ export function ProjectArchitectureVisual({
       aria-label={
         isVi ? "Sơ đồ luồng kiến trúc dự án" : "Project architecture flow"
       }
-      className="rounded-lg border px-3 py-2.5 md:h-[74px] flex items-center"
+      className="archival-frame blueprint-canvas rounded-lg border px-3.5 py-3 md:min-h-[82px] flex items-center"
       style={{
-        backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-hairline)",
       }}
     >
@@ -216,10 +237,10 @@ export function ProjectArchitectureVisual({
           <React.Fragment key={node.tag}>
             <div className="min-w-0 space-y-0.5">
               <p
-                className="font-mono-tech text-[9.5px] font-semibold leading-none"
+                className="font-mono-tech text-[9.5px] font-bold leading-none"
                 style={{ color: "var(--accent-seal)" }}
               >
-                {node.tag}
+                [{node.tag}]
               </p>
               <p
                 className="text-[11px] font-semibold leading-tight"

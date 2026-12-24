@@ -43,11 +43,20 @@ export function HeroIdentityM1({
           textSizeClass="text-base"
           className="lg:hidden mt-1"
         />
-        <div className="space-y-2.5 min-w-0">
-          <p className="text-xs font-semibold tracking-tight" style={{ color: "var(--accent-seal)" }}>
-            <span className="font-mono-tech">M1</span> /{" "}
-            {locale === "vi" ? "Định danh số & Hồ sơ mở đầu" : "Digital Identity & Overview"}
-          </p>
+        <div className="space-y-2.5 min-w-0 flex-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold tracking-tight" style={{ color: "var(--accent-seal)" }}>
+              <span className="font-mono-tech">M1</span> /{" "}
+              {locale === "vi" ? "Định danh số & Hồ sơ mở đầu" : "Digital Identity & Overview"}
+            </p>
+            <span
+              className="archival-chip font-mono-tech"
+              style={{ color: "var(--ink-muted)" }}
+            >
+              <span className="archival-dot" aria-hidden="true" />
+              <span>UTE-26T3 · REV 2026</span>
+            </span>
+          </div>
           <h1 id="m1-heading" className="stagger-2 heading-hero" style={{ color: "var(--ink-primary)" }}>
             {profile.fullName}
           </h1>
@@ -115,69 +124,113 @@ export function HeroIdentityM1({
         </div>
       </div>
 
-      {/* 2x2 Swiss Hairline Specification Matrix */}
+      {/* 2x2 Archival Blueprint Specification Matrix */}
       <div
         aria-label={
           locale === "vi" ? "Thông số định danh số .id.vn" : ".id.vn digital identity specifications"
         }
-        className="stagger-3 grid grid-cols-1 sm:grid-cols-2 rounded-lg border overflow-hidden"
+        className="stagger-3 archival-frame blueprint-canvas rounded-lg border overflow-hidden"
         style={{
-          backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-hairline)",
         }}
       >
-        <div
-          className="p-4 space-y-1 border-b sm:border-r"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
-            {locale === "vi" ? "Tên miền quốc gia" : "National Domain"}
-          </p>
-          <p
-            className="font-mono-tech text-xs font-semibold flex items-center gap-1.5"
-            style={{ color: "var(--accent-seal)" }}
+        <div className="archival-bar">
+          <div className="flex items-center gap-2">
+            <span className="archival-dot" aria-hidden="true" />
+            <span className="label-eyebrow text-[10px]" style={{ color: "var(--ink-secondary)" }}>
+              {locale === "vi" ? "Thông số định danh mật mã" : "Cryptographic Identity Specimen"}
+            </span>
+          </div>
+          <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
+            DID:WEB · ED25519 · SHA-256
+          </span>
+        </div>
+
+        <div className="relative grid grid-cols-1 sm:grid-cols-2">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none font-mono-tech font-bold text-6xl tracking-tighter absolute right-3 bottom-1 leading-none"
+            style={{ color: "var(--blueprint-watermark)" }}
           >
-            <KeyFingerprintIcon className="w-3.5 h-3.5 shrink-0" />
-            <span>{profile.domainName}</span>
-          </p>
-        </div>
+            {profile.className}
+          </span>
 
-        <div className="p-4 space-y-1 border-b" style={{ borderColor: "var(--border-hairline)" }}>
-          <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
-            {locale === "vi" ? "Định danh W3C" : "W3C Identifier"}
-          </p>
-          <a
-            href="/.well-known/did.json"
-            className="block font-mono-tech text-xs font-medium break-all hover:underline underline-offset-4"
-            style={{ color: "var(--ink-primary)" }}
-            title={didWeb}
+          <div
+            className="relative p-4 space-y-1 border-b sm:border-r transition-colors duration-150 hover:bg-[var(--bg-canvas)]/70"
+            style={{ borderColor: "var(--border-hairline)" }}
           >
-            {didWeb}
-          </a>
-        </div>
+            <div className="flex items-center justify-between gap-2">
+              <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
+                {locale === "vi" ? "Tên miền quốc gia" : "National Domain"}
+              </p>
+              <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
+                01
+              </span>
+            </div>
+            <p
+              className="font-mono-tech text-xs font-semibold flex items-center gap-1.5"
+              style={{ color: "var(--accent-seal)" }}
+            >
+              <KeyFingerprintIcon className="w-3.5 h-3.5 shrink-0" />
+              <span>{profile.domainName}</span>
+            </p>
+          </div>
 
-        <div
-          className="p-4 space-y-1 border-b sm:border-b-0 sm:border-r"
-          style={{ borderColor: "var(--border-hairline)" }}
-        >
-          <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
-            {locale === "vi" ? "Chữ ký minh chứng" : "Cryptographic Proof"}
-          </p>
-          <p className="font-mono-tech text-xs font-medium break-all" style={{ color: "var(--ink-primary)" }}>
-            Ed25519 ({keyFragment})
-          </p>
-        </div>
+          <div
+            className="relative p-4 space-y-1 border-b transition-colors duration-150 hover:bg-[var(--bg-canvas)]/70"
+            style={{ borderColor: "var(--border-hairline)" }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
+                {locale === "vi" ? "Định danh W3C" : "W3C Identifier"}
+              </p>
+              <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
+                02
+              </span>
+            </div>
+            <a
+              href="/.well-known/did.json"
+              className="block font-mono-tech text-xs font-medium break-all hover:underline underline-offset-4"
+              style={{ color: "var(--ink-primary)" }}
+              title={didWeb}
+            >
+              {didWeb}
+            </a>
+          </div>
 
-        <div className="p-4 space-y-1">
-          <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
-            {locale === "vi" ? "Toàn vẹn dữ liệu" : "Signed Records"}
-          </p>
-          <p className="tabular-nums text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-            <span className="font-mono-tech">
-              {verifiedCount}/{verifications.length}
-            </span>{" "}
-            {locale === "vi" ? "minh chứng đã ký" : "verified items"}
-          </p>
+          <div
+            className="relative p-4 space-y-1 border-b sm:border-b-0 sm:border-r transition-colors duration-150 hover:bg-[var(--bg-canvas)]/70"
+            style={{ borderColor: "var(--border-hairline)" }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
+                {locale === "vi" ? "Chữ ký minh chứng" : "Cryptographic Proof"}
+              </p>
+              <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
+                03
+              </span>
+            </div>
+            <p className="font-mono-tech text-xs font-medium break-all" style={{ color: "var(--ink-primary)" }}>
+              Ed25519 ({keyFragment})
+            </p>
+          </div>
+
+          <div className="relative p-4 space-y-1 transition-colors duration-150 hover:bg-[var(--bg-canvas)]/70">
+            <div className="flex items-center justify-between gap-2">
+              <p className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
+                {locale === "vi" ? "Toàn vẹn dữ liệu" : "Signed Records"}
+              </p>
+              <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
+                04
+              </span>
+            </div>
+            <p className="tabular-nums text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+              <span className="font-mono-tech">
+                {verifiedCount}/{verifications.length}
+              </span>{" "}
+              {locale === "vi" ? "minh chứng đã ký" : "verified items"}
+            </p>
+          </div>
         </div>
       </div>
 

@@ -104,7 +104,7 @@ export function LiveSystemSelfCheck() {
   return (
     <section
       aria-labelledby="live-self-check-heading"
-      className="dossier-panel p-5 space-y-3.5"
+      className="dossier-panel archival-frame p-5 space-y-3.5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-0.5">

@@ -33,6 +33,11 @@
   --border-hairline: #e4e7ec;
   --border-control: #737c8a;
 
+  --blueprint-grid-line: rgba(15, 76, 129, 0.055);
+  --blueprint-grid-major: rgba(15, 76, 129, 0.11);
+  --blueprint-tick: rgba(15, 76, 129, 0.45);
+  --blueprint-watermark: rgba(14, 17, 22, 0.036);
+
   --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04);
   --shadow-sheet: 0 12px 32px -18px rgba(14, 17, 22, 0.12);
   --shadow-overlay: 0 22px 48px -12px rgba(14, 17, 22, 0.2);
@@ -78,6 +83,11 @@
   --border-subtle: #25252c;
   --border-hairline: #25252c;
   --border-control: #6b7280;
+
+  --blueprint-grid-line: rgba(96, 165, 250, 0.065);
+  --blueprint-grid-major: rgba(96, 165, 250, 0.13);
+  --blueprint-tick: rgba(96, 165, 250, 0.52);
+  --blueprint-watermark: rgba(244, 244, 246, 0.032);
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.38);
   --shadow-sheet: 0 16px 40px -18px rgba(0, 0, 0, 0.65);

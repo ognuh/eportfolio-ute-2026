@@ -47,6 +47,14 @@
     box-shadow: none !important;
     break-inside: avoid;
   }
+  .blueprint-canvas,
+  .blueprint-canvas-dense {
+    background-image: none !important;
+    background-color: #ffffff !important;
+  }
+  .archival-frame::after {
+    display: none !important;
+  }
   @page {
     size: A4;
     margin: 9mm;

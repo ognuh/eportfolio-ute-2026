@@ -7,6 +7,7 @@ import { VerificationBadge } from "@/components/VerificationBadge";
 import { ProjectArchitectureVisual } from "@/components/ProjectArchitectureVisual";
 import { ProjectPreviewImage } from "@/components/ProjectPreviewImage";
 import { QrCodeIcon, ShieldSealIcon } from "@/components/Icons";
+import { DualModeSpecimenPreview } from "./DualModeSpecimenPreview";
 import type { QrDialogState } from "../types";
 
 interface ProjectsShowcaseM4Props {
@@ -30,6 +31,9 @@ export function ProjectsShowcaseM4({
   const standardProjects = useMemo(() => projects.filter((p) => !p.featured), [projects]);
   const [mediaTabByProject, setMediaTabByProject] = useState<
     Record<string, "preview" | "architecture">
+  >({});
+  const [featuredTabByProject, setFeaturedTabByProject] = useState<
+    Record<string, "blueprint" | "dual-mode">
   >({});
 
   return (
@@ -71,12 +75,13 @@ export function ProjectsShowcaseM4({
           {featuredProjects.map((project, idx) => {
             const ver = project.verifyCode ? verificationMap.get(project.verifyCode) : undefined;
             const ordinal = String(idx + 1).padStart(2, "0");
+            const activeFeaturedTab = featuredTabByProject[project.id] || "blueprint";
 
             return (
               <article
                 key={project.id}
                 id={`project-${project.slug}`}
-                className="group rounded-lg border p-6 sm:p-7 space-y-6 transition-colors duration-200 hover:border-[var(--border-control)]"
+                className="group archival-frame rounded-lg border p-6 sm:p-7 space-y-6 transition-colors duration-200 hover:border-[var(--border-control)]"
                 style={{
                   backgroundColor: "var(--bg-surface)",
                   borderColor: "var(--border-hairline)",
@@ -93,10 +98,17 @@ export function ProjectsShowcaseM4({
                       {ordinal}
                     </span>
                     <div className="space-y-1">
-                      <p className="text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-                        <span className="font-mono-tech">{project.period}</span> /{" "}
-                        {locale === "vi" ? "Dự án trọng tâm" : "Flagship project"}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
+                        <span>
+                          <span className="font-mono-tech">{project.period}</span> /{" "}
+                          {locale === "vi" ? "Dự án trọng tâm" : "Flagship project"}
+                        </span>
+                        {project.verifyCode && (
+                          <span className="archival-chip font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
+                            REF // {project.verifyCode}
+                          </span>
+                        )}
+                      </div>
                       <h3
                         className="text-xl sm:text-2xl font-bold tracking-tight"
                         style={{ color: "var(--ink-primary)" }}
@@ -108,15 +120,76 @@ export function ProjectsShowcaseM4({
                   <VerificationBadge status={project.verifyStatus} locale={locale} />
                 </div>
 
-                <ProjectArchitectureVisual
-                  slug={project.slug}
-                  locale={locale}
-                  domainName={domainName}
-                  keyFragment={keyFragment}
-                  verifyCode={project.verifyCode}
-                  payloadHash={ver?.payloadHash}
-                  featured={project.featured}
-                />
+                <div className="space-y-3">
+                  <div
+                    role="tablist"
+                    aria-label={
+                      locale === "vi"
+                        ? "Chuyển đổi sơ đồ kiến trúc và bản xem trước Sáng/Tối"
+                        : "Switch between architecture blueprint and Light/Dark UI specimen"
+                    }
+                    className="inline-flex items-center gap-1 p-0.5 rounded-md border"
+                    style={{
+                      backgroundColor: "var(--bg-canvas)",
+                      borderColor: "var(--border-hairline)",
+                    }}
+                  >
+                    {(
+                      [
+                        {
+                          id: "blueprint",
+                          label: locale === "vi" ? "Sơ đồ kiến trúc (Blueprint)" : "Architecture Blueprint",
+                        },
+                        {
+                          id: "dual-mode",
+                          label: locale === "vi" ? "Giao diện Sáng / Tối" : "Light & Dark UI",
+                        },
+                      ] as const
+                    ).map((tab) => {
+                      const selected = activeFeaturedTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={selected}
+                          onClick={() =>
+                            setFeaturedTabByProject((prev) => ({
+                              ...prev,
+                              [project.id]: tab.id,
+                            }))
+                          }
+                          className="min-h-[32px] px-2.5 py-1 rounded text-[11px] font-semibold transition-colors"
+                          style={{
+                            backgroundColor: selected ? "var(--bg-seal)" : "transparent",
+                            color: selected ? "var(--accent-seal)" : "var(--ink-muted)",
+                          }}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {activeFeaturedTab === "blueprint" ? (
+                    <ProjectArchitectureVisual
+                      slug={project.slug}
+                      locale={locale}
+                      domainName={domainName}
+                      keyFragment={keyFragment}
+                      verifyCode={project.verifyCode}
+                      payloadHash={ver?.payloadHash}
+                      featured={project.featured}
+                    />
+                  ) : (
+                    <DualModeSpecimenPreview
+                      domainName={domainName}
+                      keyFragment={keyFragment}
+                      verifyCode={project.verifyCode}
+                      locale={locale}
+                    />
+                  )}
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 text-sm">
                   <div className="space-y-1.5">

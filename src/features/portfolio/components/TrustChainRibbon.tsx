@@ -87,18 +87,18 @@ export function TrustChainRibbon({
   return (
     <div
       aria-label={isEn ? "Cryptographic trust chain" : "Chuỗi tin cậy mật mã .id.vn"}
-      className="stagger-1 rounded-lg border overflow-hidden"
+      className="stagger-1 archival-frame rounded-lg border overflow-hidden"
       style={{
         backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-hairline)",
       }}
     >
-      <div className="px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 border-b" style={{ borderColor: "var(--border-hairline)" }}>
+      <div className="archival-bar">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: "var(--ink-primary)" }}>
           <ShieldSealIcon className="w-3.5 h-3.5 shrink-0 text-[var(--accent-seal)]" />
           <span>{isEn ? "Live Trust Chain" : "Chuỗi tin cậy xác thực sống"}</span>
         </div>
-        <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
+        <span className="text-[11px] font-medium" style={{ color: "var(--ink-muted)" }}>
           {isEn ? "Click any node to verify" : "Nhấn từng mắt xích để đối chiếu"}
         </span>
       </div>
