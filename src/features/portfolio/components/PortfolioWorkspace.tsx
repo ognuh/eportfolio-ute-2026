@@ -242,6 +242,7 @@ export function PortfolioWorkspace({
 
             <ProjectsShowcaseM4
               projects={snapshot.projects}
+              posts={snapshot.posts}
               verificationMap={verificationMap}
               domainName={profile.domainName}
               keyFragment={keyFragment}

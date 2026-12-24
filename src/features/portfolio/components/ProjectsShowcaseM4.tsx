@@ -2,16 +2,21 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import type { Locale, ProjectRecord, VerificationRecord } from "@/types/portfolio";
+import type { Locale, PostRecord, ProjectRecord, VerificationRecord } from "@/types/portfolio";
 import { VerificationBadge } from "@/components/VerificationBadge";
 import { ProjectArchitectureVisual } from "@/components/ProjectArchitectureVisual";
 import { ProjectPreviewImage } from "@/components/ProjectPreviewImage";
-import { QrCodeIcon, ShieldSealIcon } from "@/components/Icons";
+import { DocumentIcon, ExternalLinkIcon, QrCodeIcon, ShieldSealIcon } from "@/components/Icons";
 import { DualModeSpecimenPreview } from "./DualModeSpecimenPreview";
 import type { QrDialogState } from "../types";
 
+const CASE_STUDY_SLUG_BY_PROJECT: Record<string, string> = {
+  "eportfolio-verifiable-identity": "vi-sao-dung-did-web-va-ed25519-cho-eportfolio",
+};
+
 interface ProjectsShowcaseM4Props {
   projects: ProjectRecord[];
+  posts?: PostRecord[];
   verificationMap: Map<string, VerificationRecord>;
   domainName: string;
   keyFragment: string;
@@ -21,6 +26,7 @@ interface ProjectsShowcaseM4Props {
 
 export function ProjectsShowcaseM4({
   projects,
+  posts = [],
   verificationMap,
   domainName,
   keyFragment,
@@ -29,6 +35,7 @@ export function ProjectsShowcaseM4({
 }: ProjectsShowcaseM4Props) {
   const featuredProjects = useMemo(() => projects.filter((p) => p.featured), [projects]);
   const standardProjects = useMemo(() => projects.filter((p) => !p.featured), [projects]);
+  const postSlugSet = useMemo(() => new Set(posts.map((p) => p.slug)), [posts]);
   const [mediaTabByProject, setMediaTabByProject] = useState<
     Record<string, "preview" | "architecture">
   >({});
@@ -76,6 +83,11 @@ export function ProjectsShowcaseM4({
             const ver = project.verifyCode ? verificationMap.get(project.verifyCode) : undefined;
             const ordinal = String(idx + 1).padStart(2, "0");
             const activeFeaturedTab = featuredTabByProject[project.id] || "blueprint";
+            const mappedCaseStudySlug = CASE_STUDY_SLUG_BY_PROJECT[project.slug];
+            const caseStudySlug =
+              mappedCaseStudySlug && postSlugSet.has(mappedCaseStudySlug)
+                ? mappedCaseStudySlug
+                : null;
 
             return (
               <article
@@ -228,16 +240,17 @@ export function ProjectsShowcaseM4({
                     <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
                       {project.tools.join(" / ")}
                     </p>
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs">
                       {project.repoUrl && (
                         <a
                           href={project.repoUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="font-semibold underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+                          className="inline-flex items-center gap-1 font-semibold underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
                           style={{ color: "var(--ink-primary)" }}
                         >
-                          {locale === "vi" ? "Mã nguồn GitHub" : "GitHub"}
+                          <span>{locale === "vi" ? "Mã nguồn GitHub" : "GitHub"}</span>
+                          <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
                         </a>
                       )}
                       {project.evidenceUrl && (
@@ -245,11 +258,26 @@ export function ProjectsShowcaseM4({
                           href={project.evidenceUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="font-semibold underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+                          className="inline-flex items-center gap-1 font-semibold underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
                           style={{ color: "var(--accent-seal)" }}
                         >
-                          {locale === "vi" ? "Minh chứng trực tiếp" : "Live deployment"}
+                          <span>{locale === "vi" ? "Minh chứng trực tiếp" : "Live deployment"}</span>
+                          <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
                         </a>
+                      )}
+                      {caseStudySlug && (
+                        <Link
+                          href={`/posts/${encodeURIComponent(caseStudySlug)}`}
+                          className="inline-flex items-center gap-1 font-semibold underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+                          style={{ color: "var(--ink-primary)" }}
+                        >
+                          <DocumentIcon className="w-3.5 h-3.5 shrink-0 text-[var(--accent-seal)]" />
+                          <span>
+                            {locale === "vi"
+                              ? "Phân tích kỹ thuật (Case Study)"
+                              : "Technical Case Study"}
+                          </span>
+                        </Link>
                       )}
                     </div>
                   </div>

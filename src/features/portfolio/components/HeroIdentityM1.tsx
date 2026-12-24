@@ -4,7 +4,14 @@ import React from "react";
 import Link from "next/link";
 import type { Locale, PortfolioSnapshot } from "@/types/portfolio";
 import { CandidateAvatar } from "@/components/CandidateAvatar";
-import { DocumentIcon, KeyFingerprintIcon, ShieldSealIcon } from "@/components/Icons";
+import {
+  CheckIcon,
+  CopyIcon,
+  DocumentIcon,
+  ExternalLinkIcon,
+  KeyFingerprintIcon,
+  ShieldSealIcon,
+} from "@/components/Icons";
 import { TrustChainRibbon } from "./TrustChainRibbon";
 
 interface HeroIdentityM1Props {
@@ -291,30 +298,35 @@ export function HeroIdentityM1({
         <button
           type="button"
           onClick={() => onCopyEmail(profile.email)}
-          className="min-h-[44px] sm:min-h-[36px] inline-flex items-center font-medium whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+          className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 font-medium whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
           style={{ color: copiedEmail ? "var(--accent-seal)" : "var(--ink-primary)" }}
         >
-          {copiedEmail
-            ? locale === "vi"
-              ? "Đã sao chép email"
-              : "Email copied"
-            : profile.email}
+          {copiedEmail ? <CheckIcon className="w-3.5 h-3.5 shrink-0" /> : <CopyIcon className="w-3.5 h-3.5 shrink-0" />}
+          <span>
+            {copiedEmail
+              ? locale === "vi"
+                ? "Đã sao chép email"
+                : "Email copied"
+              : profile.email}
+          </span>
         </button>
         <a
           href={profile.githubUrl}
           target="_blank"
           rel="noreferrer"
-          className="min-h-[36px] inline-flex items-center whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+          className="min-h-[36px] inline-flex items-center gap-1 whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
         >
-          GitHub
+          <span>GitHub</span>
+          <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
         </a>
         <a
           href={profile.linkedinUrl}
           target="_blank"
           rel="noreferrer"
-          className="min-h-[36px] inline-flex items-center whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
+          className="min-h-[36px] inline-flex items-center gap-1 whitespace-nowrap underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
         >
-          CV Số VNNIC
+          <span>{locale === "vi" ? "CV Số VNNIC" : "VNNIC Digital CV"}</span>
+          <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
         </a>
         <Link
           href="/verify/UTE-PRJ-2026-01"

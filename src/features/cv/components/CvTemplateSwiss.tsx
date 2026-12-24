@@ -90,7 +90,7 @@ export function CvTemplateSwiss({
                 rel="noreferrer"
                 className="underline decoration-[#cbd5e1] underline-offset-2 hover:decoration-[#0f4c81]"
               >
-                CV So VNNIC
+                {isEn ? "VNNIC Digital CV" : "CV Số VNNIC"}
               </a>
             </div>
           </div>

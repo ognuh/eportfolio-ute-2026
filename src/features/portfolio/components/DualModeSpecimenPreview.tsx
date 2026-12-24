@@ -208,7 +208,7 @@ export function DualModeSpecimenPreview({
               #F4F4F6 / #60A5FA
             </span>
             <span className="font-mono-tech font-semibold" style={{ color: "#60A5FA" }}>
-              AA 7.8:1
+              AA 7.6:1
             </span>
           </div>
         </button>

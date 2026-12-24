@@ -5,7 +5,14 @@ import Link from "next/link";
 import type { PortfolioSnapshot } from "@/types/portfolio";
 import { DIGITAL_DOMAINS } from "@/types/portfolio";
 import { useAppContext } from "@/components/AppProviders";
-import { DocumentIcon, KeyFingerprintIcon, ShieldSealIcon } from "@/components/Icons";
+import {
+  CheckIcon,
+  CopyIcon,
+  DocumentIcon,
+  DownloadIcon,
+  KeyFingerprintIcon,
+  ShieldSealIcon,
+} from "@/components/Icons";
 import {
   buildDigitalIdentityCardSvg,
   buildPortfolioPassportJsonLd,
@@ -24,6 +31,7 @@ export function CvStudioWorkspace({ snapshot }: { snapshot: PortfolioSnapshot })
   const [showAvatar, setShowAvatar] = useState<boolean>(true);
   const [qrUrl, setQrUrl] = useState<string>("");
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [exportingPng, setExportingPng] = useState<boolean>(false);
   const { profile } = snapshot;
 
   const isEn = locale === "en";
@@ -96,6 +104,59 @@ export function CvStudioWorkspace({ snapshot }: { snapshot: PortfolioSnapshot })
     a.download = `${profile.domainName}-identity-card.svg`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handleDownloadIdentityCardPng = async () => {
+    if (exportingPng || typeof window === "undefined") return;
+    setExportingPng(true);
+    try {
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
+      const computedSans = window.getComputedStyle(document.body).fontFamily;
+      const rootStyle = window.getComputedStyle(document.documentElement);
+      const computedMono =
+        rootStyle.getPropertyValue("--font-mono").trim() ||
+        '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace';
+
+      const svg = buildDigitalIdentityCardSvg({
+        snapshot,
+        qrDataUrl: qrUrl,
+        sansFontFamily: computedSans,
+        monoFontFamily: computedMono,
+      });
+
+      const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+      const svgUrl = URL.createObjectURL(svgBlob);
+
+      try {
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error("SVG rasterization failed"));
+          el.src = svgUrl;
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 1920;
+        canvas.height = 1080;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas context unavailable");
+        ctx.drawImage(img, 0, 0, 1920, 1080);
+
+        const pngDataUrl = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = pngDataUrl;
+        a.download = `${profile.domainName}-identity-card-2x.png`;
+        a.click();
+      } finally {
+        URL.revokeObjectURL(svgUrl);
+      }
+    } catch {
+      handleDownloadIdentityCard();
+    } finally {
+      setExportingPng(false);
+    }
   };
 
   const templates: { id: CvTemplateId; name: string; desc: string }[] = [
@@ -194,12 +255,34 @@ export function CvStudioWorkspace({ snapshot }: { snapshot: PortfolioSnapshot })
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={handleDownloadIdentityCardPng}
+              disabled={exportingPng}
+              className="btn-secondary text-xs min-h-[44px] sm:min-h-[38px] py-1 px-2.5"
+              title={
+                isEn
+                  ? "Download 2x Retina PNG (1920x1080) for Canva/PowerPoint slides with zero font drift"
+                  : "Tải ảnh PNG 2x (1920x1080) sắc nét gắn trực tiếp vào slide Canva/PowerPoint không vỡ font"
+              }
+            >
+              <DownloadIcon className="w-3.5 h-3.5" />
+              <span>
+                {exportingPng
+                  ? isEn
+                    ? "Rendering..."
+                    : "Đang xuất..."
+                  : isEn
+                    ? "ID Card .png (2x)"
+                    : "Thẻ .id.vn (.png 2x)"}
+              </span>
+            </button>
+            <button
+              type="button"
               onClick={handleDownloadIdentityCard}
               className="btn-secondary text-xs min-h-[44px] sm:min-h-[38px] py-1 px-2.5"
               title={
                 isEn
-                  ? "Download shareable .id.vn Digital Identity Card (.svg)"
-                  : "Tải Thẻ định danh số .id.vn kèm QR (.svg) để gắn slide hoặc email"
+                  ? "Download vector .id.vn Digital Identity Card (.svg)"
+                  : "Tải bản vector Thẻ định danh số .id.vn kèm QR (.svg)"
               }
             >
               <KeyFingerprintIcon className="w-3.5 h-3.5" />
@@ -223,13 +306,16 @@ export function CvStudioWorkspace({ snapshot }: { snapshot: PortfolioSnapshot })
               onClick={handleCopyCvLink}
               className="btn-secondary text-xs min-h-[44px] sm:min-h-[38px] py-1 px-2.5"
             >
-              {copiedLink
-                ? isEn
-                  ? "Link copied"
-                  : "Đã chép link CV"
-                : isEn
-                  ? "Copy link"
-                  : "Sao chép link"}
+              {copiedLink ? <CheckIcon className="w-3.5 h-3.5" /> : <CopyIcon className="w-3.5 h-3.5" />}
+              <span>
+                {copiedLink
+                  ? isEn
+                    ? "Link copied"
+                    : "Đã chép link CV"
+                  : isEn
+                    ? "Copy link"
+                    : "Sao chép link"}
+              </span>
             </button>
             <button
               type="button"

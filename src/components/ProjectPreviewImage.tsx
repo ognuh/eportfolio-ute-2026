@@ -13,6 +13,8 @@ interface ProjectViewItem {
   src: string;
   captionVi: string;
   captionEn: string;
+  displayUrl: string;
+  modeTag: string;
   fitMode: "cover" | "contain";
   redacted?: boolean;
 }
@@ -26,6 +28,8 @@ const PROJECT_VIEWS_MAP: Record<string, ProjectViewItem[]> = {
       src: "/projects/tu-van-tam-ly.jpg",
       captionVi: "Giao diện trò chuyện ẩn danh với mã phiên HS-*",
       captionEn: "Anonymous counseling interface with HS-* room code",
+      displayUrl: "tuvantamlyhocduong.vercel.app/chat",
+      modeTag: "ANON / HTTPS",
       fitMode: "cover",
     },
     {
@@ -37,6 +41,8 @@ const PROJECT_VIEWS_MAP: Record<string, ProjectViewItem[]> = {
         "Bảng điều phối AI Gemini sàng lọc nguy cơ cao, RAG & SOP (đã che nội dung tin nhắn)",
       captionEn:
         "AI Gemini risk triage, RAG & SOP admin desk (messages redacted)",
+      displayUrl: "tuvantamlyhocduong.vercel.app/admin",
+      modeTag: "REDACTED / RBAC",
       fitMode: "contain",
       redacted: true,
     },
@@ -49,6 +55,8 @@ const PROJECT_VIEWS_MAP: Record<string, ProjectViewItem[]> = {
       src: "/projects/vision-arcade.jpg",
       captionVi: "Đồ họa WebGL2 Three.js kết hợp nhận diện cử chỉ cục bộ 60fps",
       captionEn: "WebGL2 Three.js combined with on-device gesture tracking",
+      displayUrl: "visionarcade.vercel.app",
+      modeTag: "WEBGL2 / ON-DEVICE",
       fitMode: "cover",
     },
   ],
@@ -102,37 +110,84 @@ export function ProjectPreviewImage({
 
   return (
     <div className="space-y-2">
-      <button
-        type="button"
-        onClick={() => setLightboxOpen(true)}
-        aria-label={
-          isVi
-            ? `Phóng to ảnh ${title} (${activeView.labelVi})`
-            : `Enlarge preview for ${title} (${activeView.labelEn})`
-        }
-        className="aspect-[16/10] w-full rounded-md border overflow-hidden relative block text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[var(--accent-seal)]"
+      <div
+        className="archival-frame rounded-md border overflow-hidden"
         style={{
-          backgroundColor:
-            activeView.fitMode === "contain" ? "#f4f6f9" : "var(--bg-surface)",
+          backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-hairline)",
         }}
       >
-        <Image
-          key={activeView.src}
-          src={activeView.src}
-          alt={`${title} - ${isVi ? activeView.labelVi : activeView.labelEn}`}
-          fill
-          sizes="(max-width: 768px) 100vw, 560px"
-          onError={() =>
-            setFailedSrcs((prev) => ({ ...prev, [activeView.src]: true }))
+        {/* Minimal Browser Chrome Header (Zero External Mockup Assets) */}
+        <div
+          className="px-2.5 py-1.5 border-b flex items-center justify-between gap-2"
+          style={{
+            backgroundColor: "var(--bg-canvas)",
+            borderColor: "var(--border-hairline)",
+          }}
+        >
+          <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
+            <span
+              className="w-1.5 h-1.5 rounded-full"
+              style={{ backgroundColor: "var(--border-control)" }}
+            />
+            <span
+              className="w-1.5 h-1.5 rounded-full opacity-70"
+              style={{ backgroundColor: "var(--border-control)" }}
+            />
+            <span
+              className="w-1.5 h-1.5 rounded-full opacity-45"
+              style={{ backgroundColor: "var(--border-control)" }}
+            />
+          </div>
+          <span
+            className="font-mono-tech text-[9.5px] truncate px-2 py-0.5 rounded border"
+            style={{
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-hairline)",
+              color: "var(--ink-muted)",
+            }}
+          >
+            {activeView.displayUrl}
+          </span>
+          <span
+            className="font-mono-tech text-[9px] font-semibold shrink-0 hidden sm:inline"
+            style={{ color: "var(--accent-seal)" }}
+          >
+            {activeView.modeTag}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setLightboxOpen(true)}
+          aria-label={
+            isVi
+              ? `Phóng to ảnh ${title} (${activeView.labelVi})`
+              : `Enlarge preview for ${title} (${activeView.labelEn})`
           }
-          className={`media-fade-enter transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.015] ${
-            activeView.fitMode === "contain"
-              ? "object-contain"
-              : "object-cover object-top"
-          }`}
-        />
-      </button>
+          className="aspect-[16/10] w-full overflow-hidden relative block text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[var(--accent-seal)]"
+          style={{
+            backgroundColor:
+              activeView.fitMode === "contain" ? "#f4f6f9" : "var(--bg-surface)",
+          }}
+        >
+          <Image
+            key={activeView.src}
+            src={activeView.src}
+            alt={`${title} - ${isVi ? activeView.labelVi : activeView.labelEn}`}
+            fill
+            sizes="(max-width: 768px) 100vw, 560px"
+            onError={() =>
+              setFailedSrcs((prev) => ({ ...prev, [activeView.src]: true }))
+            }
+            className={`media-fade-enter transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.015] ${
+              activeView.fitMode === "contain"
+                ? "object-contain"
+                : "object-cover object-top"
+            }`}
+          />
+        </button>
+      </div>
 
       {/* Fixed-height view bar (h-9) ensures #02 and #03 cards stay pixel-aligned */}
       <div className="h-9 flex items-center justify-between gap-2">
