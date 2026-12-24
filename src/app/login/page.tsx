@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "@/components/AppProviders";
 import { ShieldSealIcon } from "@/components/Icons";
-import type { TeddyStatus } from "@/features/auth/components/TeddyLoginMascot";
 
 const TeddyLoginMascot = dynamic(
   () =>
@@ -15,17 +14,7 @@ const TeddyLoginMascot = dynamic(
     ),
   {
     ssr: false,
-    loading: () => (
-      <div
-        className="archival-frame blueprint-canvas rounded-xl border h-[268px] sm:h-[284px] flex items-center justify-center text-xs font-mono-tech"
-        style={{
-          borderColor: "var(--border-hairline)",
-          color: "var(--ink-muted)",
-        }}
-      >
-        LOADING RIVE CHARACTER...
-      </div>
-    ),
+    loading: () => <div className="w-full h-44 sm:h-48" aria-hidden="true" />,
   }
 );
 
@@ -51,19 +40,9 @@ export default function LoginPage() {
 
   const isHandsUp = passwordFocused && !showPassword && !authSucceeded;
   const isChecking =
-    !isHandsUp && !authSucceeded && (emailFocused || (passwordFocused && showPassword) || pointerTracking);
-
-  const mascotStatus: TeddyStatus = authSucceeded
-    ? "success"
-    : error && !emailFocused && !passwordFocused
-      ? "fail"
-      : isHandsUp
-        ? "hands_up"
-        : passwordFocused && showPassword
-          ? "peeking"
-          : isChecking
-            ? "checking"
-            : "idle";
+    !isHandsUp &&
+    !authSucceeded &&
+    (emailFocused || (passwordFocused && showPassword) || pointerTracking);
 
   const updateLookFromText = (text: string) => {
     const ratio = Math.min(1, text.length / 26);
@@ -148,16 +127,18 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <TeddyLoginMascot
-          isChecking={isChecking}
-          isHandsUp={isHandsUp}
-          lookValue={lookValue}
-          successTrigger={successTrigger}
-          failTrigger={failTrigger}
-          status={mascotStatus}
-        />
+        {/* Seamless Login Form with Teddy sitting directly inside the top of the card */}
+        <form onSubmit={handleSubmit} className="dossier-panel archival-frame px-6 pb-6 pt-2 space-y-4">
+          <div className="-mt-1 pb-1 border-b" style={{ borderColor: "var(--border-hairline)" }}>
+            <TeddyLoginMascot
+              isChecking={isChecking}
+              isHandsUp={isHandsUp}
+              lookValue={lookValue}
+              successTrigger={successTrigger}
+              failTrigger={failTrigger}
+            />
+          </div>
 
-        <form onSubmit={handleSubmit} className="dossier-panel archival-frame p-6 space-y-4">
           <div className="space-y-1.5">
             <label htmlFor="login-email" className="block text-sm font-medium" style={{ color: "var(--ink-primary)" }}>
               Email tài khoản
@@ -271,7 +252,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="text-center">
+        <div className="text-center space-y-1">
           <Link
             href="/"
             className="min-h-[44px] inline-flex items-center text-xs font-semibold underline underline-offset-4"
@@ -279,6 +260,17 @@ export default function LoginPage() {
           >
             Quay lại trang hồ sơ công khai
           </Link>
+          <p className="text-[11px]" style={{ color: "var(--ink-muted)" }}>
+            Character:{" "}
+            <a
+              href="https://rive.app/marketplace/2244-7248-animated-login-character/"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:underline underline-offset-2"
+            >
+              JcToon / dexterc (CC BY)
+            </a>
+          </p>
         </div>
       </div>
     </div>
