@@ -16,3 +16,10 @@ export interface QrDialogState {
   verifyCode: string;
   payloadHash?: string;
 }
+
+export interface QuickNavItem {
+  id: string;
+  code: string;
+  label: string;
+}
+

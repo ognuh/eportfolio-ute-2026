@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { Locale, PostRecord, ProjectRecord, VerificationRecord } from "@/types/portfolio";
 import { VerificationBadge } from "@/components/VerificationBadge";
@@ -15,6 +15,9 @@ const CASE_STUDY_SLUG_BY_PROJECT: Record<string, string> = {
   "eportfolio-verifiable-identity": "vi-sao-dung-did-web-va-ed25519-cho-eportfolio",
 };
 
+type DomainFilterKey = "all" | "d1" | "d2" | "d3" | "d4" | "d5" | "d6";
+type DetailTabKey = "result" | "problem" | "role";
+
 interface ProjectsShowcaseM4Props {
   projects: ProjectRecord[];
   posts?: PostRecord[];
@@ -23,6 +26,12 @@ interface ProjectsShowcaseM4Props {
   keyFragment: string;
   locale: Locale;
   onOpenQr: (state: QrDialogState) => void;
+}
+
+function projectMatchesFilter(project: ProjectRecord, filter: DomainFilterKey): boolean {
+  if (filter === "all") return true;
+  const code = Number(filter.replace("d", ""));
+  return project.domainCodes.includes(code);
 }
 
 export function ProjectsShowcaseM4({
@@ -34,15 +43,152 @@ export function ProjectsShowcaseM4({
   locale,
   onOpenQr,
 }: ProjectsShowcaseM4Props) {
-  const featuredProjects = useMemo(() => projects.filter((p) => p.featured), [projects]);
-  const standardProjects = useMemo(() => projects.filter((p) => !p.featured), [projects]);
-  const postSlugSet = useMemo(() => new Set(posts.map((p) => p.slug)), [posts]);
+  const isVi = locale === "vi";
+  const [activeFilter, setActiveFilter] = useState<DomainFilterKey>("all");
+  const [highlightedSlug, setHighlightedSlug] = useState<string | null>(null);
+  const [detailTabByProject, setDetailTabByProject] = useState<Record<string, DetailTabKey>>({});
   const [mediaTabByProject, setMediaTabByProject] = useState<
     Record<string, "preview" | "architecture">
   >({});
   const [featuredTabByProject, setFeaturedTabByProject] = useState<
-    Record<string, "blueprint" | "dual-mode">
+    Record<string, "dual-mode" | "blueprint">
   >({});
+
+  const filterBarRef = useRef<HTMLDivElement | null>(null);
+  const filterBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+  const highlightTimerRef = useRef<number | null>(null);
+
+  const filterOptions = useMemo<{ id: DomainFilterKey; label: string; count: number }[]>(() => {
+    const base: { id: DomainFilterKey; label: string }[] = [
+      { id: "all", label: isVi ? "Tất cả" : "All" },
+      { id: "d4", label: isVi ? "An toàn (D4)" : "Security (D4)" },
+      { id: "d3", label: isVi ? "Web (D3)" : "Web (D3)" },
+      { id: "d6", label: isVi ? "AI & CV (D6)" : "AI & CV (D6)" },
+      { id: "d1", label: isVi ? "CSDL (D1)" : "Data (D1)" },
+    ];
+    return base
+      .map((opt) => ({
+        ...opt,
+        count: projects.filter((p) => projectMatchesFilter(p, opt.id)).length,
+      }))
+      .filter((opt) => opt.id === "all" || opt.count > 0);
+  }, [isVi, projects]);
+
+  const filteredProjects = useMemo(
+    () => projects.filter((p) => projectMatchesFilter(p, activeFilter)),
+    [projects, activeFilter]
+  );
+
+  const featuredProjects = useMemo(() => filteredProjects.filter((p) => p.featured), [filteredProjects]);
+  const standardProjects = useMemo(() => filteredProjects.filter((p) => !p.featured), [filteredProjects]);
+  const postSlugSet = useMemo(() => new Set(posts.map((p) => p.slug)), [posts]);
+
+  // Update sliding active pill geometry on filter bar
+  useEffect(() => {
+    const btn = filterBtnRefs.current[activeFilter];
+    if (!btn) {
+      setPillStyle((prev) => ({ ...prev, ready: false }));
+      return;
+    }
+    setPillStyle({
+      left: btn.offsetLeft,
+      width: btn.offsetWidth,
+      ready: true,
+    });
+  }, [activeFilter, filterOptions, locale]);
+
+  useEffect(() => {
+    const onResize = () => {
+      const btn = filterBtnRefs.current[activeFilter];
+      if (!btn) return;
+      setPillStyle({
+        left: btn.offsetLeft,
+        width: btn.offsetWidth,
+        ready: true,
+      });
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [activeFilter]);
+
+  const triggerHighlight = (slug: string) => {
+    setHighlightedSlug(slug);
+    if (highlightTimerRef.current !== null) {
+      window.clearTimeout(highlightTimerRef.current);
+    }
+    highlightTimerRef.current = window.setTimeout(() => {
+      setHighlightedSlug(null);
+      highlightTimerRef.current = null;
+    }, 1350);
+  };
+
+  // Listen to M3 -> M4 custom filter events and URL hashchange so cross-links never break when filtered
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#project-")) return;
+      const slug = hash.slice("#project-".length);
+      if (!slug) return;
+      setActiveFilter("all");
+      triggerHighlight(slug);
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById(`project-${slug}`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    };
+
+    const onCustomFilter = (e: Event) => {
+      const detail = (e as CustomEvent<{ domainCode?: number; targetSlug?: string }>).detail;
+      if (!detail) return;
+      if (detail.targetSlug) {
+        setActiveFilter("all");
+        triggerHighlight(detail.targetSlug);
+        window.requestAnimationFrame(() => {
+          document
+            .getElementById(`project-${detail.targetSlug}`)
+            ?.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        return;
+      }
+      if (typeof detail.domainCode === "number") {
+        const candidateKey = `d${detail.domainCode}` as DomainFilterKey;
+        const hasVisibleTab = filterOptions.some((o) => o.id === candidateKey);
+        setActiveFilter(hasVisibleTab ? candidateKey : "all");
+        document.getElementById("m4-du-an")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("ep:m4-filter", onCustomFilter);
+    syncFromHash();
+
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("ep:m4-filter", onCustomFilter);
+      if (highlightTimerRef.current !== null) {
+        window.clearTimeout(highlightTimerRef.current);
+      }
+    };
+  }, [filterOptions]);
+
+  const detailTabs: { id: DetailTabKey; label: string }[] = [
+    { id: "result", label: isVi ? "Kết quả" : "Outcome" },
+    { id: "problem", label: isVi ? "Bài toán" : "Problem" },
+    { id: "role", label: isVi ? "Thực hiện" : "Build" },
+  ];
+
+  const getDetailCopy = (project: ProjectRecord, tab: DetailTabKey) => {
+    if (tab === "problem") return isVi ? project.problemVi : project.problemEn;
+    if (tab === "role") return isVi ? project.roleVi : project.roleEn;
+    return isVi ? project.resultVi : project.resultEn;
+  };
 
   return (
     <section
@@ -50,32 +196,87 @@ export function ProjectsShowcaseM4({
       aria-labelledby="m4-heading"
       className="scroll-mt-24 scroll-reveal space-y-7"
     >
+      {/* Header + Sliding Domain Filter Bar */}
       <div
-        className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b"
+        className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b"
         style={{ borderColor: "var(--border-hairline)" }}
       >
         <div className="space-y-1">
           <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
             <span className="font-mono-tech">M4</span> /{" "}
-            {locale === "vi" ? "Dự án và sản phẩm" : "Projects and products"}
+            {isVi ? "Dự án và sản phẩm" : "Projects and products"}
           </p>
           <h2 id="m4-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
-            {locale === "vi"
+            {isVi
               ? "Dự án kỹ thuật và minh chứng triển khai"
               : "Technical projects and verifiable evidence"}
           </h2>
         </div>
-        <span className="text-xs font-medium tabular-nums shrink-0" style={{ color: "var(--ink-muted)" }}>
-          <span className="font-mono-tech">{projects.length}</span>{" "}
-          {locale === "vi" ? "dự án" : "projects"}
-        </span>
+
+        {/* Filter Tabs with Sliding Active Pill */}
+        <div
+          ref={filterBarRef}
+          role="tablist"
+          aria-label={isVi ? "Lọc dự án theo miền năng lực số" : "Filter projects by domain"}
+          className="relative inline-flex items-center gap-0.5 p-1 rounded-xl border overflow-x-auto no-scrollbar max-w-full"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-hairline)",
+          }}
+        >
+          {pillStyle.ready && (
+            <span
+              aria-hidden="true"
+              className="absolute top-1 bottom-1 left-0 rounded-lg pointer-events-none transition-all duration-200"
+              style={{
+                width: `${pillStyle.width}px`,
+                transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+                backgroundColor: "var(--bg-canvas)",
+                border: "1px solid var(--border-hairline)",
+                boxShadow: "var(--shadow-card)",
+                transitionTimingFunction: "var(--ease-out-expo)",
+              }}
+            />
+          )}
+          {filterOptions.map((opt) => {
+            const selected = activeFilter === opt.id;
+            return (
+              <button
+                key={opt.id}
+                ref={(el) => {
+                  filterBtnRefs.current[opt.id] = el;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setActiveFilter(opt.id)}
+                className="relative z-10 min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors shrink-0"
+                style={{
+                  color: selected ? "var(--accent-seal)" : "var(--ink-muted)",
+                }}
+              >
+                {opt.label}{" "}
+                <span className="font-mono-tech text-[10.5px] opacity-75">({opt.count})</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {projects.length === 0 ? (
-        <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
-          {locale === "vi"
-            ? "Chưa có dự án nào. Đăng nhập trang Quản trị (/admin) để thêm ít nhất 02 dự án M4."
-            : "No projects recorded yet. Sign in to Admin (/admin) to add at least 2 projects."}
+      {filteredProjects.length === 0 ? (
+        <div className="dossier-panel p-6 flex flex-wrap items-center justify-between gap-3 text-sm" style={{ color: "var(--ink-secondary)" }}>
+          <span>
+            {isVi
+              ? "Không có dự án khớp bộ lọc này."
+              : "No projects match this filter."}
+          </span>
+          <button
+            type="button"
+            onClick={() => setActiveFilter("all")}
+            className="btn-secondary text-xs"
+          >
+            {isVi ? "Hiện tất cả" : "Show all"}
+          </button>
         </div>
       ) : (
         <div className="space-y-6">
@@ -83,20 +284,25 @@ export function ProjectsShowcaseM4({
           {featuredProjects.map((project, idx) => {
             const ver = project.verifyCode ? verificationMap.get(project.verifyCode) : undefined;
             const ordinal = String(idx + 1).padStart(2, "0");
-            const activeFeaturedTab = featuredTabByProject[project.id] || "blueprint";
+            const activeFeaturedTab = featuredTabByProject[project.id] || "dual-mode";
+            const activeDetailTab = detailTabByProject[project.id] || "result";
             const mappedCaseStudySlug = CASE_STUDY_SLUG_BY_PROJECT[project.slug];
             const caseStudySlug =
               mappedCaseStudySlug && postSlugSet.has(mappedCaseStudySlug)
                 ? mappedCaseStudySlug
                 : null;
+            const isHighlighted = highlightedSlug === project.slug;
 
             return (
               <SpotlightCard
                 as="article"
                 key={project.id}
                 id={`project-${project.slug}`}
-                className="group dossier-panel p-6 sm:p-7 space-y-6 hover:border-[var(--border-control)]"
+                className={`scroll-mt-28 group dossier-panel p-6 sm:p-7 space-y-5 hover:border-[var(--border-control)] ${
+                  isHighlighted ? "project-highlight-ring" : ""
+                }`}
               >
+                {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="flex items-start gap-3.5 max-w-2xl">
                     <span
@@ -109,7 +315,7 @@ export function ProjectsShowcaseM4({
                       <div className="flex flex-wrap items-center gap-2 text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
                         <span>
                           <span className="font-mono-tech">{project.period}</span> /{" "}
-                          {locale === "vi" ? "Dự án trọng tâm" : "Flagship project"}
+                          {isVi ? "Dự án trọng tâm" : "Flagship project"}
                         </span>
                         {project.verifyCode && (
                           <span className="archival-chip font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
@@ -121,20 +327,21 @@ export function ProjectsShowcaseM4({
                         className="text-xl sm:text-2xl font-bold tracking-tight"
                         style={{ color: "var(--ink-primary)" }}
                       >
-                        {locale === "vi" ? project.titleVi : project.titleEn}
+                        {isVi ? project.titleVi : project.titleEn}
                       </h3>
                     </div>
                   </div>
                   <VerificationBadge status={project.verifyStatus} locale={locale} />
                 </div>
 
+                {/* Interactive Stage: X-Ray Drag Slider OR Architecture Diagram */}
                 <div className="space-y-3">
                   <div
                     role="tablist"
                     aria-label={
-                      locale === "vi"
-                        ? "Chuyển đổi sơ đồ kiến trúc và bản xem trước Sáng/Tối"
-                        : "Switch between architecture blueprint and Light/Dark UI specimen"
+                      isVi
+                        ? "Chuyển đổi thanh kéo X-Ray và sơ đồ kiến trúc"
+                        : "Switch between X-Ray drag slider and architecture blueprint"
                     }
                     className="inline-flex items-center gap-1 p-1 rounded-xl border"
                     style={{
@@ -145,12 +352,12 @@ export function ProjectsShowcaseM4({
                     {(
                       [
                         {
-                          id: "blueprint",
-                          label: locale === "vi" ? "Sơ đồ kiến trúc" : "Architecture",
+                          id: "dual-mode",
+                          label: isVi ? "X-Ray: UI / JSON-LD" : "X-Ray: UI / JSON-LD",
                         },
                         {
-                          id: "dual-mode",
-                          label: locale === "vi" ? "Giao diện Sáng / Tối" : "Light & Dark UI",
+                          id: "blueprint",
+                          label: isVi ? "Sơ đồ kiến trúc" : "Architecture",
                         },
                       ] as const
                     ).map((tab) => {
@@ -179,7 +386,15 @@ export function ProjectsShowcaseM4({
                     })}
                   </div>
 
-                  {activeFeaturedTab === "blueprint" ? (
+                  {activeFeaturedTab === "dual-mode" ? (
+                    <DualModeSpecimenPreview
+                      domainName={domainName}
+                      keyFragment={keyFragment}
+                      verifyCode={project.verifyCode}
+                      payloadHash={ver?.payloadHash}
+                      locale={locale}
+                    />
+                  ) : (
                     <ProjectArchitectureVisual
                       slug={project.slug}
                       locale={locale}
@@ -189,50 +404,58 @@ export function ProjectsShowcaseM4({
                       payloadHash={ver?.payloadHash}
                       featured={project.featured}
                     />
-                  ) : (
-                    <DualModeSpecimenPreview
-                      domainName={domainName}
-                      keyFragment={keyFragment}
-                      verifyCode={project.verifyCode}
-                      locale={locale}
-                    />
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 text-sm">
-                  <div className="space-y-1.5">
-                    <h4 className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
-                      {locale === "vi" ? "Bài toán đặt ra" : "Problem"}
-                    </h4>
-                    <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                      {locale === "vi" ? project.problemVi : project.problemEn}
-                    </p>
+                {/* Decluttered Tabbed Project Brief (Outcome open by default) */}
+                <div
+                  className="rounded-xl border p-4 space-y-2.5"
+                  style={{
+                    backgroundColor: "var(--bg-canvas)",
+                    borderColor: "var(--border-hairline)",
+                  }}
+                >
+                  <div className="flex flex-wrap items-center gap-1.5 border-b pb-2" style={{ borderColor: "var(--border-hairline)" }}>
+                    {detailTabs.map((t) => {
+                      const active = activeDetailTab === t.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() =>
+                            setDetailTabByProject((prev) => ({
+                              ...prev,
+                              [project.id]: t.id,
+                            }))
+                          }
+                          className="min-h-[30px] px-2.5 py-0.5 rounded-md text-xs font-semibold transition-colors"
+                          style={{
+                            backgroundColor: active ? "var(--bg-seal)" : "transparent",
+                            color: active ? "var(--accent-seal)" : "var(--ink-muted)",
+                          }}
+                        >
+                          {t.label}
+                        </button>
+                      );
+                    })}
                   </div>
-
-                  <div className="space-y-1.5">
-                    <h4 className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
-                      {locale === "vi" ? "Phần trực tiếp làm" : "Implementation"}
-                    </h4>
-                    <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
-                      {locale === "vi" ? project.roleVi : project.roleEn}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h4 className="label-eyebrow" style={{ color: "var(--ink-muted)" }}>
-                      {locale === "vi" ? "Kết quả chạy thực tế" : "Deployed Outcome"}
-                    </h4>
-                    <p className="leading-relaxed font-medium" style={{ color: "var(--ink-primary)" }}>
-                      {locale === "vi" ? project.resultVi : project.resultEn}
-                    </p>
-                  </div>
+                  <p
+                    className="tab-panel-enter text-sm leading-relaxed max-w-[74ch]"
+                    key={activeDetailTab}
+                    style={{
+                      color: activeDetailTab === "result" ? "var(--ink-primary)" : "var(--ink-secondary)",
+                    }}
+                  >
+                    {getDetailCopy(project, activeDetailTab)}
+                  </p>
                 </div>
 
+                {/* Footer: Tech Stack + Links + Verify/QR CTAs */}
                 <div
-                  className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-4 border-t"
+                  className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-3 border-t"
                   style={{ borderColor: "var(--border-hairline)" }}
                 >
-                  <div className="space-y-3 min-w-0">
+                  <div className="space-y-2.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {project.tools.map((tool) => (
                         <span
@@ -257,7 +480,7 @@ export function ProjectsShowcaseM4({
                           className="inline-flex items-center gap-1 font-semibold underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
                           style={{ color: "var(--ink-primary)" }}
                         >
-                          <span>{locale === "vi" ? "Mã nguồn GitHub" : "GitHub"}</span>
+                          <span>{isVi ? "Mã nguồn GitHub" : "GitHub"}</span>
                           <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
                         </a>
                       )}
@@ -269,7 +492,7 @@ export function ProjectsShowcaseM4({
                           className="inline-flex items-center gap-1 font-semibold underline decoration-[var(--border-control)] underline-offset-4 hover:decoration-[var(--accent-seal)]"
                           style={{ color: "var(--accent-seal)" }}
                         >
-                          <span>{locale === "vi" ? "Minh chứng trực tiếp" : "Live deployment"}</span>
+                          <span>{isVi ? "Minh chứng trực tiếp" : "Live deployment"}</span>
                           <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
                         </a>
                       )}
@@ -280,11 +503,7 @@ export function ProjectsShowcaseM4({
                           style={{ color: "var(--ink-primary)" }}
                         >
                           <DocumentIcon className="w-3.5 h-3.5 shrink-0 text-[var(--accent-seal)]" />
-                          <span>
-                            {locale === "vi"
-                              ? "Phân tích kỹ thuật (Case Study)"
-                              : "Technical Case Study"}
-                          </span>
+                          <span>{isVi ? "Case Study" : "Case Study"}</span>
                         </Link>
                       )}
                     </div>
@@ -305,7 +524,7 @@ export function ProjectsShowcaseM4({
                         className="btn-secondary text-xs"
                       >
                         <QrCodeIcon />
-                        <span>{locale === "vi" ? "Mã QR" : "QR"}</span>
+                        <span>{isVi ? "Mã QR" : "QR"}</span>
                       </button>
                       <Link
                         href={`/verify/${encodeURIComponent(project.verifyCode)}`}
@@ -316,9 +535,7 @@ export function ProjectsShowcaseM4({
                         }
                       >
                         <ShieldSealIcon />
-                        <span>
-                          {locale === "vi" ? "Kiểm tra & Tamper Sandbox" : "Verify & Sandbox"}
-                        </span>
+                        <span>{isVi ? "Kiểm tra & Tamper Sandbox" : "Verify & Sandbox"}</span>
                       </Link>
                     </div>
                   )}
@@ -334,13 +551,17 @@ export function ProjectsShowcaseM4({
                 const ver = project.verifyCode ? verificationMap.get(project.verifyCode) : undefined;
                 const ordinal = String(featuredProjects.length + idx + 1).padStart(2, "0");
                 const activeTab = mediaTabByProject[project.id] || "preview";
+                const activeDetailTab = detailTabByProject[project.id] || "result";
+                const isHighlighted = highlightedSlug === project.slug;
 
                 return (
                   <SpotlightCard
                     as="article"
                     key={project.id}
                     id={`project-${project.slug}`}
-                    className="group monograph-card p-6 flex flex-col justify-between gap-5"
+                    className={`scroll-mt-28 group monograph-card p-6 flex flex-col justify-between gap-5 ${
+                      isHighlighted ? "project-highlight-ring" : ""
+                    }`}
                   >
                     <div className="space-y-4">
                       <div className="flex items-start justify-between gap-3">
@@ -355,7 +576,7 @@ export function ProjectsShowcaseM4({
                             className="text-[17px] font-bold leading-snug tracking-tight"
                             style={{ color: "var(--ink-primary)" }}
                           >
-                            {locale === "vi" ? project.titleVi : project.titleEn}
+                            {isVi ? project.titleVi : project.titleEn}
                           </h3>
                         </div>
                         <VerificationBadge status={project.verifyStatus} locale={locale} />
@@ -365,7 +586,7 @@ export function ProjectsShowcaseM4({
                         <div
                           role="tablist"
                           aria-label={
-                            locale === "vi"
+                            isVi
                               ? "Chuyển đổi ảnh chụp và sơ đồ kiến trúc"
                               : "Switch between preview and architecture diagram"
                           }
@@ -377,10 +598,10 @@ export function ProjectsShowcaseM4({
                         >
                           {(
                             [
-                              { id: "preview", label: locale === "vi" ? "Ảnh sản phẩm" : "Product UI" },
+                              { id: "preview", label: isVi ? "Ảnh sản phẩm" : "Product UI" },
                               {
                                 id: "architecture",
-                                label: locale === "vi" ? "Sơ đồ kiến trúc" : "Architecture",
+                                label: isVi ? "Sơ đồ kiến trúc" : "Architecture",
                               },
                             ] as const
                           ).map((tab) => {
@@ -412,7 +633,7 @@ export function ProjectsShowcaseM4({
                         {activeTab === "preview" ? (
                           <ProjectPreviewImage
                             slug={project.slug}
-                            title={locale === "vi" ? project.titleVi : project.titleEn}
+                            title={isVi ? project.titleVi : project.titleEn}
                             locale={locale}
                           />
                         ) : (
@@ -428,24 +649,43 @@ export function ProjectsShowcaseM4({
                         )}
                       </div>
 
-                      <div className="space-y-2.5 text-sm leading-relaxed">
-                        <p style={{ color: "var(--ink-secondary)" }}>
-                          <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
-                            {locale === "vi" ? "Bài toán: " : "Context: "}
-                          </strong>
-                          {locale === "vi" ? project.problemVi : project.problemEn}
-                        </p>
-                        <p style={{ color: "var(--ink-secondary)" }}>
-                          <strong className="font-semibold" style={{ color: "var(--ink-primary)" }}>
-                            {locale === "vi" ? "Thực hiện: " : "Role: "}
-                          </strong>
-                          {locale === "vi" ? project.roleVi : project.roleEn}
-                        </p>
-                        <p style={{ color: "var(--ink-primary)" }}>
-                          <strong className="font-semibold">
-                            {locale === "vi" ? "Kết quả: " : "Outcome: "}
-                          </strong>
-                          {locale === "vi" ? project.resultVi : project.resultEn}
+                      {/* Concise Tabbed Copy */}
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-1 border-b pb-1.5" style={{ borderColor: "var(--border-hairline)" }}>
+                          {detailTabs.map((t) => {
+                            const active = activeDetailTab === t.id;
+                            return (
+                              <button
+                                key={t.id}
+                                type="button"
+                                onClick={() =>
+                                  setDetailTabByProject((prev) => ({
+                                    ...prev,
+                                    [project.id]: t.id,
+                                  }))
+                                }
+                                className="min-h-[28px] px-2.5 py-0.5 rounded-md text-[11.5px] font-semibold transition-colors"
+                                style={{
+                                  backgroundColor: active ? "var(--bg-seal)" : "transparent",
+                                  color: active ? "var(--accent-seal)" : "var(--ink-muted)",
+                                }}
+                              >
+                                {t.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <p
+                          key={activeDetailTab}
+                          className="tab-panel-enter text-sm leading-relaxed"
+                          style={{
+                            color:
+                              activeDetailTab === "result"
+                                ? "var(--ink-primary)"
+                                : "var(--ink-secondary)",
+                          }}
+                        >
+                          {getDetailCopy(project, activeDetailTab)}
                         </p>
                       </div>
                     </div>
@@ -488,12 +728,12 @@ export function ProjectsShowcaseM4({
                               className="inline-flex items-center text-[11px] font-medium"
                               style={{ color: "var(--ink-muted)" }}
                               title={
-                                locale === "vi"
+                                isVi
                                   ? "Mã nguồn được giữ riêng tư để bảo vệ quy tắc an toàn dữ liệu học sinh; vui lòng kiểm tra qua bản demo trực tiếp."
                                   : "Source code kept private to protect student privacy rules; inspect via the live demo."
                               }
                             >
-                              {locale === "vi" ? "Mã nguồn riêng tư" : "Private repo"}
+                              {isVi ? "Mã nguồn riêng tư" : "Private repo"}
                             </span>
                           )}
                           {project.evidenceUrl && (
@@ -504,7 +744,7 @@ export function ProjectsShowcaseM4({
                               className="inline-flex items-center gap-1 font-semibold hover:underline underline-offset-4"
                               style={{ color: "var(--accent-seal)" }}
                             >
-                              <span>{locale === "vi" ? "Xem trực tiếp" : "Live demo"}</span>
+                              <span>{isVi ? "Xem trực tiếp" : "Live demo"}</span>
                               <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
                             </a>
                           )}
@@ -532,7 +772,7 @@ export function ProjectsShowcaseM4({
                               className="btn-secondary text-xs px-3"
                             >
                               <ShieldSealIcon />
-                              <span>{locale === "vi" ? "Xác thực" : "Verify"}</span>
+                              <span>{isVi ? "Xác thực" : "Verify"}</span>
                             </Link>
                           </div>
                         )}

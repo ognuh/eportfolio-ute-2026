@@ -494,9 +494,29 @@ export function CompetencyMatrixM3({
                         ? "Ma trận truy vết bằng chứng (M4 Dự án / M5 Chứng chỉ / M6 Hoạt động)"
                         : "Evidence Traceability Matrix (M4 Projects / M5 Certs / M6 Activities)"}
                     </span>
-                    <span className="font-mono-tech text-[10px] font-semibold" style={{ color: "var(--accent-seal)" }}>
-                      {activeEvidence?.verifiedCount || 0}/{linkedVerifications.length} Ed25519
-                    </span>
+                    <div className="flex items-center gap-2.5">
+                      {linkedProjects.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            window.dispatchEvent(
+                              new CustomEvent("ep:m4-filter", {
+                                detail: { domainCode: selectedDomain },
+                              })
+                            );
+                          }}
+                          className="text-[11px] font-semibold hover:underline underline-offset-4"
+                          style={{ color: "var(--accent-seal)" }}
+                        >
+                          {locale === "vi"
+                            ? "Soi dự án miền này ->"
+                            : "Filter M4 projects ->"}
+                        </button>
+                      )}
+                      <span className="font-mono-tech text-[10px] font-semibold" style={{ color: "var(--accent-seal)" }}>
+                        {activeEvidence?.verifiedCount || 0}/{linkedVerifications.length} Ed25519
+                      </span>
+                    </div>
                   </div>
 
                   <div className="space-y-2 text-xs">
@@ -515,6 +535,15 @@ export function CompetencyMatrixM3({
                           </span>
                           <a
                             href={`#project-${p.slug}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              window.history.replaceState(null, "", `#project-${p.slug}`);
+                              window.dispatchEvent(
+                                new CustomEvent("ep:m4-filter", {
+                                  detail: { targetSlug: p.slug },
+                                })
+                              );
+                            }}
                             className="font-semibold hover:underline underline-offset-4 truncate"
                             style={{ color: "var(--ink-primary)" }}
                           >

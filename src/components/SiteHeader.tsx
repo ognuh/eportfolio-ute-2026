@@ -41,8 +41,13 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
         setPaletteOpen((prev) => !prev);
       }
     };
+    const onOpenPalette = () => setPaletteOpen(true);
     window.addEventListener("keydown", onGlobalKey);
-    return () => window.removeEventListener("keydown", onGlobalKey);
+    window.addEventListener("ep:open-palette", onOpenPalette);
+    return () => {
+      window.removeEventListener("keydown", onGlobalKey);
+      window.removeEventListener("ep:open-palette", onOpenPalette);
+    };
   }, []);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import { useAppContext } from "@/components/AppProviders";
 import type { Locale } from "@/types/portfolio";
 
@@ -8,30 +8,68 @@ interface DualModeSpecimenPreviewProps {
   domainName: string;
   keyFragment: string;
   verifyCode?: string | null;
+  payloadHash?: string | null;
   locale: Locale;
 }
 
+/**
+ * Interactive X-Ray Drag Split-Slider:
+ * Left side shows the Public Editorial Light Surface; right side reveals
+ * the underlying Dark Cryptographic W3C JSON-LD Proof layer.
+ * Supports mouse drag, touch drag (Pointer Capture), and keyboard range input.
+ */
 export function DualModeSpecimenPreview({
   domainName,
   keyFragment,
   verifyCode,
+  payloadHash,
   locale,
 }: DualModeSpecimenPreviewProps) {
   const { theme, toggleTheme } = useAppContext();
   const isVi = locale === "vi";
+  const [splitPercent, setSplitPercent] = useState(52);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const draggingRef = useRef(false);
 
-  const handleSelectMode = (target: "light" | "dark") => {
-    if (theme !== target) {
-      toggleTheme();
+  const updateFromClientX = (clientX: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const raw = ((clientX - rect.left) / rect.width) * 100;
+    const clamped = Math.max(8, Math.min(92, raw));
+    setSplitPercent(Math.round(clamped * 10) / 10);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    draggingRef.current = true;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    updateFromClientX(e.clientX);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current) return;
+    updateFromClientX(e.clientX);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      // Ignore if already released
     }
   };
+
+  const shortHash = payloadHash ? `${payloadHash.slice(0, 18)}...${payloadHash.slice(-6)}` : "sha256:verified";
 
   return (
     <div
       aria-label={
         isVi
-          ? "Bản xem trước hệ thống giao diện Sáng và Tối"
-          : "Dual-mode Light and Dark UI system preview"
+          ? "Thanh kéo X-Ray đối chiếu giao diện công khai và lớp bằng chứng mật mã"
+          : "X-Ray drag slider comparing public UI and cryptographic proof layer"
       }
       className="media-fade-enter rounded-xl border overflow-hidden"
       style={{
@@ -39,6 +77,7 @@ export function DualModeSpecimenPreview({
         borderColor: "var(--border-hairline)",
       }}
     >
+      {/* Top Toolbar */}
       <div
         className="px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2"
         style={{
@@ -48,170 +87,187 @@ export function DualModeSpecimenPreview({
       >
         <span className="text-xs font-semibold truncate" style={{ color: "var(--ink-primary)" }}>
           {isVi
-            ? "Giao diện Sáng / Tối (Nhấn để chuyển thử)"
-            : "Light & Dark Theme (Click to switch)"}
+            ? "X-Ray: Kéo thanh trượt soi Giao diện / Mật mã JSON-LD"
+            : "X-Ray: Drag slider to inspect UI / JSON-LD Proof"}
         </span>
-        <span className="font-mono-tech text-[10px] shrink-0" style={{ color: "var(--ink-muted)" }}>
-          WCAG AA
-        </span>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              if (theme !== "light") toggleTheme();
+            }}
+            aria-pressed={theme === "light"}
+            className="min-h-[26px] px-2 rounded-md font-mono-tech text-[10px] font-semibold border transition-colors"
+            style={{
+              backgroundColor: theme === "light" ? "var(--bg-seal)" : "transparent",
+              borderColor: theme === "light" ? "var(--accent-seal)" : "var(--border-hairline)",
+              color: theme === "light" ? "var(--accent-seal)" : "var(--ink-muted)",
+            }}
+          >
+            Light
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (theme !== "dark") toggleTheme();
+            }}
+            aria-pressed={theme === "dark"}
+            className="min-h-[26px] px-2 rounded-md font-mono-tech text-[10px] font-semibold border transition-colors"
+            style={{
+              backgroundColor: theme === "dark" ? "var(--bg-seal)" : "transparent",
+              borderColor: theme === "dark" ? "var(--accent-seal)" : "var(--border-hairline)",
+              color: theme === "dark" ? "var(--accent-seal)" : "var(--ink-muted)",
+            }}
+          >
+            Dark
+          </button>
+        </div>
       </div>
 
-      <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-        {/* Light Mode Specimen Card */}
-        <button
-          type="button"
-          onClick={() => handleSelectMode("light")}
-          aria-pressed={theme === "light"}
-          className="group/mode text-left rounded-xl border p-4 space-y-3 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--accent-seal)]"
+      {/* Interactive Split Stage */}
+      <div
+        ref={trackRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className="relative h-[228px] sm:h-[214px] w-full select-none cursor-ew-resize overflow-hidden touch-none"
+      >
+        {/* UNDERLAYER: Dark Cryptographic JSON-LD X-Ray */}
+        <div
+          className="absolute inset-0 p-4 sm:p-5 flex flex-col justify-between"
           style={{
-            backgroundColor: "#FCFCFB",
-            color: "#0E1116",
-            borderColor: theme === "light" ? "#0F4C81" : "#D6DCE5",
-            boxShadow:
-              theme === "light"
-                ? "0 0 0 1px #0F4C81, 0 10px 24px -16px rgba(15, 76, 129, 0.35)"
-                : "0 4px 12px -8px rgba(14, 17, 22, 0.14)",
+            background: "linear-gradient(145deg, #0b1120 0%, #0f172a 58%, #0d213d 100%)",
+            color: "#e2e8f0",
           }}
         >
-          <div className="flex items-center justify-between gap-2 pb-2 border-b" style={{ borderColor: "#E4E7EC" }}>
-            <div className="flex items-center gap-1.5">
-              <span
-                className="inline-block w-2 h-2 rounded-full"
-                style={{ backgroundColor: "#0F4C81" }}
-                aria-hidden="true"
-              />
-              <span className="font-mono-tech text-[10px] font-bold" style={{ color: "#0E1116" }}>
-                LIGHT // PAPER
-              </span>
-            </div>
-            <span
-              className="font-mono-tech text-[9.5px] px-1.5 py-0.5 rounded font-semibold"
-              style={{
-                backgroundColor: theme === "light" ? "#EDF4FC" : "#F4F5F7",
-                color: theme === "light" ? "#0F4C81" : "#555F6E",
-              }}
-            >
-              {theme === "light" ? (isVi ? "Đang bật" : "Active") : "#FCFCFB"}
+          <div className="flex items-center justify-between gap-2 text-[10.5px] font-mono-tech">
+            <span className="text-blue-300 font-semibold">X-RAY // W3C JSON-LD PROOF</span>
+            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
+              ED25519 VALID
             </span>
           </div>
 
-          <div className="space-y-1.5">
-            <p className="font-mono-tech text-[9.5px] font-semibold" style={{ color: "#0F4C81" }}>
-              {domainName}
-            </p>
-            <div className="grid grid-cols-2 gap-1.5">
-              <div
-                className="rounded border p-2 space-y-0.5"
-                style={{ backgroundColor: "#F4F5F7", borderColor: "#E4E7EC" }}
-              >
-                <span className="block font-mono-tech text-[9px]" style={{ color: "#555F6E" }}>
-                  DID:WEB
-                </span>
-                <span className="block font-mono-tech text-[10px] font-semibold truncate" style={{ color: "#0E1116" }}>
-                  {keyFragment}
-                </span>
-              </div>
-              <div
-                className="rounded border p-2 space-y-0.5"
-                style={{ backgroundColor: "#EDF4FC", borderColor: "#D6E4F5" }}
-              >
-                <span className="block font-mono-tech text-[9px]" style={{ color: "#0F4C81" }}>
-                  ED25519
-                </span>
-                <span className="block font-mono-tech text-[10px] font-semibold truncate" style={{ color: "#0F4C81" }}>
-                  {verifyCode || "VERIFIED"}
-                </span>
-              </div>
-            </div>
-          </div>
+          <pre className="font-mono-tech text-[10.5px] sm:text-[11px] leading-relaxed text-slate-200 overflow-hidden m-0 whitespace-pre-wrap break-all">
+{`{
+  "issuer": "did:web:${domainName}",
+  "keyId": "#${keyFragment}",
+  "verifyCode": "${verifyCode || "UTE-PRJ-2026-01"}",
+  "digestSha256": "${shortHash}",
+  "proofType": "Ed25519Signature2020"
+}`}
+          </pre>
 
-          <div className="flex items-center justify-between pt-1 text-[10px]">
-            <span className="font-mono-tech" style={{ color: "#555F6E" }}>
-              #0E1116 / #0F4C81
-            </span>
-            <span className="font-mono-tech font-semibold" style={{ color: "#0F4C81" }}>
-              AA 8.6:1
-            </span>
+          <div className="flex items-center justify-between text-[10px] font-mono-tech text-slate-400">
+            <span>DARK OBSIDIAN / AA 7.6:1</span>
+            <span className="text-blue-300">/.well-known/did.json</span>
           </div>
-        </button>
+        </div>
 
-        {/* Dark Mode Specimen Card */}
-        <button
-          type="button"
-          onClick={() => handleSelectMode("dark")}
-          aria-pressed={theme === "dark"}
-          className="group/mode text-left rounded-xl border p-4 space-y-3 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--accent-seal)]"
+        {/* OVERLAYER: Light Public Editorial UI (clipped by splitPercent) */}
+        <div
+          className="absolute inset-0 p-4 sm:p-5 flex flex-col justify-between"
           style={{
-            backgroundColor: "#0E0E10",
-            color: "#F4F4F6",
-            borderColor: theme === "dark" ? "#60A5FA" : "#25252C",
-            boxShadow:
-              theme === "dark"
-                ? "0 0 0 1px #60A5FA, 0 12px 28px -16px rgba(96, 165, 250, 0.35)"
-                : "0 8px 20px -12px rgba(0, 0, 0, 0.45)",
+            clipPath: `inset(0 ${100 - splitPercent}% 0 0)`,
+            backgroundColor: "#fcfcfb",
+            color: "#0e1116",
           }}
         >
-          <div className="flex items-center justify-between gap-2 pb-2 border-b" style={{ borderColor: "#25252C" }}>
-            <div className="flex items-center gap-1.5">
-              <span
-                className="inline-block w-2 h-2 rounded-full"
-                style={{ backgroundColor: "#60A5FA" }}
-                aria-hidden="true"
-              />
-              <span className="font-mono-tech text-[10px] font-bold" style={{ color: "#F4F4F6" }}>
-                DARK // OBSIDIAN
-              </span>
-            </div>
+          <div className="flex items-center justify-between gap-2 text-[10.5px] font-mono-tech">
+            <span className="font-bold" style={{ color: "#0f4c81" }}>
+              PUBLIC UI // PAPER LIGHT
+            </span>
             <span
-              className="font-mono-tech text-[9.5px] px-1.5 py-0.5 rounded font-semibold"
-              style={{
-                backgroundColor: theme === "dark" ? "#15223B" : "#16161A",
-                color: theme === "dark" ? "#60A5FA" : "#8E95A2",
-              }}
+              className="px-2 py-0.5 rounded font-semibold"
+              style={{ backgroundColor: "#edf4fc", color: "#0f4c81" }}
             >
-              {theme === "dark" ? (isVi ? "Đang bật" : "Active") : "#0E0E10"}
+              {verifyCode || "VERIFIED"}
             </span>
           </div>
 
-          <div className="space-y-1.5">
-            <p className="font-mono-tech text-[9.5px] font-semibold" style={{ color: "#60A5FA" }}>
-              {domainName}
+          <div className="space-y-2.5 max-w-[76%]">
+            <p className="text-sm sm:text-base font-bold leading-snug" style={{ color: "#0e1116" }}>
+              Phạm Nguyễn Hưng / {domainName}
             </p>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2">
               <div
-                className="rounded border p-2 space-y-0.5"
-                style={{ backgroundColor: "#16161A", borderColor: "#25252C" }}
+                className="rounded-lg border px-2.5 py-2"
+                style={{ backgroundColor: "#f4f5f7", borderColor: "#e4e7ec" }}
               >
-                <span className="block font-mono-tech text-[9px]" style={{ color: "#8E95A2" }}>
-                  DID:WEB
+                <span className="block font-mono-tech text-[9.5px]" style={{ color: "#555f6e" }}>
+                  IDENTITY
                 </span>
-                <span className="block font-mono-tech text-[10px] font-semibold truncate" style={{ color: "#F4F4F6" }}>
-                  {keyFragment}
+                <span className="block font-mono-tech text-[11px] font-semibold" style={{ color: "#0e1116" }}>
+                  eKYC .id.vn
                 </span>
               </div>
               <div
-                className="rounded border p-2 space-y-0.5"
-                style={{ backgroundColor: "#15223B", borderColor: "#1E3A5F" }}
+                className="rounded-lg border px-2.5 py-2"
+                style={{ backgroundColor: "#edf4fc", borderColor: "#d6e4f5" }}
               >
-                <span className="block font-mono-tech text-[9px]" style={{ color: "#93C5FD" }}>
-                  ED25519
+                <span className="block font-mono-tech text-[9.5px]" style={{ color: "#0f4c81" }}>
+                  CRYPTO
                 </span>
-                <span className="block font-mono-tech text-[10px] font-semibold truncate" style={{ color: "#60A5FA" }}>
-                  {verifyCode || "VERIFIED"}
+                <span className="block font-mono-tech text-[11px] font-semibold" style={{ color: "#0f4c81" }}>
+                  SHA-256 + Ed25519
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-1 text-[10px]">
-            <span className="font-mono-tech" style={{ color: "#8E95A2" }}>
-              #F4F4F6 / #60A5FA
-            </span>
-            <span className="font-mono-tech font-semibold" style={{ color: "#60A5FA" }}>
-              AA 7.6:1
-            </span>
+          <div className="flex items-center justify-between text-[10px] font-mono-tech" style={{ color: "#555f6e" }}>
+            <span>LIGHT PAPER / AA 8.6:1</span>
+            <span style={{ color: "#0f4c81" }}>WCAG Verified</span>
           </div>
-        </button>
+        </div>
+
+        {/* Draggable Divider Line & Handle */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 bottom-0 w-[2px] pointer-events-none z-10"
+          style={{
+            left: `${splitPercent}%`,
+            backgroundColor: "var(--accent-seal)",
+            boxShadow: "0 0 12px rgba(15, 76, 129, 0.5)",
+          }}
+        >
+          <div
+            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 flex items-center justify-center font-mono-tech text-[11px] font-bold shadow-md"
+            style={{
+              backgroundColor: "var(--bg-canvas)",
+              borderColor: "var(--accent-seal)",
+              color: "var(--accent-seal)",
+            }}
+          >
+            ↔
+          </div>
+        </div>
+      </div>
+
+      {/* Accessible Keyboard Range Control */}
+      <div
+        className="px-4 py-2 border-t flex items-center justify-between gap-3 text-[10.5px] font-mono-tech"
+        style={{
+          backgroundColor: "var(--bg-surface)",
+          borderColor: "var(--border-hairline)",
+          color: "var(--ink-muted)",
+        }}
+      >
+        <span>{isVi ? "Giao diện công khai" : "Public UI"}</span>
+        <input
+          type="range"
+          min={8}
+          max={92}
+          value={Math.round(splitPercent)}
+          onChange={(e) => setSplitPercent(Number(e.target.value))}
+          aria-label={
+            isVi
+              ? "Tỷ lệ thanh kéo X-Ray giữa giao diện và mật mã JSON-LD"
+              : "X-Ray split ratio between UI and JSON-LD proof"
+          }
+          className="w-36 sm:w-48 accent-[var(--accent-seal)] cursor-pointer"
+        />
+        <span>JSON-LD ({Math.round(100 - splitPercent)}%)</span>
       </div>
     </div>
   );

@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CloseMarkIcon } from "@/components/Icons";
+import { useAppContext } from "@/components/AppProviders";
 import type { Locale } from "@/types/portfolio";
 
 interface CommandPaletteProps {
@@ -27,6 +28,7 @@ export function CommandPalette({
   locale,
 }: CommandPaletteProps) {
   const router = useRouter();
+  const { toggleTheme, toggleLocale } = useAppContext();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedMsg, setCopiedMsg] = useState("");
@@ -71,8 +73,55 @@ export function CommandPalette({
         setCopiedMsg(text);
       }
     };
+    const firePass = (action: "flip" | "tamper") => {
+      onClose();
+      if (window.location.pathname !== "/") {
+        router.push("/");
+        window.setTimeout(() => {
+          window.dispatchEvent(new CustomEvent("ep:pass-action", { detail: { action } }));
+        }, 280);
+      } else {
+        window.dispatchEvent(new CustomEvent("ep:pass-action", { detail: { action } }));
+      }
+    };
 
     return [
+      {
+        id: "flip-3d-pass",
+        group: isEn ? "Interactive" : "Tương tác sống",
+        label: isEn ? "Flip 3D Identity Pass (180 deg)" : "Lật thẻ định danh 3D (180 độ)",
+        hint: "M1",
+        run: () => firePass("flip"),
+      },
+      {
+        id: "tamper-3d-pass",
+        group: isEn ? "Interactive" : "Tương tác sống",
+        label: isEn
+          ? "Toggle live SHA-256 Avalanche tamper test on 3D pass"
+          : "Chạy thử giả mạo SHA-256 Avalanche trên thẻ 3D",
+        hint: "WebCrypto",
+        run: () => firePass("tamper"),
+      },
+      {
+        id: "toggle-theme",
+        group: isEn ? "Interactive" : "Tương tác sống",
+        label: isEn ? "Toggle Light / Dark theme" : "Đổi giao diện Sáng / Tối",
+        hint: "Theme",
+        run: () => {
+          toggleTheme();
+          onClose();
+        },
+      },
+      {
+        id: "toggle-locale",
+        group: isEn ? "Interactive" : "Tương tác sống",
+        label: isEn ? "Switch language (VI / EN)" : "Đổi ngôn ngữ (Việt / Anh)",
+        hint: "VI / EN",
+        run: () => {
+          toggleLocale();
+          onClose();
+        },
+      },
       {
         id: "m1",
         group: isEn ? "Sections" : "Mục hồ sơ",
@@ -171,7 +220,7 @@ export function CommandPalette({
         run: () => copy(`did:web:${domainName}`, "Đã sao chép DID"),
       },
     ];
-  }, [domainName, isEn, onClose, router]);
+  }, [domainName, isEn, onClose, router, toggleLocale, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

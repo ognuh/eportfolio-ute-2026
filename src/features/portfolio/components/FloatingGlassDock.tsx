@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import type { Locale } from "@/types/portfolio";
 import { DocumentIcon, ShieldSealIcon } from "@/components/Icons";
-import type { QuickNavItem } from "./MobileSectionBar";
+import type { QuickNavItem } from "../types";
 
 interface FloatingGlassDockProps {
   items: QuickNavItem[];
@@ -25,6 +25,11 @@ export function FloatingGlassDock({
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const pointerXRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+  const [capsule, setCapsule] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
 
   useEffect(() => {
     setMounted(true);
@@ -34,6 +39,23 @@ export function FloatingGlassDock({
       }
     };
   }, []);
+
+  // Measure sliding active capsule position cleanly whenever activeSection or viewport changes
+  useEffect(() => {
+    if (!mounted) return;
+    const syncCapsule = () => {
+      const el = itemRefs.current[activeSection];
+      if (!el) return;
+      setCapsule({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        ready: true,
+      });
+    };
+    syncCapsule();
+    window.addEventListener("resize", syncCapsule);
+    return () => window.removeEventListener("resize", syncCapsule);
+  }, [activeSection, mounted, items]);
 
   // Auto-center active section pill on narrow/mobile screens
   useEffect(() => {
@@ -62,7 +84,6 @@ export function FloatingGlassDock({
       return;
     }
 
-    // Use transform-invariant offsetLeft/offsetWidth to eliminate layout thrashing & jitter
     const dockRect = dock.getBoundingClientRect();
     const localX = pointerX - dockRect.left + dock.scrollLeft;
 
@@ -101,6 +122,10 @@ export function FloatingGlassDock({
     }
   };
 
+  const openCommandPalette = () => {
+    window.dispatchEvent(new CustomEvent("ep:open-palette"));
+  };
+
   const isEn = locale === "en";
 
   const dockMarkup = (
@@ -114,6 +139,18 @@ export function FloatingGlassDock({
         onPointerLeave={handleDockPointerLeave}
         className="floating-glass-dock no-scrollbar"
       >
+        {/* Sliding Active Capsule */}
+        {capsule.ready && (
+          <span
+            aria-hidden="true"
+            className="dock-active-capsule"
+            style={{
+              width: `${capsule.width}px`,
+              transform: `translate3d(${capsule.left}px, 0, 0)`,
+            }}
+          />
+        )}
+
         {items.map((item) => {
           const isActive = activeSection === item.id;
           return (
@@ -131,7 +168,7 @@ export function FloatingGlassDock({
               <span className="dock-item-tooltip" aria-hidden="true">
                 {item.code} / {item.label}
               </span>
-              <span className="font-mono-tech text-xs font-bold tracking-tight">
+              <span className="font-mono-tech text-[11.5px] sm:text-xs font-bold tracking-tight">
                 {item.code}
               </span>
             </a>
@@ -140,9 +177,24 @@ export function FloatingGlassDock({
 
         <span
           aria-hidden="true"
-          className="dock-desktop-only w-px h-6 mx-1 shrink-0"
+          className="w-px h-5 mx-0.5 sm:mx-1 shrink-0"
           style={{ backgroundColor: "var(--border-hairline)" }}
         />
+
+        {/* Quick Command Palette button (available on both Mobile & Desktop!) */}
+        <button
+          type="button"
+          onClick={openCommandPalette}
+          data-dock-magnify
+          aria-label={isEn ? "Open quick command palette" : "Mở bảng lệnh nhanh"}
+          className="dock-item-btn"
+          style={{ color: "var(--ink-primary)" }}
+        >
+          <span className="dock-item-tooltip" aria-hidden="true">
+            {isEn ? "Commands (Ctrl+K)" : "Lệnh nhanh (Ctrl+K)"}
+          </span>
+          <span className="font-mono-tech text-[11px] font-bold">⌘K</span>
+        </button>
 
         <Link
           href="/cv"
@@ -173,7 +225,6 @@ export function FloatingGlassDock({
     </nav>
   );
 
-  // Portal to document.body so position: fixed is always viewport-anchored regardless of route animations
   if (mounted && typeof document !== "undefined") {
     return createPortal(dockMarkup, document.body);
   }

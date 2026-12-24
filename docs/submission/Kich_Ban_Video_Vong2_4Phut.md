@@ -12,19 +12,19 @@
 
 ## Timeline Thuyết minh & Phân công 2 Thành viên
 
-### [00:00 - 00:40] Giới thiệu Nhóm UTE-26T3 & Định danh số `.id.vn` *(Hưng + Kiên cùng chào, Hưng trình bày chính)*
-- **Màn hình:** Đứng tại trang chủ `https://phamhung08.id.vn` (`M1`). Chỉ chuột vào URL HTTPS, ảnh chân dung, dòng thông tin Nhóm `UTE-26T3`, `did:web:phamhung08.id.vn`, `CV Số VNNIC`.
+### [00:00 - 00:40] Giới thiệu Nhóm UTE-26T3 & Thẻ định danh 3D `.id.vn` *(Hưng + Kiên cùng chào, Hưng trình bày chính)*
+- **Màn hình:** Đứng tại trang chủ `https://phamhung08.id.vn` (`M1`). Rê chuột nghiêng **Thẻ định danh 3D `.id.vn`**, nhấn **lật 180°** sang mặt sau `W3C DID / TRUST` và bấm **`Thử sửa 1 ký tự`** để giám khảo thấy ngay hiệu ứng tuyết lở bit SHA-256 thật (`TAMPER DETECTED`). Chỉ nhẹ vào Floating Glass Dock đáy màn hình.
 - **Lời thoại gợi ý:**
   > **Hưng:** "Em chào quý thầy cô Ban Giám khảo. Chúng em là nhóm **UTE-26T3**, sinh viên lớp 26T3, Khoa Công nghệ số, Trường ĐH Sư phạm Kỹ thuật Đà Nẵng, dự thi Bảng A theo hình thức nhóm 2 thành viên. Em là Phạm Nguyễn Hưng..."
-  > **Kiên:** "...còn em là Phạm Trường Kiên. Nhóm chúng em lựa chọn hiển thị 1 hồ sơ cá nhân đại diện trên tên miền quốc gia chính chủ `https://phamhung08.id.vn` theo đúng thể lệ Mục 3, kết hợp chuẩn W3C `did:web` và chữ ký số `Ed25519` để mọi minh chứng đều kiểm chứng được độ nguyên vẹn."
+  > **Kiên:** "...còn em là Phạm Trường Kiên. Nhóm lựa chọn hiển thị 1 hồ sơ cá nhân đại diện trên tên miền quốc gia chính chủ `https://phamhung08.id.vn` theo đúng thể lệ Mục 3, gắn thẻ định danh 3D kết hợp chuẩn W3C `did:web` và chữ ký số `Ed25519` — ngay mặt sau thẻ có thể thử sửa 1 ký tự để kiểm chứng trực tiếp bằng SHA-256 WebCrypto."
 
-### [00:40 - 01:45] Trải nghiệm M1 đến M7, Radar M3, Dự án thật M4 & Xuất CV PDF *(Kiên trình bày chính)*
-- **Màn hình:** Cuộn mượt qua `M2 -> M3 -> M4 -> M5 -> M6 -> M7`.
-  - Tại `M3`: bấm chuyển giữa các miền (`Dữ liệu 4/8`, `An toàn 6/8`, `Ứng dụng AI 5/8`) cho thấy Radar cập nhật đồng bộ.
-  - Tại `M4`: dừng 5 giây ở dự án `#01`, `#02` (Tư vấn tâm lý), `#03` (VisionArcade) với ảnh chụp giao diện thực tế và sơ đồ kiến trúc.
-  - Bấm chuyển **Dark Mode**, sang **`/cv`** chọn mẫu in A4, rồi ghé qua **`/blueprint`** chỉ bố cục nhóm & nút in Phác thảo Vòng 1.
+### [00:40 - 01:45] Trải nghiệm M1 đến M7, Radar M3 liên thông M4, X-Ray Slider & Xuất CV PDF *(Kiên trình bày chính)*
+- **Màn hình:** Dùng **Floating Glass Dock** nhảy qua `M2 -> M3 -> M4 -> M5 -> M6 -> M7`.
+  - Tại `M3`: bấm đỉnh `An toàn (6/8)` rồi bấm **"Soi dự án miền này ->"** để thanh lọc ở `M4` tự trượt mượt đúng miền.
+  - Tại `M4`: kéo thanh trượt **X-Ray: UI / JSON-LD** ở dự án `#01`, bấm chuyển tab `Kết quả / Bài toán / Thực hiện` và lướt nhanh dự án `#02`, `#03`.
+  - Bấm `⌘K` trên Dock (hoặc `Ctrl+K`) để đổi nhanh **Dark Mode**, sang **`/cv`** chọn mẫu in A4, rồi ghé qua **`/blueprint`** chỉ bố cục nhóm & nút in Phác thảo Vòng 1.
 - **Lời thoại gợi ý (Kiên):**
-  > "Cấu trúc trang chính bám sát thứ tự M1 đến M7. Ở mục M3, nhóm đánh giá trung thực theo Khung năng lực số Thông tư 02/2025 thang 8 bậc và liên kết trực tiếp tới từng dự án ở M4. Phần M4 gồm 3 dự án thật kèm ảnh giao diện thực tế, sơ đồ luồng hệ thống, mã QR và mã xác thực. Trong quá trình kiểm thử, em phụ trách rà soát responsive trên điện thoại không tràn ngang, độ tương phản Light/Dark đạt chuẩn WCAG AA, song ngữ Việt Anh, phím tắt `Ctrl+K` và 3 mẫu xuất CV giấy A4."
+  > "Cấu trúc trang chính bám sát thứ tự M1 đến M7 qua thanh Floating Glass Dock. Ở mục M3, nhóm đánh giá trung thực theo Khung năng lực số Thông tư 02/2025 thang 8 bậc và liên thông trực tiếp xuống bộ lọc dự án M4. Phần M4 gồm 3 dự án thật có thanh kéo X-Ray đối chiếu giao diện với lớp bằng chứng JSON-LD, sơ đồ kiến trúc, mã QR và mã xác thực. Em phụ trách rà soát responsive trên điện thoại không tràn ngang, độ tương phản Light/Dark đạt chuẩn WCAG AA, song ngữ Việt Anh, bảng lệnh `Ctrl+K` và 3 mẫu xuất CV giấy A4."
 
 ### [01:45 - 02:35] Demo Quản trị `ADMIN` lưu thật vào Neon PostgreSQL *(Hưng trình bày)*
 - **Màn hình:** Chuyển sang `/login`, đăng nhập tài khoản `ADMIN` -> vào `/admin`.

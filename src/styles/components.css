@@ -261,7 +261,7 @@
 .pass-3d-flipper {
   position: relative;
   width: 100%;
-  min-height: 368px;
+  min-height: 396px;
   transform-style: preserve-3d;
   transition: transform 740ms var(--ease-out-expo);
 }
@@ -282,7 +282,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.4rem;
+  padding: 1.3rem;
 }
 
 .pass-3d-front {
@@ -346,6 +346,57 @@
   border-color: rgba(147, 197, 253, 0.28);
 }
 
+/* Avalanche hex nibble wave animation on 3D Pass back face */
+@keyframes avalancheFlip {
+  0% {
+    transform: translateY(-2px) scale(0.92);
+    background-color: rgba(248, 113, 113, 0.55);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    background-color: rgba(239, 68, 68, 0.24);
+  }
+}
+
+.avalanche-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.45;
+  color: #86efac;
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.avalanche-cell.is-changed {
+  color: #fecaca;
+  background-color: rgba(239, 68, 68, 0.24);
+  border-color: rgba(248, 113, 113, 0.5);
+  animation: avalancheFlip 260ms var(--ease-out-expo) both;
+}
+
+/* Highlight pulse when jumping from M3 Radar to an M4 project */
+@keyframes projectTargetFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(15, 76, 129, 0.45);
+    border-color: var(--accent-seal);
+  }
+  65% {
+    box-shadow: 0 0 0 6px rgba(15, 76, 129, 0);
+    border-color: var(--accent-seal);
+  }
+  100% {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.project-highlight-ring {
+  animation: projectTargetFlash 1.2s var(--ease-out-expo) both;
+}
+
 /* Jitter-free magnetic wrapper (stationary outer hit-area, rAF-driven inner) */
 .magnetic-outer {
   display: inline-flex;
@@ -375,7 +426,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 3px;
+  gap: 2px;
   padding: 5px 6px;
   border-radius: 18px;
   background: var(--dock-bg);
@@ -386,15 +437,36 @@
   overflow-x: auto;
 }
 
+.dock-active-capsule {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 12px;
+  background: var(--bg-seal);
+  border: 1px solid rgba(15, 76, 129, 0.2);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 280ms var(--ease-out-expo),
+    width 280ms var(--ease-out-expo),
+    opacity 180ms ease;
+}
+
+[data-theme="dark"] .dock-active-capsule {
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
 .dock-item-btn {
   position: relative;
+  z-index: 1;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 39px;
+  min-width: 36px;
   height: 40px;
-  padding: 0 7px;
+  padding: 0 6px;
   border-radius: 12px;
   color: var(--ink-secondary);
   background: transparent;
@@ -414,12 +486,16 @@
 
 @media (min-width: 640px) {
   .floating-glass-dock {
-    gap: 4px;
+    gap: 3px;
     padding: 6px 8px;
     overflow: visible;
   }
+  .dock-active-capsule {
+    top: 6px;
+    bottom: 6px;
+  }
   .dock-item-btn {
-    min-width: 44px;
+    min-width: 42px;
     height: 42px;
     padding: 0 10px;
   }
@@ -430,17 +506,10 @@
 
 .dock-item-btn:hover {
   color: var(--ink-primary);
-  background: var(--bg-subtle);
 }
 
 .dock-item-btn.is-active {
   color: var(--accent-seal);
-  background: var(--bg-seal);
-  border-color: rgba(15, 76, 129, 0.16);
-}
-
-[data-theme="dark"] .dock-item-btn.is-active {
-  border-color: rgba(96, 165, 250, 0.25);
 }
 
 .dock-item-btn.is-active::after {
@@ -484,8 +553,12 @@
 @media (prefers-reduced-motion: reduce) {
   .pass-3d-flipper,
   .magnetic-inner,
-  .dock-item-btn {
+  .dock-item-btn,
+  .dock-active-capsule,
+  .avalanche-cell.is-changed,
+  .project-highlight-ring {
     transition: none !important;
+    animation: none !important;
   }
   .pass-3d-tilt,
   .magnetic-inner {
