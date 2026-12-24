@@ -346,11 +346,16 @@
   border-color: rgba(147, 197, 253, 0.28);
 }
 
-/* Magnetic wrapper */
-.magnetic-wrap {
+/* Jitter-free magnetic wrapper (stationary outer hit-area, rAF-driven inner) */
+.magnetic-outer {
+  display: inline-flex;
+  padding: 2px;
+  margin: -2px;
+}
+
+.magnetic-inner {
   display: inline-flex;
   will-change: transform;
-  transition: transform 220ms var(--ease-out-expo);
 }
 
 /* ============================================================
@@ -366,6 +371,7 @@
 }
 
 .floating-glass-dock {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -373,8 +379,8 @@
   padding: 5px 6px;
   border-radius: 18px;
   background: var(--dock-bg);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(155%);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
   border: 1px solid var(--dock-border);
   box-shadow: var(--dock-shadow);
   overflow-x: auto;
@@ -396,10 +402,10 @@
   transform-origin: center bottom;
   flex-shrink: 0;
   transition:
-    transform 180ms var(--ease-out-expo),
-    background-color 160ms var(--ease-out-expo),
-    color 160ms var(--ease-out-expo),
-    border-color 160ms var(--ease-out-expo);
+    transform 150ms var(--ease-out-expo),
+    background-color 150ms var(--ease-out-expo),
+    color 150ms var(--ease-out-expo),
+    border-color 150ms var(--ease-out-expo);
 }
 
 .dock-desktop-only {
@@ -410,6 +416,7 @@
   .floating-glass-dock {
     gap: 4px;
     padding: 6px 8px;
+    overflow: visible;
   }
   .dock-item-btn {
     min-width: 44px;
@@ -476,11 +483,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pass-3d-flipper,
-  .magnetic-wrap,
+  .magnetic-inner,
   .dock-item-btn {
     transition: none !important;
   }
-  .pass-3d-tilt {
+  .pass-3d-tilt,
+  .magnetic-inner {
     transform: none !important;
   }
 }

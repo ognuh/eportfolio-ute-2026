@@ -23,9 +23,16 @@ export function FloatingGlassDock({
   const [mounted, setMounted] = useState(false);
   const dockRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const pointerXRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
     setMounted(true);
+    return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+    };
   }, []);
 
   // Auto-center active section pill on narrow/mobile screens
@@ -41,35 +48,57 @@ export function FloatingGlassDock({
     });
   }, [activeSection, mounted]);
 
+  const applyDockMagnification = () => {
+    rafRef.current = null;
+    const dock = dockRef.current;
+    if (!dock) return;
+    const buttons = dock.querySelectorAll<HTMLElement>("[data-dock-magnify]");
+    const pointerX = pointerXRef.current;
+
+    if (pointerX === null) {
+      buttons.forEach((btn) => {
+        btn.style.transform = "";
+      });
+      return;
+    }
+
+    // Use transform-invariant offsetLeft/offsetWidth to eliminate layout thrashing & jitter
+    const dockRect = dock.getBoundingClientRect();
+    const localX = pointerX - dockRect.left + dock.scrollLeft;
+
+    buttons.forEach((btn) => {
+      const centerX = btn.offsetLeft + btn.offsetWidth / 2;
+      const distance = Math.abs(localX - centerX);
+      const proximity = Math.max(0, 1 - distance / 96);
+      const scale = 1 + proximity * 0.12;
+      const lift = proximity * -2.5;
+      btn.style.transform =
+        proximity > 0.01
+          ? `translate3d(0, ${lift.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`
+          : "";
+    });
+  };
+
   const handleDockPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
     if (
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      (window.innerWidth < 640 ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     ) {
       return;
     }
-    const dock = dockRef.current;
-    if (!dock) return;
-    const buttons = dock.querySelectorAll<HTMLElement>("[data-dock-magnify]");
-    buttons.forEach((btn) => {
-      const rect = btn.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const distance = Math.abs(e.clientX - centerX);
-      const proximity = Math.max(0, 1 - distance / 110);
-      const scale = 1 + proximity * 0.2;
-      const lift = proximity * -4.5;
-      btn.style.transform = `translate3d(0, ${lift.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-    });
+    pointerXRef.current = e.clientX;
+    if (rafRef.current === null) {
+      rafRef.current = window.requestAnimationFrame(applyDockMagnification);
+    }
   };
 
   const handleDockPointerLeave = () => {
-    const dock = dockRef.current;
-    if (!dock) return;
-    const buttons = dock.querySelectorAll<HTMLElement>("[data-dock-magnify]");
-    buttons.forEach((btn) => {
-      btn.style.transform = "";
-    });
+    pointerXRef.current = null;
+    if (rafRef.current === null) {
+      rafRef.current = window.requestAnimationFrame(applyDockMagnification);
+    }
   };
 
   const isEn = locale === "en";
