@@ -124,7 +124,7 @@ export function VerifyDetailWorkspace({
 
       {/* Primary Integrity Verdict */}
       <section
-        className="dossier-panel archival-frame blueprint-canvas overflow-hidden"
+        className="dossier-panel overflow-hidden"
         style={{
           borderColor:
             integrityState === "TAMPERED"
@@ -134,23 +134,11 @@ export function VerifyDetailWorkspace({
                 : "var(--border-subtle)",
         }}
       >
-        <div className="archival-bar">
-          <div className="flex items-center gap-2">
-            <span className="archival-dot" aria-hidden="true" />
-            <span className="label-eyebrow text-[10px]" style={{ color: "var(--ink-secondary)" }}>
-              Biên bản đối chiếu toàn vẹn mật mã
-            </span>
-          </div>
-          <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
-            {verification.verifyCode} / STATE: {integrityState}
-          </span>
-        </div>
-
-        <div className="p-6 space-y-5">
+        <div className="p-6 sm:p-7 space-y-5">
           {integrityState === "TAMPERED" && (
             <div
               role="alert"
-              className="p-4 rounded-lg border text-xs sm:text-sm font-semibold"
+              className="p-4 rounded-xl border text-xs sm:text-sm font-semibold"
               style={{
                 backgroundColor: "var(--bg-alert)",
                 borderColor: "var(--alert-crimson)",
@@ -175,94 +163,94 @@ export function VerifyDetailWorkspace({
                   : integrityState === "PENDING"
                     ? "Minh chứng đang chờ Người xác thực (Verifier) kiểm tra và ký xác nhận."
                     : "Minh chứng chưa được ký xác thực hoặc đã bị từ chối."}
-            </p>
-          </div>
-          {qrUrl && (
-            /* eslint-disable-next-line @next/next/no-img-element -- Local QR data URL for print/modal */
-            <img
-              src={qrUrl}
-              alt={`Mã QR xác thực ${verification.verifyCode}`}
-              width={132}
-              height={132}
-              className="rounded border bg-white p-1.5 shrink-0"
-              style={{ borderColor: "var(--border-subtle)" }}
-            />
-          )}
-        </div>
-
-        {/* Cryptographic Verification Matrix */}
-        <dl
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t text-xs"
-          style={{ borderColor: "var(--border-subtle)" }}
-        >
-          <div
-            className="p-3.5 rounded-lg border space-y-1.5"
-            style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
-          >
-            <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
-              1. Đối chiếu SHA-256 (Đã ký vs Hiện tại)
-            </dt>
-            <dd
-              className="font-semibold"
-              style={{ color: hashMatches ? "var(--accent-seal)" : "var(--alert-crimson)" }}
-            >
-              {hashMatches ? "KHỚP (Nguyên vẹn)" : "KHÔNG KHỚP (Đã thay đổi)"}
-            </dd>
-            <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
-                Đã ký:
-              </span>{" "}
-              <span className="font-mono-tech">{verification.payloadHash}</span>
-            </dd>
-            <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
-                Hiện tại:
-              </span>{" "}
-              <span className="font-mono-tech">{recomputedHash}</span>
-            </dd>
-          </div>
-
-          <div
-            className="p-3.5 rounded-lg border space-y-1.5"
-            style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
-          >
-            <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
-              2. Xác minh chữ ký số Ed25519
-            </dt>
-            <dd
-              className="font-semibold"
-              style={{ color: signatureValid ? "var(--accent-seal)" : "var(--ink-muted)" }}
-            >
-              {signatureValid ? "HỢP LỆ (Ed25519 Verified)" : "Chưa có chữ ký hợp lệ"}
-            </dd>
-            <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
-                Người ký:
-              </span>{" "}
-              {verification.verifierName || "Chưa ký"}
-            </dd>
-            <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-              <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
-                Thời điểm:
-              </span>{" "}
-              {verification.verifiedAt ? (
-                <span className="font-mono-tech">{verification.verifiedAt}</span>
-              ) : (
-                "Chưa có"
-              )}
-            </dd>
-            {verification.publicKeyId && (
-              <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--accent-seal)" }}>
-                <span className="font-semibold">Khóa:</span>{" "}
-                <span className="font-mono-tech">{verification.publicKeyId}</span>
-              </dd>
+              </p>
+            </div>
+            {qrUrl && (
+              /* eslint-disable-next-line @next/next/no-img-element -- Local QR data URL for print/modal */
+              <img
+                src={qrUrl}
+                alt={`Mã QR xác thực ${verification.verifyCode}`}
+                width={132}
+                height={132}
+                className="rounded-xl border bg-white p-1.5 shrink-0"
+                style={{ borderColor: "var(--border-subtle)" }}
+              />
             )}
           </div>
-        </dl>
+
+          {/* Cryptographic Verification Matrix */}
+          <dl
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t text-xs"
+            style={{ borderColor: "var(--border-subtle)" }}
+          >
+            <div
+              className="p-4 rounded-xl border space-y-1.5"
+              style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
+            >
+              <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                1. Đối chiếu SHA-256 (Đã ký vs Hiện tại)
+              </dt>
+              <dd
+                className="font-semibold"
+                style={{ color: hashMatches ? "var(--accent-seal)" : "var(--alert-crimson)" }}
+              >
+                {hashMatches ? "KHỚP (Nguyên vẹn)" : "KHÔNG KHỚP (Đã thay đổi)"}
+              </dd>
+              <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
+                  Đã ký:
+                </span>{" "}
+                <span className="font-mono-tech">{verification.payloadHash}</span>
+              </dd>
+              <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
+                  Hiện tại:
+                </span>{" "}
+                <span className="font-mono-tech">{recomputedHash}</span>
+              </dd>
+            </div>
+
+            <div
+              className="p-4 rounded-xl border space-y-1.5"
+              style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
+            >
+              <dt className="font-semibold" style={{ color: "var(--ink-primary)" }}>
+                2. Xác minh chữ ký số Ed25519
+              </dt>
+              <dd
+                className="font-semibold"
+                style={{ color: signatureValid ? "var(--accent-seal)" : "var(--ink-muted)" }}
+              >
+                {signatureValid ? "HỢP LỆ (Ed25519 Verified)" : "Chưa có chữ ký hợp lệ"}
+              </dd>
+              <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
+                  Người ký:
+                </span>{" "}
+                {verification.verifierName || "Chưa ký"}
+              </dd>
+              <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--ink-muted)" }}>
+                <span className="font-semibold" style={{ color: "var(--ink-secondary)" }}>
+                  Thời điểm:
+                </span>{" "}
+                {verification.verifiedAt ? (
+                  <span className="font-mono-tech">{verification.verifiedAt}</span>
+                ) : (
+                  "Chưa có"
+                )}
+              </dd>
+              {verification.publicKeyId && (
+                <dd className="text-[11px] break-all leading-relaxed" style={{ color: "var(--accent-seal)" }}>
+                  <span className="font-semibold">Khóa:</span>{" "}
+                  <span className="font-mono-tech">{verification.publicKeyId}</span>
+                </dd>
+              )}
+            </div>
+          </dl>
 
           {verification.note && (
             <div
-              className="p-3.5 rounded border text-xs"
+              className="p-3.5 rounded-xl border text-xs"
               style={{
                 backgroundColor: "var(--bg-canvas)",
                 borderColor: "var(--border-subtle)",
@@ -284,7 +272,7 @@ export function VerifyDetailWorkspace({
       />
 
       {/* W3C Verifiable Credential JSON-LD & Offline Bundle Export */}
-      <section className="dossier-panel archival-frame p-6 space-y-4">
+      <section className="dossier-panel p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>

@@ -33,26 +33,26 @@ export function DualModeSpecimenPreview({
           ? "Bản xem trước hệ thống giao diện Sáng và Tối"
           : "Dual-mode Light and Dark UI system preview"
       }
-      className="media-fade-enter archival-frame blueprint-canvas-dense rounded-lg border overflow-hidden"
-      style={{ borderColor: "var(--border-hairline)" }}
+      className="media-fade-enter rounded-xl border overflow-hidden"
+      style={{
+        backgroundColor: "var(--bg-canvas)",
+        borderColor: "var(--border-hairline)",
+      }}
     >
-      <div className="archival-bar">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="archival-dot" aria-hidden="true" />
-          <span
-            className="font-mono-tech text-[10px] font-bold shrink-0"
-            style={{ color: "var(--accent-seal)" }}
-          >
-            FIG 02
-          </span>
-          <span className="text-[11px] font-medium truncate" style={{ color: "var(--ink-muted)" }}>
-            {isVi
-              ? "Hệ thống giao diện Sáng / Tối (Nhấn để chuyển thử)"
-              : "Dual-Mode Design System (Click to switch theme)"}
-          </span>
-        </div>
+      <div
+        className="px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2"
+        style={{
+          backgroundColor: "var(--bg-surface)",
+          borderColor: "var(--border-hairline)",
+        }}
+      >
+        <span className="text-xs font-semibold truncate" style={{ color: "var(--ink-primary)" }}>
+          {isVi
+            ? "Giao diện Sáng / Tối (Nhấn để chuyển thử)"
+            : "Light & Dark Theme (Click to switch)"}
+        </span>
         <span className="font-mono-tech text-[10px] shrink-0" style={{ color: "var(--ink-muted)" }}>
-          WCAG AA / FOUC-FREE
+          WCAG AA
         </span>
       </div>
 
@@ -62,7 +62,7 @@ export function DualModeSpecimenPreview({
           type="button"
           onClick={() => handleSelectMode("light")}
           aria-pressed={theme === "light"}
-          className="group/mode text-left rounded-lg border p-3.5 space-y-3 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--accent-seal)]"
+          className="group/mode text-left rounded-xl border p-4 space-y-3 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--accent-seal)]"
           style={{
             backgroundColor: "#FCFCFB",
             color: "#0E1116",
@@ -140,7 +140,7 @@ export function DualModeSpecimenPreview({
           type="button"
           onClick={() => handleSelectMode("dark")}
           aria-pressed={theme === "dark"}
-          className="group/mode text-left rounded-lg border p-3.5 space-y-3 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--accent-seal)]"
+          className="group/mode text-left rounded-xl border p-4 space-y-3 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[var(--accent-seal)]"
           style={{
             backgroundColor: "#0E0E10",
             color: "#F4F4F6",

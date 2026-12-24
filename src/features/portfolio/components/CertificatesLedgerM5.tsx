@@ -54,13 +54,13 @@ export function CertificatesLedgerM5({
             : "No certificates recorded yet. Add entries via Admin (/admin)."}
         </div>
       ) : (
-        <div className="dossier-panel divide-y" style={{ borderColor: "var(--border-hairline)" }}>
+        <div className="dossier-panel overflow-hidden divide-y" style={{ borderColor: "var(--border-hairline)" }}>
           {achievements.map((ach) => {
             const ver = ach.verifyCode ? verificationMap.get(ach.verifyCode) : undefined;
             return (
               <div
                 key={ach.id}
-                className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+                className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 transition-colors duration-150 hover:bg-[var(--bg-canvas)]/65"
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="space-y-1.5 min-w-0 flex-1 max-w-2xl">

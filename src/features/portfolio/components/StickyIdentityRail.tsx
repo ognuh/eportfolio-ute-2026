@@ -109,15 +109,15 @@ export function StickyIdentityRail({
           </div>
           <nav
             aria-label={locale === "vi" ? "Mục lục hồ sơ M1 đến M7" : "Dossier M1-M7 index"}
-            className="relative border-l"
+            className="relative border-l space-y-0.5 pl-2"
             style={{ borderColor: "var(--border-hairline)" }}
           >
             <span
               aria-hidden="true"
-              className="absolute -left-[1px] top-1.5 h-6 w-[2px] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="absolute -left-[1px] top-1.5 h-6 w-[2px] rounded-full transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 backgroundColor: "var(--accent-seal)",
-                transform: `translate3d(0, ${activeNavIndex * 36}px, 0)`,
+                transform: `translate3d(0, ${activeNavIndex * 38}px, 0)`,
               }}
             />
             {quickNav.map((item) => {
@@ -128,8 +128,9 @@ export function StickyIdentityRail({
                   href={`#${item.id}`}
                   onClick={() => onSelectSection(item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className="group relative h-9 flex items-center gap-2.5 pl-4 pr-2 text-xs transition-colors duration-150"
+                  className="group relative h-9 flex items-center gap-2.5 px-2.5 rounded-lg text-xs transition-colors duration-150 hover:bg-[var(--bg-subtle)]/70"
                   style={{
+                    backgroundColor: isActive ? "var(--bg-seal)" : undefined,
                     color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
                     fontWeight: isActive ? 600 : 500,
                   }}
@@ -142,9 +143,7 @@ export function StickyIdentityRail({
                   >
                     {item.code}
                   </span>
-                  <span className="truncate group-hover:underline underline-offset-4">
-                    {item.label}
-                  </span>
+                  <span className="truncate">{item.label}</span>
                 </a>
               );
             })}
@@ -153,13 +152,14 @@ export function StickyIdentityRail({
 
         {/* Real Snapshot Telemetry Strip */}
         <div
-          className="grid grid-cols-3 rounded-lg border divide-x text-center overflow-hidden"
+          className="grid grid-cols-3 rounded-2xl border divide-x text-center overflow-hidden"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-hairline)",
+            boxShadow: "var(--shadow-card)",
           }}
         >
-          <div className="py-2.5 px-1.5" style={{ borderColor: "var(--border-hairline)" }}>
+          <div className="py-3 px-1.5" style={{ borderColor: "var(--border-hairline)" }}>
             <div
               className="font-mono-tech tabular-nums text-sm font-bold"
               style={{ color: "var(--ink-primary)" }}
@@ -170,7 +170,7 @@ export function StickyIdentityRail({
               {locale === "vi" ? "Dự án" : "Projects"}
             </div>
           </div>
-          <div className="py-2.5 px-1.5" style={{ borderColor: "var(--border-hairline)" }}>
+          <div className="py-3 px-1.5" style={{ borderColor: "var(--border-hairline)" }}>
             <div
               className="font-mono-tech tabular-nums text-sm font-bold"
               style={{ color: "var(--accent-seal)" }}
@@ -181,7 +181,7 @@ export function StickyIdentityRail({
               {locale === "vi" ? "Ký Ed25519" : "Signed"}
             </div>
           </div>
-          <div className="py-2.5 px-1.5" style={{ borderColor: "var(--border-hairline)" }}>
+          <div className="py-3 px-1.5" style={{ borderColor: "var(--border-hairline)" }}>
             <div
               className="font-mono-tech tabular-nums text-sm font-bold"
               style={{ color: "var(--ink-primary)" }}

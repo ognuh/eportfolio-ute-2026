@@ -76,7 +76,7 @@ export function OfflineJsonLdVerifier() {
   return (
     <section
       aria-labelledby="offline-jsonld-heading"
-      className="dossier-panel archival-frame p-5 space-y-4"
+      className="dossier-panel p-5 sm:p-6 space-y-4"
     >
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
         <div className="space-y-1">

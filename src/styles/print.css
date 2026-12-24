@@ -47,12 +47,7 @@
     box-shadow: none !important;
     break-inside: avoid;
   }
-  .blueprint-canvas,
-  .blueprint-canvas-dense {
-    background-image: none !important;
-    background-color: #ffffff !important;
-  }
-  .archival-frame::after {
+  .spotlight-card::before {
     display: none !important;
   }
   @page {

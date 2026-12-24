@@ -7,6 +7,7 @@ import { VerificationBadge } from "@/components/VerificationBadge";
 import { ProjectArchitectureVisual } from "@/components/ProjectArchitectureVisual";
 import { ProjectPreviewImage } from "@/components/ProjectPreviewImage";
 import { DocumentIcon, ExternalLinkIcon, QrCodeIcon, ShieldSealIcon } from "@/components/Icons";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import { DualModeSpecimenPreview } from "./DualModeSpecimenPreview";
 import type { QrDialogState } from "../types";
 
@@ -90,16 +91,11 @@ export function ProjectsShowcaseM4({
                 : null;
 
             return (
-              <article
+              <SpotlightCard
+                as="article"
                 key={project.id}
                 id={`project-${project.slug}`}
-                className="group archival-frame rounded-lg border p-6 sm:p-7 space-y-6 transition-colors duration-200 hover:border-[var(--border-control)]"
-                style={{
-                  backgroundColor: "var(--bg-surface)",
-                  borderColor: "var(--border-hairline)",
-                  borderTopWidth: "2px",
-                  borderTopColor: "var(--accent-seal)",
-                }}
+                className="group dossier-panel p-6 sm:p-7 space-y-6 hover:border-[var(--border-control)]"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="flex items-start gap-3.5 max-w-2xl">
@@ -117,7 +113,7 @@ export function ProjectsShowcaseM4({
                         </span>
                         {project.verifyCode && (
                           <span className="archival-chip font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
-                            REF // {project.verifyCode}
+                            {project.verifyCode}
                           </span>
                         )}
                       </div>
@@ -140,7 +136,7 @@ export function ProjectsShowcaseM4({
                         ? "Chuyển đổi sơ đồ kiến trúc và bản xem trước Sáng/Tối"
                         : "Switch between architecture blueprint and Light/Dark UI specimen"
                     }
-                    className="inline-flex items-center gap-1 p-0.5 rounded-md border"
+                    className="inline-flex items-center gap-1 p-1 rounded-xl border"
                     style={{
                       backgroundColor: "var(--bg-canvas)",
                       borderColor: "var(--border-hairline)",
@@ -150,7 +146,7 @@ export function ProjectsShowcaseM4({
                       [
                         {
                           id: "blueprint",
-                          label: locale === "vi" ? "Sơ đồ kiến trúc (Blueprint)" : "Architecture Blueprint",
+                          label: locale === "vi" ? "Sơ đồ kiến trúc" : "Architecture",
                         },
                         {
                           id: "dual-mode",
@@ -171,7 +167,7 @@ export function ProjectsShowcaseM4({
                               [project.id]: tab.id,
                             }))
                           }
-                          className="min-h-[32px] px-2.5 py-1 rounded text-[11px] font-semibold transition-colors"
+                          className="min-h-[32px] px-3 py-1 rounded-lg text-[11px] font-semibold transition-colors"
                           style={{
                             backgroundColor: selected ? "var(--bg-seal)" : "transparent",
                             color: selected ? "var(--accent-seal)" : "var(--ink-muted)",
@@ -315,7 +311,7 @@ export function ProjectsShowcaseM4({
                     </div>
                   )}
                 </div>
-              </article>
+              </SpotlightCard>
             );
           })}
 
@@ -328,7 +324,8 @@ export function ProjectsShowcaseM4({
                 const activeTab = mediaTabByProject[project.id] || "preview";
 
                 return (
-                  <article
+                  <SpotlightCard
+                    as="article"
                     key={project.id}
                     id={`project-${project.slug}`}
                     className="group monograph-card p-6 flex flex-col justify-between gap-5"
@@ -360,7 +357,7 @@ export function ProjectsShowcaseM4({
                               ? "Chuyển đổi ảnh chụp và sơ đồ kiến trúc"
                               : "Switch between preview and architecture diagram"
                           }
-                          className="inline-flex items-center gap-1 p-0.5 rounded-md border"
+                          className="inline-flex items-center gap-1 p-1 rounded-xl border"
                           style={{
                             backgroundColor: "var(--bg-canvas)",
                             borderColor: "var(--border-hairline)",
@@ -388,7 +385,7 @@ export function ProjectsShowcaseM4({
                                     [project.id]: tab.id,
                                   }))
                                 }
-                                className="min-h-[32px] px-2.5 py-1 rounded text-[11px] font-semibold transition-colors"
+                                className="min-h-[32px] px-3 py-1 rounded-lg text-[11px] font-semibold transition-colors"
                                 style={{
                                   backgroundColor: selected ? "var(--bg-seal)" : "transparent",
                                   color: selected ? "var(--accent-seal)" : "var(--ink-muted)",
@@ -503,7 +500,7 @@ export function ProjectsShowcaseM4({
                         )}
                       </div>
                     </div>
-                  </article>
+                  </SpotlightCard>
                 );
               })}
             </div>

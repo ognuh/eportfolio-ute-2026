@@ -87,14 +87,16 @@ export function TrustChainRibbon({
   return (
     <div
       aria-label={isEn ? "Cryptographic trust chain" : "Chuỗi tin cậy mật mã .id.vn"}
-      className="stagger-1 archival-frame rounded-lg border overflow-hidden"
-      style={{
-        backgroundColor: "var(--bg-surface)",
-        borderColor: "var(--border-hairline)",
-      }}
+      className="stagger-1 dossier-panel overflow-hidden"
     >
-      <div className="archival-bar">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold" style={{ color: "var(--ink-primary)" }}>
+      <div
+        className="px-4 sm:px-5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2"
+        style={{
+          backgroundColor: "var(--bg-canvas)",
+          borderColor: "var(--border-hairline)",
+        }}
+      >
+        <div className="flex items-center gap-1.5 text-xs font-semibold" style={{ color: "var(--ink-primary)" }}>
           <ShieldSealIcon className="w-3.5 h-3.5 shrink-0 text-[var(--accent-seal)]" />
           <span>{isEn ? "Live Trust Chain" : "Chuỗi tin cậy xác thực sống"}</span>
         </div>
@@ -112,7 +114,7 @@ export function TrustChainRibbon({
               type="button"
               aria-expanded={isOpen}
               onClick={() => setSelected(isOpen ? null : node.id)}
-              className="min-h-[44px] px-3 py-2 text-left flex items-center justify-between gap-1.5 transition-colors hover:bg-[var(--bg-subtle)]"
+              className="min-h-[46px] px-3.5 py-2.5 text-left flex items-center justify-between gap-1.5 transition-colors hover:bg-[var(--bg-subtle)]/70"
               style={{
                 backgroundColor: isOpen ? "var(--bg-seal)" : "transparent",
                 borderColor: "var(--border-hairline)",
@@ -146,7 +148,7 @@ export function TrustChainRibbon({
 
       {activeStep && (
         <div
-          className="tab-panel-enter px-4 py-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+          className="tab-panel-enter px-4 sm:px-5 py-3.5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
           style={{
             backgroundColor: "var(--bg-canvas)",
             borderColor: "var(--border-hairline)",

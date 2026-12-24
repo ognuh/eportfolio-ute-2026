@@ -60,15 +60,9 @@ export function VerifyIndexClient({
   return (
     <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       <header className="space-y-2.5 max-w-4xl">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
-            Cổng xác thực mật mã học (<span className="font-mono-tech">W3C Verifiable Credentials &amp; did:web</span>)
-          </p>
-          <span className="archival-chip font-mono-tech" style={{ color: "var(--ink-muted)" }}>
-            <span className="archival-dot" aria-hidden="true" />
-            <span>FORENSIC ARCHIVE / ED25519</span>
-          </span>
-        </div>
+        <p className="text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
+          Cổng xác thực mật mã học (<span className="font-mono-tech">W3C Verifiable Credentials &amp; did:web</span>)
+        </p>
         <h1 className="heading-hero text-balance" style={{ color: "var(--ink-primary)" }}>
           Kiểm tra tính toàn vẹn minh chứng
         </h1>
@@ -91,15 +85,10 @@ export function VerifyIndexClient({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Lookup by Verify Code */}
-        <form onSubmit={handleLookup} className="dossier-panel archival-frame p-5 lg:col-span-6 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
-              Tra cứu theo mã xác thực
-            </h2>
-            <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
-              LOOKUP // 01
-            </span>
-          </div>
+        <form onSubmit={handleLookup} className="dossier-panel p-5 sm:p-6 lg:col-span-6 space-y-4">
+          <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+            Tra cứu theo mã xác thực
+          </h2>
           <div className="space-y-1.5">
             <label htmlFor="verify-code-input" className="block text-sm font-medium" style={{ color: "var(--ink-secondary)" }}>
               Mã xác thực minh chứng
@@ -125,15 +114,10 @@ export function VerifyIndexClient({
         </form>
 
         {/* Client-side SHA-256 File Verifier */}
-        <div className="dossier-panel archival-frame p-5 lg:col-span-6 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
-              Tính mã băm SHA-256 tệp minh chứng (PDF/Ảnh)
-            </h2>
-            <span className="font-mono-tech text-[10px] shrink-0" style={{ color: "var(--ink-muted)" }}>
-              DIGEST // 02
-            </span>
-          </div>
+        <div className="dossier-panel p-5 sm:p-6 lg:col-span-6 space-y-4">
+          <h2 className="heading-sub" style={{ color: "var(--ink-primary)" }}>
+            Tính mã băm SHA-256 tệp minh chứng (PDF/Ảnh)
+          </h2>
           <p className="text-xs" style={{ color: "var(--ink-secondary)" }}>
             Tệp được tính băm hoàn toàn cục bộ trên trình duyệt bằng Web Crypto API, không tải lên máy chủ.
           </p>
@@ -149,7 +133,7 @@ export function VerifyIndexClient({
             />
             <label
               htmlFor="sha256-file-input"
-              className="min-h-[44px] w-full px-3.5 py-2.5 rounded-lg border border-dashed flex items-center justify-between gap-3 text-xs transition-colors hover:bg-[var(--bg-subtle)]"
+              className="min-h-[44px] w-full px-3.5 py-2.5 rounded-xl border border-dashed flex items-center justify-between gap-3 text-xs transition-colors hover:bg-[var(--bg-subtle)]"
               style={{
                 backgroundColor: "var(--bg-canvas)",
                 borderColor: "var(--border-control)",
@@ -174,7 +158,7 @@ export function VerifyIndexClient({
           )}
           {fileHash && !hashComputing && (
             <div
-              className="p-3 rounded border space-y-1"
+              className="p-3.5 rounded-xl border space-y-1"
               style={{
                 backgroundColor: "var(--bg-canvas)",
                 borderColor: "var(--border-subtle)",
@@ -197,8 +181,8 @@ export function VerifyIndexClient({
           <h2 id="registry-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
             Danh sách minh chứng trong sổ cái xác thực ({verifications.length})
           </h2>
-          <span className="font-mono-tech text-[11px]" style={{ color: "var(--ink-muted)" }}>
-            LEDGER // SHA-256 + ED25519
+          <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+            SHA-256 / Ed25519
           </span>
         </div>
 
@@ -208,26 +192,14 @@ export function VerifyIndexClient({
           </div>
         ) : (
           <div
-            className="dossier-panel archival-frame overflow-hidden"
+            className="dossier-panel overflow-hidden"
             style={{ borderColor: "var(--border-subtle)" }}
           >
-            <div className="archival-bar">
-              <div className="flex items-center gap-2">
-                <span className="archival-dot" aria-hidden="true" />
-                <span className="label-eyebrow text-[10px]" style={{ color: "var(--ink-secondary)" }}>
-                  Kho lưu trữ biên bản xác thực
-                </span>
-              </div>
-              <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
-                TOTAL: {String(verifications.length).padStart(2, "0")} RECORDS
-              </span>
-            </div>
-
             <div className="divide-y" style={{ borderColor: "var(--border-subtle)" }}>
               {verifications.map((v, idx) => (
                 <div
                   key={v.id}
-                  className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors duration-150 hover:bg-[var(--bg-canvas)]/70"
+                  className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors duration-150 hover:bg-[var(--bg-canvas)]/70"
                   style={{ borderColor: "var(--border-subtle)" }}
                 >
                   <div className="flex items-start gap-3.5 min-w-0">

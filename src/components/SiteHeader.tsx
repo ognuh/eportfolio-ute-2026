@@ -150,8 +150,9 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="hidden sm:inline-flex min-h-[36px] px-2.5 rounded-md border items-center gap-1.5 font-mono-tech text-[11px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
+              className="hidden sm:inline-flex min-h-[36px] px-3 rounded-lg border items-center gap-1.5 font-mono-tech text-[11px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
               style={{
+                backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-hairline)",
                 color: "var(--ink-muted)",
               }}
@@ -167,7 +168,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             <button
               type="button"
               onClick={toggleLocale}
-              className="hidden sm:inline-flex min-h-[44px] min-w-[40px] px-2 rounded-md items-center justify-center text-xs font-semibold transition-colors hover:bg-[var(--bg-subtle)]"
+              className="hidden sm:inline-flex min-h-[44px] min-w-[40px] px-2.5 rounded-lg items-center justify-center text-xs font-semibold transition-colors hover:bg-[var(--bg-subtle)]"
               style={{ color: "var(--ink-secondary)" }}
               aria-label={
                 locale === "vi" ? "Chuyển sang tiếng Anh" : "Switch to Vietnamese"
@@ -179,7 +180,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="min-h-[44px] min-w-[44px] rounded-md inline-flex items-center justify-center transition-colors hover:bg-[var(--bg-subtle)]"
+              className="min-h-[44px] min-w-[44px] rounded-lg inline-flex items-center justify-center transition-colors hover:bg-[var(--bg-subtle)]"
               style={{ color: "var(--ink-secondary)" }}
               aria-label={
                 theme === "light"
@@ -199,12 +200,12 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="btn-secondary text-xs py-1.5 px-3 min-h-[38px]"
+                  className="btn-secondary text-xs py-1.5 px-3.5 min-h-[38px]"
                 >
                   {locale === "vi" ? "Đăng xuất" : "Sign out"} ({session.role})
                 </button>
               ) : (
-                <Link href="/login" className="btn-secondary text-xs py-1.5 px-3 min-h-[38px]">
+                <Link href="/login" className="btn-secondary text-xs py-1.5 px-3.5 min-h-[38px]">
                   {locale === "vi" ? "Đăng nhập" : "Sign in"}
                 </Link>
               )}
@@ -216,7 +217,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
-              className="lg:hidden min-h-[44px] px-3 rounded-md inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 hover:bg-[var(--bg-subtle)]"
+              className="lg:hidden min-h-[44px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 hover:bg-[var(--bg-subtle)]"
               style={{ color: "var(--ink-primary)" }}
             >
               {mobileOpen ? <CloseMarkIcon /> : <MenuLinesIcon />}

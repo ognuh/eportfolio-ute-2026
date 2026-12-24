@@ -173,10 +173,11 @@ export function CompetencyMatrixM3({
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8 items-start">
             {/* Left: Interactive Pure-SVG Radar / Ranked Horizontal Bars */}
             <div
-              className="isolated-widget xl:col-span-5 rounded-lg border p-4 sm:p-5 space-y-3.5"
+              className="isolated-widget xl:col-span-5 rounded-2xl border p-4 sm:p-5 space-y-3.5"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-hairline)",
+                boxShadow: "var(--shadow-card)",
               }}
             >
               <div className="flex items-center justify-between gap-2">

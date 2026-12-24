@@ -109,9 +109,9 @@ export function ProjectPreviewImage({
   if (!activeView || failedSrcs[activeView.src]) return null;
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       <div
-        className="archival-frame rounded-md border overflow-hidden"
+        className="rounded-xl border overflow-hidden shadow-[var(--shadow-card)]"
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-hairline)",
@@ -119,7 +119,7 @@ export function ProjectPreviewImage({
       >
         {/* Minimal Browser Chrome Header (Zero External Mockup Assets) */}
         <div
-          className="px-2.5 py-1.5 border-b flex items-center justify-between gap-2"
+          className="px-3 py-2 border-b flex items-center justify-between gap-2"
           style={{
             backgroundColor: "var(--bg-canvas)",
             borderColor: "var(--border-hairline)",

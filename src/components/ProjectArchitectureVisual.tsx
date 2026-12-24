@@ -52,40 +52,44 @@ export function ProjectArchitectureVisual({
             ? "Sơ đồ chuỗi xác thực chữ ký số 3 bước"
             : "Three-step cryptographic verification pipeline"
         }
-        className="archival-frame blueprint-canvas-dense rounded-lg border overflow-hidden"
+        className="rounded-xl border overflow-hidden"
         style={{
+          backgroundColor: "var(--bg-canvas)",
           borderColor: "var(--border-hairline)",
         }}
       >
-        <div className="archival-bar">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="archival-dot" aria-hidden="true" />
-            <span
-              className="font-mono-tech text-[10px] font-bold shrink-0"
-              style={{ color: "var(--accent-seal)" }}
-            >
-              FIG 01
-            </span>
-            <span className="text-[11px] font-medium truncate" style={{ color: "var(--ink-muted)" }}>
-              {isVi ? "Luồng xác thực mật mã 3 tầng" : "3-Layer Cryptographic Verification Flow"}
-            </span>
-          </div>
+        <div
+          className="px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--border-hairline)",
+          }}
+        >
+          <span className="text-xs font-semibold" style={{ color: "var(--ink-primary)" }}>
+            {isVi ? "Luồng xác thực chữ ký số 3 bước" : "3-Step Cryptographic Verification Flow"}
+          </span>
           <span className="font-mono-tech text-[10px] shrink-0" style={{ color: "var(--ink-muted)" }}>
-            W3C DID / ED25519 / SHA-256
+            W3C DID / Ed25519 / SHA-256
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x" style={{ borderColor: "var(--border-hairline)" }}>
+        <div
+          className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x"
+          style={{ borderColor: "var(--border-hairline)" }}
+        >
           <div
-            className="p-3.5 sm:p-4 space-y-1.5 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]/80"
+            className="p-4 space-y-1.5 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]/70"
             style={{ borderColor: "var(--border-hairline)" }}
           >
             <div className="min-w-0 space-y-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-mono-tech text-[10px] font-bold" style={{ color: "var(--accent-seal)" }}>
-                  [01]
+                <span
+                  className="w-5 h-5 rounded-full inline-flex items-center justify-center font-mono-tech text-[10px] font-bold shrink-0"
+                  style={{ backgroundColor: "var(--bg-seal)", color: "var(--accent-seal)" }}
+                >
+                  1
                 </span>
-                <p className="label-eyebrow text-[10px]" style={{ color: "var(--accent-seal)" }}>
+                <p className="text-[11px] font-semibold" style={{ color: "var(--accent-seal)" }}>
                   {isVi ? "Định danh .id.vn" : "Domain Anchor"}
                 </p>
               </div>
@@ -105,15 +109,18 @@ export function ProjectArchitectureVisual({
           </div>
 
           <div
-            className="p-3.5 sm:p-4 space-y-1.5 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]/80"
+            className="p-4 space-y-1.5 flex items-start justify-between gap-2 transition-colors duration-200 hover:bg-[var(--bg-surface)]/70"
             style={{ borderColor: "var(--border-hairline)" }}
           >
             <div className="min-w-0 space-y-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-mono-tech text-[10px] font-bold" style={{ color: "var(--accent-seal)" }}>
-                  [02]
+                <span
+                  className="w-5 h-5 rounded-full inline-flex items-center justify-center font-mono-tech text-[10px] font-bold shrink-0"
+                  style={{ backgroundColor: "var(--bg-seal)", color: "var(--accent-seal)" }}
+                >
+                  2
                 </span>
-                <p className="label-eyebrow text-[10px]" style={{ color: "var(--accent-seal)" }}>
+                <p className="text-[11px] font-semibold" style={{ color: "var(--accent-seal)" }}>
                   {isVi ? "Khóa công khai" : "Public Key Doc"}
                 </p>
               </div>
@@ -136,14 +143,17 @@ export function ProjectArchitectureVisual({
           </div>
 
           <div
-            className="p-3.5 sm:p-4 space-y-1.5 transition-colors duration-200 hover:bg-[var(--bg-surface)]/80"
+            className="p-4 space-y-1.5 transition-colors duration-200 hover:bg-[var(--bg-surface)]/70"
             style={{ borderColor: "var(--border-hairline)" }}
           >
             <div className="flex items-center gap-1.5">
-              <span className="font-mono-tech text-[10px] font-bold" style={{ color: "var(--accent-seal)" }}>
-                [03]
+              <span
+                className="w-5 h-5 rounded-full inline-flex items-center justify-center font-mono-tech text-[10px] font-bold shrink-0"
+                style={{ backgroundColor: "var(--bg-seal)", color: "var(--accent-seal)" }}
+              >
+                3
               </span>
-              <p className="label-eyebrow text-[10px]" style={{ color: "var(--accent-seal)" }}>
+              <p className="text-[11px] font-semibold" style={{ color: "var(--accent-seal)" }}>
                 {isVi ? "Đối chiếu toàn vẹn" : "Integrity Check"}
               </p>
             </div>
@@ -227,8 +237,9 @@ export function ProjectArchitectureVisual({
       aria-label={
         isVi ? "Sơ đồ luồng kiến trúc dự án" : "Project architecture flow"
       }
-      className="archival-frame blueprint-canvas rounded-lg border px-3.5 py-3 md:min-h-[82px] flex items-center"
+      className="rounded-xl border px-4 py-3.5 md:min-h-[84px] flex items-center"
       style={{
+        backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-hairline)",
       }}
     >
@@ -237,19 +248,19 @@ export function ProjectArchitectureVisual({
           <React.Fragment key={node.tag}>
             <div className="min-w-0 space-y-0.5">
               <p
-                className="font-mono-tech text-[9.5px] font-bold leading-none"
+                className="font-mono-tech text-[10px] font-bold leading-none"
                 style={{ color: "var(--accent-seal)" }}
               >
-                [{node.tag}]
+                {node.tag}
               </p>
               <p
-                className="text-[11px] font-semibold leading-tight"
+                className="text-xs font-semibold leading-tight"
                 style={{ color: "var(--ink-primary)" }}
               >
                 {node.title}
               </p>
               <p
-                className="text-[10px] font-medium tabular-nums leading-tight"
+                className="text-[11px] font-medium tabular-nums leading-tight"
                 style={{ color: "var(--ink-muted)" }}
               >
                 {node.sub}

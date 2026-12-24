@@ -33,13 +33,14 @@
   --border-hairline: #e4e7ec;
   --border-control: #737c8a;
 
-  --blueprint-grid-line: rgba(15, 76, 129, 0.055);
-  --blueprint-grid-major: rgba(15, 76, 129, 0.11);
-  --blueprint-tick: rgba(15, 76, 129, 0.45);
-  --blueprint-watermark: rgba(14, 17, 22, 0.036);
+  --blueprint-grid-line: rgba(15, 76, 129, 0.045);
+  --blueprint-grid-major: rgba(15, 76, 129, 0.09);
+  --blueprint-tick: rgba(15, 76, 129, 0.35);
+  --blueprint-watermark: rgba(14, 17, 22, 0.03);
+  --spotlight-glow: rgba(15, 76, 129, 0.075);
 
-  --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04);
-  --shadow-sheet: 0 12px 32px -18px rgba(14, 17, 22, 0.12);
+  --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 12px -6px rgba(14, 17, 22, 0.06);
+  --shadow-sheet: 0 14px 36px -16px rgba(14, 17, 22, 0.13), 0 2px 6px rgba(14, 17, 22, 0.04);
   --shadow-overlay: 0 22px 48px -12px rgba(14, 17, 22, 0.2);
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -84,13 +85,14 @@
   --border-hairline: #25252c;
   --border-control: #6b7280;
 
-  --blueprint-grid-line: rgba(96, 165, 250, 0.065);
-  --blueprint-grid-major: rgba(96, 165, 250, 0.13);
-  --blueprint-tick: rgba(96, 165, 250, 0.52);
-  --blueprint-watermark: rgba(244, 244, 246, 0.032);
+  --blueprint-grid-line: rgba(96, 165, 250, 0.05);
+  --blueprint-grid-major: rgba(96, 165, 250, 0.11);
+  --blueprint-tick: rgba(96, 165, 250, 0.42);
+  --blueprint-watermark: rgba(244, 244, 246, 0.028);
+  --spotlight-glow: rgba(96, 165, 250, 0.11);
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.38);
-  --shadow-sheet: 0 16px 40px -18px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px -6px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 18px 42px -18px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.4);
   --shadow-overlay: 0 24px 54px -12px rgba(0, 0, 0, 0.78);
 }
 

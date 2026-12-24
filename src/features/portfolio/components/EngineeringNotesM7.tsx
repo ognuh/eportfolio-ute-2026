@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Locale, PostRecord } from "@/types/portfolio";
+import { SpotlightCard } from "@/components/SpotlightCard";
 
 interface EngineeringNotesM7Props {
   posts: PostRecord[];
@@ -47,7 +48,8 @@ export function EngineeringNotesM7({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {posts.map((post) => (
-            <article
+            <SpotlightCard
+              as="article"
               key={post.id}
               className="monograph-card p-6 flex flex-col justify-between gap-5"
             >
@@ -94,19 +96,13 @@ export function EngineeringNotesM7({
                   {locale === "vi" ? "Đọc bài viết" : "Read note"}
                 </Link>
               </div>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
       )}
 
       {/* Post-Competition Maintenance Roadmap (Round 3 Sustainability Criterion) */}
-      <div
-        className="rounded-lg border p-5 space-y-4"
-        style={{
-          backgroundColor: "var(--bg-surface)",
-          borderColor: "var(--border-hairline)",
-        }}
-      >
+      <div className="dossier-panel p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="space-y-0.5">
             <p className="label-eyebrow text-[11px]" style={{ color: "var(--accent-seal)" }}>
@@ -127,14 +123,15 @@ export function EngineeringNotesM7({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div
-            className="rounded-md border p-3.5 space-y-1"
+            className="rounded-xl border p-4 space-y-1.5"
             style={{
               backgroundColor: "var(--bg-canvas)",
               borderColor: "var(--border-hairline)",
             }}
           >
-            <p className="font-mono-tech font-bold" style={{ color: "var(--accent-seal)" }}>
-              2027 (Năm 2 ĐH)
+            <p className="font-bold" style={{ color: "var(--accent-seal)" }}>
+              <span className="font-mono-tech">2027</span>{" "}
+              <span>{locale === "vi" ? "(Năm 2 ĐH)" : "(Year 2)"}</span>
             </p>
             <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
               {locale === "vi"
@@ -143,14 +140,15 @@ export function EngineeringNotesM7({
             </p>
           </div>
           <div
-            className="rounded-md border p-3.5 space-y-1"
+            className="rounded-xl border p-4 space-y-1.5"
             style={{
               backgroundColor: "var(--bg-canvas)",
               borderColor: "var(--border-hairline)",
             }}
           >
-            <p className="font-mono-tech font-bold" style={{ color: "var(--accent-seal)" }}>
-              2028 (Năm 3 ĐH)
+            <p className="font-bold" style={{ color: "var(--accent-seal)" }}>
+              <span className="font-mono-tech">2028</span>{" "}
+              <span>{locale === "vi" ? "(Năm 3 ĐH)" : "(Year 3)"}</span>
             </p>
             <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
               {locale === "vi"
@@ -159,14 +157,15 @@ export function EngineeringNotesM7({
             </p>
           </div>
           <div
-            className="rounded-md border p-3.5 space-y-1"
+            className="rounded-xl border p-4 space-y-1.5"
             style={{
               backgroundColor: "var(--bg-canvas)",
               borderColor: "var(--border-hairline)",
             }}
           >
-            <p className="font-mono-tech font-bold" style={{ color: "var(--accent-seal)" }}>
-              2029 - 2030 (Tốt nghiệp)
+            <p className="font-bold" style={{ color: "var(--accent-seal)" }}>
+              <span className="font-mono-tech">2029 - 2030</span>{" "}
+              <span>{locale === "vi" ? "(Tốt nghiệp)" : "(Graduation)"}</span>
             </p>
             <p className="leading-relaxed" style={{ color: "var(--ink-secondary)" }}>
               {locale === "vi"

@@ -189,7 +189,15 @@ export function PortfolioWorkspace({
   const keyFragment = publicKeyId.split("#")[1] || "key-1";
 
   return (
-    <div className="w-full">
+    <div className="relative w-full">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] -z-10 opacity-70"
+        style={{
+          background:
+            "radial-gradient(62% 72% at 62% 0%, var(--bg-seal) 0%, transparent 72%)",
+        }}
+      />
       <MobileSectionBar
         items={quickNav}
         activeSection={activeSection}
@@ -278,7 +286,7 @@ export function PortfolioWorkspace({
         <div
           role="status"
           aria-live="polite"
-          className="toast-enter fixed bottom-5 right-5 z-40 rounded-lg border px-3.5 py-2.5 text-xs font-semibold"
+          className="toast-enter fixed bottom-5 right-5 z-40 rounded-xl border px-4 py-2.5 text-xs font-semibold"
           style={{
             backgroundColor: "var(--bg-canvas)",
             borderColor: "var(--accent-seal)",
