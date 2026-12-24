@@ -71,7 +71,7 @@ export function ProjectArchitectureVisual({
             </span>
           </div>
           <span className="font-mono-tech text-[10px] shrink-0" style={{ color: "var(--ink-muted)" }}>
-            W3C DID · ED25519 · SHA-256
+            W3C DID / ED25519 / SHA-256
           </span>
         </div>
 

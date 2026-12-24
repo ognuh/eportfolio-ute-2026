@@ -52,7 +52,7 @@ export function DualModeSpecimenPreview({
           </span>
         </div>
         <span className="font-mono-tech text-[10px] shrink-0" style={{ color: "var(--ink-muted)" }}>
-          WCAG AA · FOUC-FREE
+          WCAG AA / FOUC-FREE
         </span>
       </div>
 
@@ -127,7 +127,7 @@ export function DualModeSpecimenPreview({
 
           <div className="flex items-center justify-between pt-1 text-[10px]">
             <span className="font-mono-tech" style={{ color: "#555F6E" }}>
-              #0E1116 · #0F4C81
+              #0E1116 / #0F4C81
             </span>
             <span className="font-mono-tech font-semibold" style={{ color: "#0F4C81" }}>
               AA 8.6:1
@@ -205,7 +205,7 @@ export function DualModeSpecimenPreview({
 
           <div className="flex items-center justify-between pt-1 text-[10px]">
             <span className="font-mono-tech" style={{ color: "#8E95A2" }}>
-              #F4F4F6 · #60A5FA
+              #F4F4F6 / #60A5FA
             </span>
             <span className="font-mono-tech font-semibold" style={{ color: "#60A5FA" }}>
               AA 7.8:1

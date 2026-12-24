@@ -66,7 +66,7 @@ export function VerifyIndexClient({
           </p>
           <span className="archival-chip font-mono-tech" style={{ color: "var(--ink-muted)" }}>
             <span className="archival-dot" aria-hidden="true" />
-            <span>FORENSIC ARCHIVE · ED25519</span>
+            <span>FORENSIC ARCHIVE / ED25519</span>
           </span>
         </div>
         <h1 className="heading-hero text-balance" style={{ color: "var(--ink-primary)" }}>

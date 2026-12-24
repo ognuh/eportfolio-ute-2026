@@ -54,7 +54,7 @@ export function HeroIdentityM1({
               style={{ color: "var(--ink-muted)" }}
             >
               <span className="archival-dot" aria-hidden="true" />
-              <span>UTE-26T3 · REV 2026</span>
+              <span>UTE-26T3 / REV 2026</span>
             </span>
           </div>
           <h1 id="m1-heading" className="stagger-2 heading-hero" style={{ color: "var(--ink-primary)" }}>
@@ -142,7 +142,7 @@ export function HeroIdentityM1({
             </span>
           </div>
           <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
-            DID:WEB · ED25519 · SHA-256
+            DID:WEB / ED25519 / SHA-256
           </span>
         </div>
 

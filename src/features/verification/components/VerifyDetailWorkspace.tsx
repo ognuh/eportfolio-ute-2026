@@ -142,7 +142,7 @@ export function VerifyDetailWorkspace({
             </span>
           </div>
           <span className="font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
-            {verification.verifyCode} · STATE: {integrityState}
+            {verification.verifyCode} / STATE: {integrityState}
           </span>
         </div>
 
