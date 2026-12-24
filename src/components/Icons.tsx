@@ -139,3 +139,40 @@ export function DownloadIcon({ className = "w-3.5 h-3.5" }: IconProps) {
     </svg>
   );
 }
+
+export function MailIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" {...STROKE_PROPS} className={className} aria-hidden="true">
+      <rect x="2.5" y="4.5" width="15" height="11" />
+      <path d="M2.5 6L10 11L17.5 6" />
+    </svg>
+  );
+}
+
+export function LockIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" {...STROKE_PROPS} className={className} aria-hidden="true">
+      <rect x="4" y="9" width="12" height="8.5" />
+      <path d="M6.5 9V6.5C6.5 4.6 8.1 3 10 3C11.9 3 13.5 4.6 13.5 6.5V9" />
+    </svg>
+  );
+}
+
+export function EyeIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" {...STROKE_PROPS} className={className} aria-hidden="true">
+      <path d="M2 10C3.8 6.5 6.7 4.8 10 4.8C13.3 4.8 16.2 6.5 18 10C16.2 13.5 13.3 15.2 10 15.2C6.7 15.2 3.8 13.5 2 10Z" />
+      <circle cx="10" cy="10" r="2.4" />
+    </svg>
+  );
+}
+
+export function EyeOffIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" {...STROKE_PROPS} className={className} aria-hidden="true">
+      <path d="M3 3L17 17" />
+      <path d="M8.4 5C8.9 4.9 9.5 4.8 10 4.8C13.3 4.8 16.2 6.5 18 10C17.3 11.4 16.3 12.6 15.1 13.5" />
+      <path d="M12.3 14.8C11.6 15.1 10.8 15.2 10 15.2C6.7 15.2 3.8 13.5 2 10C2.9 8.3 4.1 7 5.6 6.1" />
+    </svg>
+  );
+}

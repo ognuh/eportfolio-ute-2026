@@ -23,6 +23,7 @@ export interface TeddyLoginMascotProps {
   lookValue: number;
   successTrigger: number;
   failTrigger: number;
+  mood?: "default" | "error" | "success";
 }
 
 export function TeddyLoginMascot({
@@ -31,6 +32,7 @@ export function TeddyLoginMascot({
   lookValue,
   successTrigger,
   failTrigger,
+  mood = "default",
 }: TeddyLoginMascotProps) {
   const { rive, RiveComponent } = useRive({
     src: "/rive/teddy-login.riv",
@@ -83,12 +85,27 @@ export function TeddyLoginMascot({
     }
   }, [failTrigger, failInput, handsUpInput, checkingInput]);
 
+  const ringColor =
+    mood === "error"
+      ? "var(--alert-crimson)"
+      : mood === "success"
+        ? "var(--accent-seal)"
+        : "var(--border-hairline)";
+
+  const haloBg =
+    mood === "error" ? "var(--bg-alert)" : "var(--bg-seal)";
+
   return (
     <div
-      className="relative w-full h-44 sm:h-48 flex items-end justify-center select-none pointer-events-none"
+      className="mx-auto w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 transition-colors duration-300 flex items-end justify-center select-none pointer-events-none pt-2"
+      style={{
+        backgroundColor: haloBg,
+        borderColor: ringColor,
+        boxShadow: "inset 0 -10px 24px -16px rgba(15, 76, 129, 0.28)",
+      }}
       aria-hidden="true"
     >
-      <div className="w-56 sm:w-60 h-full">
+      <div className="w-full h-full translate-y-1">
         <RiveComponent className="w-full h-full block" />
       </div>
     </div>
