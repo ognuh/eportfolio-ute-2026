@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import type {
   AchievementRecord,
@@ -33,11 +34,27 @@ export interface SeedBundle {
   auditLogs: AuditLogRecord[];
 }
 
+function resolveSeedPassword(
+  envKey: "SEED_ADMIN_PASSWORD" | "SEED_VERIFIER_PASSWORD"
+): string {
+  const value = process.env[envKey]?.trim();
+  if (value) return value;
+  if (
+    process.env.NODE_ENV === "production" &&
+    process.env.ALLOW_DEV_FALLBACK_SECRETS !== "true"
+  ) {
+    throw new Error(
+      `Missing ${envKey} in production environment. Configure it in runtime environment variables.`
+    );
+  }
+  return crypto.randomBytes(18).toString("base64url");
+}
+
 export function createSeedBundle(): SeedBundle {
-  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@phamhung08.id.vn";
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Admin@UTE2026!";
-  const verifierEmail = process.env.SEED_VERIFIER_EMAIL || "verifier@ute.udn.vn";
-  const verifierPassword = process.env.SEED_VERIFIER_PASSWORD || "Verifier@UTE2026!";
+  const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim() || "phamnguyenhung.dev@gmail.com";
+  const adminPassword = resolveSeedPassword("SEED_ADMIN_PASSWORD");
+  const verifierEmail = process.env.SEED_VERIFIER_EMAIL?.trim() || "verifier@ute.udn.vn";
+  const verifierPassword = resolveSeedPassword("SEED_VERIFIER_PASSWORD");
   const domainName = process.env.NEXT_PUBLIC_DOMAIN_NAME || "phamhung08.id.vn";
 
   const users: UserRecord[] = [

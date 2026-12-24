@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import crypto from "crypto";
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -13,6 +14,12 @@ process.env.ALLOW_DEV_FALLBACK_SECRETS = "true";
 test("JsonFallbackRepository supports CRUD, hash-chained audit verification, and detects audit tampering", async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ep-repo-test-"));
   const storePath = path.join(tmpDir, "store.json");
+  const prevAdminEmail = process.env.SEED_ADMIN_EMAIL;
+  const prevAdminPass = process.env.SEED_ADMIN_PASSWORD;
+  const testEmail = "test-admin@example.test";
+  const testPass = crypto.randomBytes(12).toString("hex");
+  process.env.SEED_ADMIN_EMAIL = testEmail;
+  process.env.SEED_ADMIN_PASSWORD = testPass;
 
   try {
     const repo = new JsonFallbackRepository({
@@ -28,7 +35,7 @@ test("JsonFallbackRepository supports CRUD, hash-chained audit verification, and
     await appendAudit(
       {
         userId: "user-admin",
-        email: "admin@phamhung08.id.vn",
+        email: testEmail,
         fullName: "Phạm Nguyễn Hưng",
         title: "Chủ hồ sơ",
         role: "ADMIN",
@@ -57,11 +64,15 @@ test("JsonFallbackRepository supports CRUD, hash-chained audit verification, and
     assert.ok(brokenChain.brokenIds.length >= 1);
 
     // Auth check against repository adapter
-    const validUser = await authenticateUser("admin@phamhung08.id.vn", "Admin@UTE2026!", repo);
+    const validUser = await authenticateUser(testEmail, testPass, repo);
     assert.equal(validUser?.role, "ADMIN");
-    const badUser = await authenticateUser("admin@phamhung08.id.vn", "WrongPass!", repo);
+    const badUser = await authenticateUser(testEmail, "wrong-password-check", repo);
     assert.equal(badUser, null);
   } finally {
+    if (prevAdminEmail === undefined) delete process.env.SEED_ADMIN_EMAIL;
+    else process.env.SEED_ADMIN_EMAIL = prevAdminEmail;
+    if (prevAdminPass === undefined) delete process.env.SEED_ADMIN_PASSWORD;
+    else process.env.SEED_ADMIN_PASSWORD = prevAdminPass;
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
