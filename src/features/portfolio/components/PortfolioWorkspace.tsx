@@ -5,8 +5,7 @@ import dynamic from "next/dynamic";
 import type { PortfolioSnapshot } from "@/types/portfolio";
 import { useAppContext } from "@/components/AppProviders";
 import { SECTION_IDS, type QrDialogState } from "../types";
-import { MobileSectionBar } from "./MobileSectionBar";
-import { StickyIdentityRail } from "./StickyIdentityRail";
+import { FloatingGlassDock } from "./FloatingGlassDock";
 import { HeroIdentityM1 } from "./HeroIdentityM1";
 import { EducationTimelineM2 } from "./EducationTimelineM2";
 import { CompetencyMatrixM3 } from "./CompetencyMatrixM3";
@@ -41,7 +40,6 @@ export function PortfolioWorkspace({
     title: "",
     verifyCode: "",
   });
-  const mobileNavRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   const { verifications, profile } = snapshot;
 
@@ -56,10 +54,6 @@ export function PortfolioWorkspace({
   const verifiedCount = useMemo(
     () => verifications.filter((v) => v.status === "VERIFIED").length,
     [verifications]
-  );
-  const coveredDomains = useMemo(
-    () => new Set(snapshot.skills.map((s) => s.domainCode)).size,
-    [snapshot.skills]
   );
 
   const quickNav = useMemo(
@@ -129,23 +123,6 @@ export function PortfolioWorkspace({
     };
   }, []);
 
-  useEffect(() => {
-    if (typeof window === "undefined" || window.innerWidth >= 1024) return;
-    const el = mobileNavRefs.current[activeSection];
-    if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({
-      behavior: reduced ? "auto" : "smooth",
-      inline: "center",
-      block: "nearest",
-    });
-  }, [activeSection]);
-
-  const activeNavIndex = Math.max(
-    0,
-    quickNav.findIndex((item) => item.id === activeSection)
-  );
-
   const showToast = (msg: string) => {
     setToastMsg(msg);
     if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
@@ -192,85 +169,67 @@ export function PortfolioWorkspace({
     <div className="relative w-full">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] -z-10 opacity-70"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[440px] -z-10 opacity-75"
         style={{
           background:
-            "radial-gradient(62% 72% at 62% 0%, var(--bg-seal) 0%, transparent 72%)",
+            "radial-gradient(64% 74% at 62% 0%, var(--bg-seal) 0%, transparent 72%)",
         }}
       />
-      <MobileSectionBar
-        items={quickNav}
-        activeSection={activeSection}
-        onSelect={setActiveSection}
-        navRefs={mobileNavRefs}
-        locale={locale}
-      />
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 lg:pt-12 pb-16">
-        <div className="lg:grid lg:grid-cols-[272px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)] lg:gap-12 xl:gap-16 items-start">
-          <StickyIdentityRail
-            profile={profile}
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-16 pb-16">
+        <div className="min-w-0 space-y-20 lg:space-y-28">
+          <HeroIdentityM1
+            snapshot={snapshot}
+            didWeb={didWeb}
+            keyFragment={keyFragment}
             monogram={monogram}
-            locale={locale}
-            quickNav={quickNav}
-            activeSection={activeSection}
-            activeNavIndex={activeNavIndex}
-            onSelectSection={setActiveSection}
-            projectsCount={snapshot.projects.length}
             verifiedCount={verifiedCount}
-            totalVerifications={verifications.length}
-            coveredDomains={coveredDomains}
+            locale={locale}
             copiedEmail={copiedEmail}
             onCopyEmail={handleCopyEmail}
             onCopyDid={handleCopyDid}
           />
 
-          <div className="min-w-0 space-y-16 lg:space-y-24">
-            <HeroIdentityM1
-              snapshot={snapshot}
-              didWeb={didWeb}
-              keyFragment={keyFragment}
-              monogram={monogram}
-              verifiedCount={verifiedCount}
-              locale={locale}
-              copiedEmail={copiedEmail}
-              onCopyEmail={handleCopyEmail}
-            />
+          <EducationTimelineM2 educations={snapshot.educations} locale={locale} />
 
-            <EducationTimelineM2 educations={snapshot.educations} locale={locale} />
+          <CompetencyMatrixM3
+            skills={snapshot.skills}
+            projects={snapshot.projects}
+            achievements={snapshot.achievements}
+            activities={snapshot.activities}
+            verifications={snapshot.verifications}
+            locale={locale}
+          />
 
-            <CompetencyMatrixM3
-              skills={snapshot.skills}
-              projects={snapshot.projects}
-              achievements={snapshot.achievements}
-              activities={snapshot.activities}
-              verifications={snapshot.verifications}
-              locale={locale}
-            />
+          <ProjectsShowcaseM4
+            projects={snapshot.projects}
+            posts={snapshot.posts}
+            verificationMap={verificationMap}
+            domainName={profile.domainName}
+            keyFragment={keyFragment}
+            locale={locale}
+            onOpenQr={setQrState}
+          />
 
-            <ProjectsShowcaseM4
-              projects={snapshot.projects}
-              posts={snapshot.posts}
-              verificationMap={verificationMap}
-              domainName={profile.domainName}
-              keyFragment={keyFragment}
-              locale={locale}
-              onOpenQr={setQrState}
-            />
+          <CertificatesLedgerM5
+            achievements={snapshot.achievements}
+            verificationMap={verificationMap}
+            locale={locale}
+            onOpenQr={setQrState}
+          />
 
-            <CertificatesLedgerM5
-              achievements={snapshot.achievements}
-              verificationMap={verificationMap}
-              locale={locale}
-              onOpenQr={setQrState}
-            />
+          <ActivitiesTimelineM6 activities={snapshot.activities} locale={locale} />
 
-            <ActivitiesTimelineM6 activities={snapshot.activities} locale={locale} />
-
-            <EngineeringNotesM7 posts={snapshot.posts} locale={locale} />
-          </div>
+          <EngineeringNotesM7 posts={snapshot.posts} locale={locale} />
         </div>
       </div>
+
+      <FloatingGlassDock
+        items={quickNav}
+        activeSection={activeSection}
+        onSelect={setActiveSection}
+        locale={locale}
+      />
 
       {qrState.open && (
         <QrModal
@@ -286,7 +245,7 @@ export function PortfolioWorkspace({
         <div
           role="status"
           aria-live="polite"
-          className="toast-enter fixed bottom-5 right-5 z-40 rounded-xl border px-4 py-2.5 text-xs font-semibold"
+          className="toast-enter fixed bottom-24 right-5 z-50 rounded-xl border px-4 py-2.5 text-xs font-semibold"
           style={{
             backgroundColor: "var(--bg-canvas)",
             borderColor: "var(--accent-seal)",

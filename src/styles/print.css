@@ -47,7 +47,9 @@
     box-shadow: none !important;
     break-inside: avoid;
   }
-  .spotlight-card::before {
+  .spotlight-card::before,
+  .pass-3d-glare,
+  .floating-dock-shell {
     display: none !important;
   }
   @page {

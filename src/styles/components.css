@@ -239,3 +239,249 @@
   top: 0.75rem;
   border-radius: 6px;
 }
+
+/* ============================================================
+   Direction A: 3D Holographic Flip Identity Pass (.id.vn)
+============================================================ */
+.pass-3d-stage {
+  perspective: 1400px;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.pass-3d-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  --pass-gx: 50%;
+  --pass-gy: 50%;
+}
+
+.pass-3d-flipper {
+  position: relative;
+  width: 100%;
+  min-height: 368px;
+  transform-style: preserve-3d;
+  transition: transform 740ms var(--ease-out-expo);
+}
+
+.pass-3d-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.pass-3d-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: var(--pass-shadow);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.4rem;
+}
+
+.pass-3d-front {
+  background: var(--pass-front-bg);
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.pass-3d-back {
+  background: var(--pass-back-bg);
+  color: #f4f7fb;
+  border-color: rgba(96, 165, 250, 0.26);
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* Prevent backface hit-testing interception in Chromium/WebKit without cutting off 3D flip transition */
+.pass-3d-flipper:not(.is-flipped) .pass-3d-back {
+  pointer-events: none;
+}
+
+.pass-3d-flipper.is-flipped .pass-3d-front {
+  pointer-events: none;
+}
+
+.pass-3d-glare {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out-expo);
+  background:
+    radial-gradient(280px circle at var(--pass-gx) var(--pass-gy), rgba(255, 255, 255, 0.65), transparent 56%),
+    linear-gradient(120deg, transparent 24%, rgba(15, 76, 129, 0.08) 48%, rgba(14, 122, 77, 0.05) 54%, transparent 74%);
+}
+
+[data-theme="dark"] .pass-3d-front .pass-3d-glare,
+.pass-3d-back .pass-3d-glare {
+  background:
+    radial-gradient(300px circle at var(--pass-gx) var(--pass-gy), rgba(255, 255, 255, 0.24), transparent 56%),
+    linear-gradient(125deg, transparent 22%, rgba(96, 165, 250, 0.14) 46%, rgba(52, 211, 153, 0.09) 54%, transparent 76%);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .pass-3d-tilt.is-hovering .pass-3d-glare {
+    opacity: 1;
+  }
+}
+
+.pass-smart-chip {
+  width: 40px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #d7dde7 0%, #f8fafd 44%, #b3c1d4 100%);
+  border: 1px solid rgba(15, 76, 129, 0.24);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .pass-smart-chip {
+  background: linear-gradient(135deg, #374357 0%, #637799 45%, #242f40 100%);
+  border-color: rgba(147, 197, 253, 0.28);
+}
+
+/* Magnetic wrapper */
+.magnetic-wrap {
+  display: inline-flex;
+  will-change: transform;
+  transition: transform 220ms var(--ease-out-expo);
+}
+
+/* ============================================================
+   Direction A: Floating Glass Dock (macOS / Linear style)
+============================================================ */
+.floating-dock-shell {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 45;
+  max-width: calc(100vw - 16px);
+}
+
+.floating-glass-dock {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  padding: 5px 6px;
+  border-radius: 18px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--dock-border);
+  box-shadow: var(--dock-shadow);
+  overflow-x: auto;
+}
+
+.dock-item-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 39px;
+  height: 40px;
+  padding: 0 7px;
+  border-radius: 12px;
+  color: var(--ink-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  transform-origin: center bottom;
+  flex-shrink: 0;
+  transition:
+    transform 180ms var(--ease-out-expo),
+    background-color 160ms var(--ease-out-expo),
+    color 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo);
+}
+
+.dock-desktop-only {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .floating-glass-dock {
+    gap: 4px;
+    padding: 6px 8px;
+  }
+  .dock-item-btn {
+    min-width: 44px;
+    height: 42px;
+    padding: 0 10px;
+  }
+  .dock-desktop-only {
+    display: inline-flex;
+  }
+}
+
+.dock-item-btn:hover {
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+}
+
+.dock-item-btn.is-active {
+  color: var(--accent-seal);
+  background: var(--bg-seal);
+  border-color: rgba(15, 76, 129, 0.16);
+}
+
+[data-theme="dark"] .dock-item-btn.is-active {
+  border-color: rgba(96, 165, 250, 0.25);
+}
+
+.dock-item-btn.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  width: 14px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background-color: var(--accent-seal);
+}
+
+.dock-item-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: var(--ink-primary);
+  color: var(--bg-canvas);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-sheet);
+  transition:
+    opacity 140ms var(--ease-out-expo),
+    transform 140ms var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .dock-item-btn:hover .dock-item-tooltip,
+  .dock-item-btn:focus-visible .dock-item-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pass-3d-flipper,
+  .magnetic-wrap,
+  .dock-item-btn {
+    transition: none !important;
+  }
+  .pass-3d-tilt {
+    transform: none !important;
+  }
+}
+
