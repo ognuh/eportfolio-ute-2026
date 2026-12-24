@@ -472,7 +472,7 @@ export function ProjectsShowcaseM4({
 
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-                          {project.repoUrl && (
+                          {project.repoUrl ? (
                             <a
                               href={project.repoUrl}
                               target="_blank"
@@ -483,6 +483,18 @@ export function ProjectsShowcaseM4({
                               <span>GitHub</span>
                               <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
                             </a>
+                          ) : (
+                            <span
+                              className="inline-flex items-center text-[11px] font-medium"
+                              style={{ color: "var(--ink-muted)" }}
+                              title={
+                                locale === "vi"
+                                  ? "Mã nguồn được giữ riêng tư để bảo vệ quy tắc an toàn dữ liệu học sinh; vui lòng kiểm tra qua bản demo trực tiếp."
+                                  : "Source code kept private to protect student privacy rules; inspect via the live demo."
+                              }
+                            >
+                              {locale === "vi" ? "Mã nguồn riêng tư" : "Private repo"}
+                            </span>
                           )}
                           {project.evidenceUrl && (
                             <a

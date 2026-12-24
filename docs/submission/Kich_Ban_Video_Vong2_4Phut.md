@@ -20,7 +20,7 @@
 
 ### [00:40 - 01:45] Trải nghiệm M1 đến M7, Radar M3, Dự án thật M4 & Xuất CV PDF *(Kiên trình bày chính)*
 - **Màn hình:** Cuộn mượt qua `M2 -> M3 -> M4 -> M5 -> M6 -> M7`.
-  - Tại `M3`: bấm chuyển giữa các miền (`Dữ liệu 3/8`, `An toàn 6/8`, `Ứng dụng AI 7/8`) cho thấy Radar cập nhật đồng bộ.
+  - Tại `M3`: bấm chuyển giữa các miền (`Dữ liệu 4/8`, `An toàn 6/8`, `Ứng dụng AI 5/8`) cho thấy Radar cập nhật đồng bộ.
   - Tại `M4`: dừng 5 giây ở dự án `#01`, `#02` (Tư vấn tâm lý), `#03` (VisionArcade) với ảnh chụp giao diện thực tế và sơ đồ kiến trúc.
   - Bấm chuyển **Dark Mode**, sang **`/cv`** chọn mẫu in A4, rồi ghé qua **`/blueprint`** chỉ bố cục nhóm & nút in Phác thảo Vòng 1.
 - **Lời thoại gợi ý (Kiên):**
@@ -47,4 +47,4 @@
 ### [03:50 - 04:15] Tổng kết kỹ thuật & Lời chào *(Cả 2 thành viên)*
 - **Màn hình:** Mở nhanh `/api/health` (`storageEngine: "postgresql"`) và màn hình chính `https://phamhung08.id.vn`.
 - **Lời thoại gợi ý:**
-  > **Hưng & Kiên:** "Toàn bộ mã nguồn đã qua kiểm tra TypeScript, ESLint, 8 unit test mật mã/bảo mật trên GitHub Actions và hỗ trợ chạy tái lập bằng `docker compose up --build`. Nhóm **UTE-26T3** xin cảm ơn quý thầy cô đã lắng nghe và rất mong được trình bày tại Vòng Chung kết."
+  > **Hưng & Kiên:** "Toàn bộ mã nguồn đã qua kiểm tra TypeScript, ESLint, 16 unit test mật mã/bảo mật trên GitHub Actions và hỗ trợ chạy tái lập bằng `docker compose up --build`. Nhóm **UTE-26T3** xin cảm ơn quý thầy cô đã lắng nghe và rất mong được trình bày tại Vòng Chung kết."

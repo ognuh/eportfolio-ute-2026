@@ -143,7 +143,7 @@ export function CvTemplateAts({
             </div>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono-tech text-[11px] text-[#525c6a]">
               <span>{p.tools.join(", ")}</span>
-              {p.repoUrl && (
+              {p.repoUrl ? (
                 <a
                   href={p.repoUrl}
                   target="_blank"
@@ -151,6 +151,20 @@ export function CvTemplateAts({
                   className="text-[#0f4c81] underline decoration-[#cbd5e1] underline-offset-2"
                 >
                   GitHub
+                </a>
+              ) : (
+                <span className="font-sans text-[10.5px] text-[#525c6a]">
+                  {isEn ? "(Private repo)" : "(Mã nguồn riêng tư)"}
+                </span>
+              )}
+              {p.demoUrl && !p.repoUrl && (
+                <a
+                  href={p.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#0f4c81] underline decoration-[#cbd5e1] underline-offset-2"
+                >
+                  Demo
                 </a>
               )}
               {p.verifyCode && (

@@ -17,7 +17,7 @@ test("buildDomainEvidenceMap maps all 6 Circular 02/2025 domains with accurate s
 
   assert.deepEqual(
     [1, 2, 3, 4, 5, 6].map((c) => map[c].score),
-    [5, 5, 6, 7, 6, 6]
+    [4, 4, 5, 6, 5, 5]
   );
 
   // Domain 4 (Safety) must link to verifiable security projects/certificates

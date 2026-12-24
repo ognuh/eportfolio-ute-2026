@@ -29,18 +29,18 @@ Sản phẩm giải quyết trực tiếp bài toán **"Làm sao chứng minh n�
 ---
 
 ## 3. Bản đồ Năng lực số M3 (Thông tư 02/2025/TT-BGDĐT) & 3 Dự án thật M4
-Hồ sơ đại diện đánh giá trung thực theo thực tế sinh viên năm nhất K26 trên thang 8 bậc:
-- **Miền 1 (Khai thác dữ liệu và thông tin):** `5/8` (Nâng cao) - Lọc tài liệu kỹ thuật, đối chiếu CVE/tài liệu chuẩn và quản lý dữ liệu có cấu trúc trên Prisma/PostgreSQL.
-- **Miền 2 (Giao tiếp và hợp tác số):** `5/8` (Nâng cao) - Làm việc nhóm qua Git/GitHub, kỹ năng mềm, đọc hiểu tài liệu kỹ thuật tiếng Anh và quản trị danh tính `.id.vn`.
-- **Miền 3 (Sáng tạo nội dung số):** `6/8` (Nâng cao) - Xây dựng hoàn chỉnh ứng dụng web Next.js 15, TypeScript, Tailwind CSS, thiết kế hệ thống sạch, không AI slop.
-- **Miền 4 (An toàn):** `7/8` (Chuyên sâu) - Thiết kế luồng JWT thu hồi phiên (`RevokedToken`), cookie `__Host-`, chống CSRF `Origin`, rate-limit `429`, bảo vệ CSP và chữ ký số Ed25519.
-- **Miền 5 (Giải quyết vấn đề):** `6/8` (Nâng cao) - Xử lý luồng đồng bộ PostgreSQL/Fallback JSON, phân tích lỗi CSP/hydration và kiểm thử toàn vẹn dữ liệu.
-- **Miền 6 (Ứng dụng AI):** `6/8` (Nâng cao) - Tích hợp mô hình nhận diện bàn tay MediaPipe 21 khớp chạy cục bộ trên trình duyệt (`VisionArcade`), ứng dụng AI hỗ trợ kỹ thuật kèm quy trình kiểm chứng chéo bằng test tự động.
+Hồ sơ đại diện đánh giá trung thực, khiêm tốn theo thực tế sinh viên năm nhất K26 trên thang 8 bậc (chủ đích giữ dư địa Bậc 7-8 cho năm 3-4 và thực tập doanh nghiệp):
+- **Miền 1 (Khai thác dữ liệu và thông tin):** `4/8` (Trung cấp) - Lọc tài liệu kỹ thuật, thiết kế 11 bảng PostgreSQL/Prisma kèm composite index và kiểm thử Firestore Rules.
+- **Miền 2 (Giao tiếp và hợp tác số):** `4/8` (Trung cấp) - Làm việc nhóm Git/PR (`UTE-26T3`), quản trị định danh `.id.vn` + `did:web`, đọc hiểu tài liệu kỹ thuật tiếng Anh & viết tài liệu mã nguồn.
+- **Miền 3 (Sáng tạo nội dung số):** `5/8` (Nâng cao) - Xây dựng và triển khai hoàn chỉnh 3 ứng dụng web Next.js 15, React, TypeScript, Tailwind CSS (`0` lỗi lint/TS).
+- **Miền 4 (An toàn - Mũi nhọn):** `6/8` (Nâng cao) - Thiết kế luồng JWT thu hồi phiên (`RevokedToken`), cookie `__Host-`, chống CSRF `Origin`, rate-limit `429`, bảo vệ CSP, chữ ký số Ed25519 + WebCrypto Sandbox và băm SHA-256 recovery token.
+- **Miền 5 (Giải quyết vấn đề):** `5/8` (Nâng cao) - Xử lý luồng đồng bộ PostgreSQL/Fallback JSON, Docker/CI, phân tích lỗi CSP/hydration và tối ưu WebGL2 thời gian thực.
+- **Miền 6 (Ứng dụng AI):** `5/8` (Nâng cao) - Tích hợp mô hình nhận diện 21 khớp bàn tay MediaPipe chạy cục bộ trên trình duyệt (`VisionArcade`), luồng RAG và ứng dụng AI hỗ trợ kỹ thuật kèm kiểm chứng bằng `16` unit test tự động.
 
 **Ba dự án thật trong M4:**
-1. **`UTE-PRJ-2026-01` (Đã ký Ed25519):** *e-Portfolio Định danh số có Chữ ký Mật mã (`.id.vn`)* — Nền tảng dự thi hiện tại (`https://phamhung08.id.vn`).
-2. **`UTE-PRJ-2026-02` (Chờ BGK thử ký):** *Kênh Tư vấn Tâm lý Học đường Ẩn danh* (`https://du-an-tam-ly.vercel.app`) — Ứng dụng bảo vệ quyền riêng tư học sinh với token khôi phục băm SHA-256 và quy tắc bảo mật Firestore.
-3. **`UTE-PRJ-2026-03` (Chờ BGK thử ký):** *VisionArcade - Trò chơi Tương tác Cử chỉ Cục bộ* (`https://visionarcade.vercel.app`) — Xử lý thị giác máy tính 21 khớp tay cục bộ bằng MediaPipe kết hợp đồ họa WebGL2 Three.js.
+1. **`UTE-PRJ-2026-01` (Đã ký Ed25519):** *e-Portfolio Định danh số có Chữ ký Mật mã (`.id.vn`)* — Nền tảng dự thi hiện tại (`https://phamhung08.id.vn`, 11 bảng PostgreSQL, 16/16 unit test CI).
+2. **`UTE-PRJ-2026-02` (Chờ BGK thử ký):** *Kênh Tư vấn Tâm lý Học đường Ẩn danh* (`https://du-an-tam-ly.vercel.app`, mã nguồn riêng tư để bảo vệ quy tắc dữ liệu học sinh) — 2 phân hệ Cổng học sinh `HS-*` & Bảng điều phối AI/RAG với token khôi phục băm SHA-256 và kiểm thử Firestore Rules.
+3. **`UTE-PRJ-2026-03` (Chờ BGK thử ký):** *VisionArcade - Trò chơi Tương tác Cử chỉ Cục bộ* (`https://visionarcade.vercel.app`, mã nguồn công khai `github.com/ognuh/VisionArcade`) — Theo dõi 21 khớp tay cục bộ 100% trên trình duyệt bằng MediaPipe kết hợp WebGL2 Three.js.
 
 *(Ghi chú: Hai dự án `02` và `03` được chủ đích giữ trạng thái `PENDING` để Hội đồng trực tiếp kiểm thử thao tác ký duyệt Ed25519 tại `/verifier` mà không làm mất minh chứng đối chiếu.)*
 

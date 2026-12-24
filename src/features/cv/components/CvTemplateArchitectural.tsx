@@ -189,6 +189,30 @@ export function CvTemplateArchitectural({
               </p>
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono-tech text-[10px] text-[#555e68]">
                 <span>{p.tools.join(" / ")}</span>
+                {p.repoUrl ? (
+                  <a
+                    href={p.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#0f4c81] underline decoration-[#cbd5e1] underline-offset-2"
+                  >
+                    GitHub
+                  </a>
+                ) : (
+                  <span className="font-sans text-[10px] text-[#555e68]">
+                    {isEn ? "(Private repo)" : "(Mã nguồn riêng tư)"}
+                  </span>
+                )}
+                {p.demoUrl && !p.repoUrl && (
+                  <a
+                    href={p.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#0f4c81] underline decoration-[#cbd5e1] underline-offset-2"
+                  >
+                    Demo
+                  </a>
+                )}
                 {p.verifyCode && (
                   <a
                     href={`${baseUrl}/verify/${encodeURIComponent(p.verifyCode)}`}

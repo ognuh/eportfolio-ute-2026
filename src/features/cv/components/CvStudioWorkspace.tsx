@@ -213,8 +213,8 @@ export function CvStudioWorkspace({ snapshot }: { snapshot: PortfolioSnapshot })
     : "Làm việc nhóm 2 thành viên (UTE-26T3 theo luồng Git/PR), viết tài liệu kỹ thuật & thuyết trình phản biện, tự học và gỡ lỗi độc lập";
 
   const languageSummary = isEn
-    ? "Vietnamese (Native), Technical English (Reading official RFCs & docs: Next.js, W3C DID, Prisma, Firebase, MediaPipe)"
-    : "Tiếng Việt (Bản ngữ), Tiếng Anh chuyên ngành CNTT (đọc hiểu trực tiếp tài liệu gốc Next.js, W3C DID, Prisma, Firebase, MediaPipe)";
+    ? "Vietnamese (Native), English (Technical reading & documentation writing for Next.js, W3C DID, Prisma, Firebase, MediaPipe; basic spoken communication)"
+    : "Tiếng Việt (Bản ngữ), Tiếng Anh (Đọc hiểu tài liệu kỹ thuật gốc & viết tài liệu mã nguồn; giao tiếp cơ bản)";
 
   const activeTemplateMeta = templates.find((t) => t.id === template) || templates[0];
   const templateProps = {
