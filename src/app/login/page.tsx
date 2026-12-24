@@ -1,25 +1,98 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useAppContext } from "@/components/AppProviders";
 import { ShieldSealIcon } from "@/components/Icons";
+import type { TeddyStatus } from "@/features/auth/components/TeddyLoginMascot";
+
+const TeddyLoginMascot = dynamic(
+  () =>
+    import("@/features/auth/components/TeddyLoginMascot").then(
+      (mod) => mod.TeddyLoginMascot
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="archival-frame blueprint-canvas rounded-xl border h-[268px] sm:h-[284px] flex items-center justify-center text-xs font-mono-tech"
+        style={{
+          borderColor: "var(--border-hairline)",
+          color: "var(--ink-muted)",
+        }}
+      >
+        LOADING RIVE CHARACTER...
+      </div>
+    ),
+  }
+);
 
 export default function LoginPage() {
   const router = useRouter();
   const { setSession } = useAppContext();
+  const cardRef = useRef<HTMLDivElement | null>(null);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [authSucceeded, setAuthSucceeded] = useState(false);
+
+  // Rive State Machine controls
+  const [emailFocused, setEmailFocused] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
+  const [pointerTracking, setPointerTracking] = useState(false);
+  const [lookValue, setLookValue] = useState(50);
+  const [successTrigger, setSuccessTrigger] = useState(0);
+  const [failTrigger, setFailTrigger] = useState(0);
+
+  const isHandsUp = passwordFocused && !showPassword && !authSucceeded;
+  const isChecking =
+    !isHandsUp && !authSucceeded && (emailFocused || (passwordFocused && showPassword) || pointerTracking);
+
+  const mascotStatus: TeddyStatus = authSucceeded
+    ? "success"
+    : error && !emailFocused && !passwordFocused
+      ? "fail"
+      : isHandsUp
+        ? "hands_up"
+        : passwordFocused && showPassword
+          ? "peeking"
+          : isChecking
+            ? "checking"
+            : "idle";
+
+  const updateLookFromText = (text: string) => {
+    const ratio = Math.min(1, text.length / 26);
+    setLookValue(Math.round(ratio * 100));
+  };
+
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (emailFocused || passwordFocused || authSucceeded) return;
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect || rect.width <= 0) return;
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    setPointerTracking(true);
+    setLookValue(Math.round(ratio * 100));
+  };
+
+  const handleCardPointerLeave = () => {
+    setPointerTracking(false);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setEmailFocused(false);
+    setPasswordFocused(false);
+    setPointerTracking(false);
+
     if (!email.trim() || !password) {
       setError("Vui lòng nhập đầy đủ email và mật khẩu.");
+      setFailTrigger((n) => n + 1);
       return;
     }
 
@@ -33,25 +106,36 @@ export default function LoginPage() {
       const json = await res.json();
       if (!res.ok) {
         setError(json.error || "Đăng nhập không thành công.");
+        setFailTrigger((n) => n + 1);
         return;
       }
+
+      setAuthSucceeded(true);
+      setSuccessTrigger((n) => n + 1);
       setSession(json.user);
-      if (json.user.role === "ADMIN") {
-        router.push("/admin");
-      } else {
-        router.push("/verifier");
-      }
-      router.refresh();
+
+      // Brief pause so the user sees Teddy celebrate before navigating
+      const targetRoute = json.user.role === "ADMIN" ? "/admin" : "/verifier";
+      window.setTimeout(() => {
+        router.push(targetRoute);
+        router.refresh();
+      }, 700);
     } catch {
       setError("Không thể kết nối máy chủ xác thực. Vui lòng thử lại.");
+      setFailTrigger((n) => n + 1);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="max-w-md mx-auto space-y-6">
+    <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div
+        ref={cardRef}
+        onPointerMove={handleCardPointerMove}
+        onPointerLeave={handleCardPointerLeave}
+        className="max-w-md mx-auto space-y-5"
+      >
         <div className="space-y-2">
           <p className="font-mono-tech text-xs font-semibold" style={{ color: "var(--accent-seal)" }}>
             RBAC AUTHENTICATION
@@ -64,7 +148,16 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="dossier-panel p-6 space-y-4">
+        <TeddyLoginMascot
+          isChecking={isChecking}
+          isHandsUp={isHandsUp}
+          lookValue={lookValue}
+          successTrigger={successTrigger}
+          failTrigger={failTrigger}
+          status={mascotStatus}
+        />
+
+        <form onSubmit={handleSubmit} className="dossier-panel archival-frame p-6 space-y-4">
           <div className="space-y-1.5">
             <label htmlFor="login-email" className="block text-sm font-medium" style={{ color: "var(--ink-primary)" }}>
               Email tài khoản
@@ -74,7 +167,18 @@ export default function LoginPage() {
               type="email"
               autoComplete="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onFocus={() => {
+                setEmailFocused(true);
+                setPasswordFocused(false);
+                updateLookFromText(email);
+              }}
+              onBlur={() => setEmailFocused(false)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setEmail(next);
+                setError("");
+                updateLookFromText(next);
+              }}
               placeholder="Nhập email tài khoản"
               className="input-field"
               required
@@ -88,7 +192,12 @@ export default function LoginPage() {
               </label>
               <button
                 type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
+                onClick={() => {
+                  setShowPassword((prev) => !prev);
+                  if (!passwordFocused) {
+                    setPasswordFocused(true);
+                  }
+                }}
                 className="text-xs font-medium underline underline-offset-4"
                 style={{ color: "var(--accent-seal)" }}
               >
@@ -100,7 +209,18 @@ export default function LoginPage() {
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onFocus={() => {
+                setPasswordFocused(true);
+                setEmailFocused(false);
+                if (showPassword) updateLookFromText(password);
+              }}
+              onBlur={() => setPasswordFocused(false)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setPassword(next);
+                setError("");
+                if (showPassword) updateLookFromText(next);
+              }}
               placeholder="Nhập mật khẩu"
               className="input-field"
               required
@@ -121,13 +241,33 @@ export default function LoginPage() {
             </div>
           )}
 
+          {authSucceeded && (
+            <div
+              role="status"
+              className="p-3 rounded-lg border text-xs font-semibold"
+              style={{
+                backgroundColor: "var(--bg-seal)",
+                borderColor: "var(--accent-seal)",
+                color: "var(--accent-seal)",
+              }}
+            >
+              Xác thực thành công. Đang chuyển hướng vào bảng điều khiển...
+            </div>
+          )}
+
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || authSucceeded}
             className="btn-primary w-full text-sm"
           >
             <ShieldSealIcon />
-            <span>{loading ? "Đang xác thực..." : "Đăng nhập hệ thống"}</span>
+            <span>
+              {authSucceeded
+                ? "Đã xác thực"
+                : loading
+                  ? "Đang xác thực..."
+                  : "Đăng nhập hệ thống"}
+            </span>
           </button>
         </form>
 
