@@ -322,18 +322,6 @@ export default function LoginPage() {
               </span>
             </button>
           </form>
-
-          {/* Quiet Footer Strip for Competition Judges */}
-          <div
-            className="px-6 sm:px-8 py-3.5 border-t text-[11px] leading-relaxed"
-            style={{
-              backgroundColor: "var(--bg-surface)",
-              borderColor: "var(--border-hairline)",
-              color: "var(--ink-muted)",
-            }}
-          >
-            Tài khoản thử nghiệm cho Ban Giám khảo (Admin / Verifier) được cung cấp riêng qua biểu mẫu nộp bài theo quy định an toàn thông tin.
-          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
