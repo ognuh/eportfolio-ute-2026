@@ -30,12 +30,12 @@ Sản phẩm giải quyết trực tiếp bài toán **"Làm sao chứng minh n�
 
 ## 3. Bản đồ Năng lực số M3 (Thông tư 02/2025/TT-BGDĐT) & 3 Dự án thật M4
 Hồ sơ đại diện đánh giá trung thực theo thực tế sinh viên năm nhất K26 trên thang 8 bậc:
-- **Miền 1 (Khai thác dữ liệu và thông tin):** `3/8` (Trung cấp) - Lọc tài liệu kỹ thuật, đối chiếu CVE/tài liệu chuẩn và quản lý dữ liệu có cấu trúc trên Prisma/PostgreSQL.
-- **Miền 2 (Giao tiếp và hợp tác số):** `4/8` (Trung cấp) - Làm việc nhóm qua Git/GitHub, đọc hiểu tài liệu kỹ thuật tiếng Anh, quản trị danh tính `.id.vn`.
-- **Miền 3 (Sáng tạo nội dung số):** `6/8` (Nâng cao) - Xây dựng hoàn chỉnh ứng dụng web Next.js 15, TypeScript, Tailwind CSS, thiết kế hệ thống không AI slop.
-- **Miền 4 (An toàn):** `6/8` (Nâng cao) - Thiết kế luồng JWT thu hồi phiên (`RevokedToken`), cookie `__Host-`, chống CSRF `Origin`, rate-limit `429`, bảo vệ CSP và chữ ký số Ed25519.
+- **Miền 1 (Khai thác dữ liệu và thông tin):** `5/8` (Nâng cao) - Lọc tài liệu kỹ thuật, đối chiếu CVE/tài liệu chuẩn và quản lý dữ liệu có cấu trúc trên Prisma/PostgreSQL.
+- **Miền 2 (Giao tiếp và hợp tác số):** `5/8` (Nâng cao) - Làm việc nhóm qua Git/GitHub, kỹ năng mềm, đọc hiểu tài liệu kỹ thuật tiếng Anh và quản trị danh tính `.id.vn`.
+- **Miền 3 (Sáng tạo nội dung số):** `6/8` (Nâng cao) - Xây dựng hoàn chỉnh ứng dụng web Next.js 15, TypeScript, Tailwind CSS, thiết kế hệ thống sạch, không AI slop.
+- **Miền 4 (An toàn):** `7/8` (Chuyên sâu) - Thiết kế luồng JWT thu hồi phiên (`RevokedToken`), cookie `__Host-`, chống CSRF `Origin`, rate-limit `429`, bảo vệ CSP và chữ ký số Ed25519.
 - **Miền 5 (Giải quyết vấn đề):** `6/8` (Nâng cao) - Xử lý luồng đồng bộ PostgreSQL/Fallback JSON, phân tích lỗi CSP/hydration và kiểm thử toàn vẹn dữ liệu.
-- **Miền 6 (Ứng dụng AI):** `7/8` (Chuyên sâu) - Tích hợp mô hình nhận diện bàn tay MediaPipe 21 khớp chạy cục bộ trên trình duyệt (`VisionArcade`), ứng dụng AI hỗ trợ kỹ thuật kèm quy trình kiểm chứng chéo bằng test tự động.
+- **Miền 6 (Ứng dụng AI):** `6/8` (Nâng cao) - Tích hợp mô hình nhận diện bàn tay MediaPipe 21 khớp chạy cục bộ trên trình duyệt (`VisionArcade`), ứng dụng AI hỗ trợ kỹ thuật kèm quy trình kiểm chứng chéo bằng test tự động.
 
 **Ba dự án thật trong M4:**
 1. **`UTE-PRJ-2026-01` (Đã ký Ed25519):** *e-Portfolio Định danh số có Chữ ký Mật mã (`.id.vn`)* — Nền tảng dự thi hiện tại (`https://phamhung08.id.vn`).
@@ -52,7 +52,7 @@ Hồ sơ đại diện đánh giá trung thực theo thực tế sinh viên năm
   - Toàn bộ khóa bí mật (`JWT_SECRET`, `ED25519_PRIVATE_KEY_B64`, `DATABASE_URL`) nằm trong biến môi trường runtime; bật fail-closed trên production nếu thiếu cấu hình.
   - Chuỗi nhật ký `audit_logs` nối băm `prevHash -> entryHash` (SHA-256) ngăn chỉnh sửa ngược.
   - Không hiển thị số CCCD, địa chỉ nhà riêng hay mật khẩu người dùng thật.
-- **Kiểm thử tự động & CI/CD:** Tích hợp `npm test` (8 unit test mật mã, chống SSRF, rate-limit và toàn vẹn dữ liệu mẫu) cùng workflow `.github/workflows/ci.yml` kiểm tra `typecheck`, `lint` (`0` warnings), `test`, `docker compose config` và `next build` ở mỗi commit.
+- **Kiểm thử tự động & CI/CD:** Tích hợp `npm test` (16 unit test mật mã Ed25519/WebCrypto, kiểm chứng `.jsonld` ngoại tuyến, chống SSRF, rate-limit, truy vết M3 và toàn vẹn dữ liệu mẫu) cùng workflow `.github/workflows/ci.yml` kiểm tra `typecheck`, `lint` (`0` warnings), `test`, anti-slop, `docker compose config` và `next build` ở mỗi commit.
 
 ---
 
@@ -73,9 +73,9 @@ Hồ sơ đại diện đánh giá trung thực theo thực tế sinh viên năm
 ## 6. Cam kết Bản quyền, Trung thực Dữ liệu & Minh bạch AI (Mục 9 & Tiêu chí K7)
 Nhóm dự thi **UTE-26T3** xin cam kết trước Ban Tổ chức và Ban Giám khảo Cuộc thi e-Portfolio UTE Đà Nẵng × VNNIC 2026:
 1. Toàn bộ thông tin thành viên, bậc năng lực số M3, 3 dự án kỹ thuật M4, chứng thực tên miền `.id.vn` và kết quả kiểm thử đều là sự thật, không ngụy tạo chứng chỉ hoặc dữ liệu giả.
-2. Mã nguồn và tài liệu dự án do 2 thành viên nhóm **UTE-26T3** trực tiếp xây dựng, phối hợp kiểm thử và triển khai hoàn chỉnh cho Bảng A (Nhóm).
+2. Mã nguồn và tài liệu dự án do 2 thành viên nhóm **UTE-26T3** trực tiếp xây dựng, phối hợp kiểm thử và triển khai hoàn chỉnh cho Bảng A (Nhóm). Các thư viện mã nguồn mở (Next.js, React, Tailwind CSS, Prisma, `@rive-app/react-canvas`, `qrcode`, `bcryptjs`, `jose`, `zod`) và nhân vật minh họa tương tác trang đăng nhập `teddy-login.riv` (tác giả `JcToon / dexterc`, giấy phép **CC BY 4.0** trên Rive Community) đều được sử dụng đúng giấy phép và ghi rõ nguồn.
 3. Trong quá trình phát triển, nhóm có sử dụng công cụ AI (Antigravity / Gemini) để hỗ trợ rà soát kiến trúc, chuẩn hóa giao diện WCAG AA, viết unit test tự động và rà soát tài liệu; mọi mã nguồn và kết quả đầu ra đều được thành viên nhóm trực tiếp kiểm tra, chạy thử và chịu trách nhiệm hoàn toàn.
 
-*Đà Nẵng, ngày 18 tháng 12 năm 2026*  
+*Đà Nẵng, ngày 24 tháng 12 năm 2026*  
 **Đại diện Nhóm UTE-26T3:** **Phạm Nguyễn Hưng** (`26115053126321` - Lớp `26T3`)  
 **Thành viên Nhóm UTE-26T3:** **Phạm Trường Kiên** (`26115053126326` - Lớp `26T3`)

@@ -40,10 +40,11 @@ export function CandidateAvatar({
   if (showImage) {
     return (
       <div
-        className={`${sizeClass} rounded-[10px] border overflow-hidden shrink-0 relative ${className}`.trim()}
+        className={`${sizeClass} rounded-2xl border overflow-hidden shrink-0 relative ${className}`.trim()}
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-hairline)",
+          boxShadow: "var(--shadow-card)",
         }}
       >
         {isLocalAsset ? (
@@ -78,11 +79,12 @@ export function CandidateAvatar({
     <div
       role="img"
       aria-label={altText}
-      className={`${sizeClass} rounded-[10px] border flex items-center justify-center font-mono-tech ${textSizeClass} font-bold tracking-tight shrink-0 ${className}`.trim()}
+      className={`${sizeClass} rounded-2xl border flex items-center justify-center font-mono-tech ${textSizeClass} font-bold tracking-tight shrink-0 ${className}`.trim()}
       style={{
         backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-hairline)",
         color: "var(--ink-primary)",
+        boxShadow: "var(--shadow-card)",
       }}
     >
       {monogram}

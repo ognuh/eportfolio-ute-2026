@@ -111,36 +111,37 @@ export function ProjectPreviewImage({
   return (
     <div className="space-y-2.5">
       <div
-        className="rounded-xl border overflow-hidden shadow-[var(--shadow-card)]"
+        className="group/preview rounded-2xl border overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--border-control)] hover:shadow-[var(--shadow-sheet)]"
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-hairline)",
+          boxShadow: "var(--shadow-card)",
         }}
       >
-        {/* Minimal Browser Chrome Header (Zero External Mockup Assets) */}
+        {/* Clean Minimal Browser Header */}
         <div
-          className="px-3 py-2 border-b flex items-center justify-between gap-2"
+          className="px-3.5 py-2 border-b flex items-center justify-between gap-3"
           style={{
             backgroundColor: "var(--bg-canvas)",
             borderColor: "var(--border-hairline)",
           }}
         >
-          <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
+          <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
             <span
-              className="w-1.5 h-1.5 rounded-full"
+              className="w-2 h-2 rounded-full opacity-55"
               style={{ backgroundColor: "var(--border-control)" }}
             />
             <span
-              className="w-1.5 h-1.5 rounded-full opacity-70"
+              className="w-2 h-2 rounded-full opacity-40"
               style={{ backgroundColor: "var(--border-control)" }}
             />
             <span
-              className="w-1.5 h-1.5 rounded-full opacity-45"
+              className="w-2 h-2 rounded-full opacity-25"
               style={{ backgroundColor: "var(--border-control)" }}
             />
           </div>
           <span
-            className="font-mono-tech text-[9.5px] truncate px-2 py-0.5 rounded border"
+            className="font-mono-tech text-[10px] truncate px-2.5 py-0.5 rounded-full border"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-hairline)",
@@ -149,12 +150,7 @@ export function ProjectPreviewImage({
           >
             {activeView.displayUrl}
           </span>
-          <span
-            className="font-mono-tech text-[9px] font-semibold shrink-0 hidden sm:inline"
-            style={{ color: "var(--accent-seal)" }}
-          >
-            {activeView.modeTag}
-          </span>
+          <span className="w-8 shrink-0 hidden sm:block" aria-hidden="true" />
         </div>
 
         <button
@@ -180,12 +176,23 @@ export function ProjectPreviewImage({
             onError={() =>
               setFailedSrcs((prev) => ({ ...prev, [activeView.src]: true }))
             }
-            className={`media-fade-enter transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.015] ${
+            className={`media-fade-enter transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/preview:scale-[1.045] ${
               activeView.fitMode === "contain"
-                ? "object-contain"
+                ? "object-contain p-1"
                 : "object-cover object-top"
             }`}
           />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md border absolute right-3 bottom-3 opacity-0 translate-y-1 transition-all duration-200 group-hover/preview:opacity-100 group-hover/preview:translate-y-0"
+            style={{
+              backgroundColor: "rgba(14, 17, 22, 0.72)",
+              borderColor: "rgba(255, 255, 255, 0.16)",
+              color: "#ffffff",
+            }}
+          >
+            {isVi ? "Nhấn để phóng to" : "Click to zoom"}
+          </span>
         </button>
       </div>
 
@@ -195,7 +202,7 @@ export function ProjectPreviewImage({
           <div
             role="tablist"
             aria-label={isVi ? "Chọn góc nhìn sản phẩm" : "Select product view"}
-            className="inline-flex items-center gap-1 p-0.5 rounded-md border"
+            className="inline-flex items-center gap-1 p-0.5 rounded-xl border"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-hairline)",
@@ -210,7 +217,7 @@ export function ProjectPreviewImage({
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveIdx(idx)}
-                  className="px-2.5 py-1 rounded text-[11px] font-semibold transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985]"
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985]"
                   style={{
                     backgroundColor: selected
                       ? "var(--bg-canvas)"
@@ -228,7 +235,7 @@ export function ProjectPreviewImage({
           </div>
         ) : (
           <span
-            className="text-[11px] font-semibold px-2.5 py-1 rounded border truncate"
+            className="text-[11px] font-semibold px-3 py-1 rounded-full border truncate"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-hairline)",
@@ -242,7 +249,7 @@ export function ProjectPreviewImage({
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
-          className="text-[11px] font-semibold px-2.5 py-1 rounded border transition-colors hover:bg-[var(--bg-subtle)] shrink-0"
+          className="text-[11px] font-semibold px-3 py-1 rounded-lg border transition-colors hover:bg-[var(--bg-subtle)] shrink-0"
           style={{
             borderColor: "var(--border-hairline)",
             color: "var(--ink-secondary)",

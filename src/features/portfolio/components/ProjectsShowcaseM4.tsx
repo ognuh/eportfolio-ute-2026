@@ -232,10 +232,22 @@ export function ProjectsShowcaseM4({
                   className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-4 border-t"
                   style={{ borderColor: "var(--border-hairline)" }}
                 >
-                  <div className="space-y-2 min-w-0">
-                    <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-                      {project.tools.join(" / ")}
-                    </p>
+                  <div className="space-y-3 min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {project.tools.map((tool) => (
+                        <span
+                          key={tool}
+                          className="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full border"
+                          style={{
+                            backgroundColor: "var(--bg-canvas)",
+                            borderColor: "var(--border-hairline)",
+                            color: "var(--ink-secondary)",
+                          }}
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs">
                       {project.repoUrl && (
                         <a
@@ -442,9 +454,21 @@ export function ProjectsShowcaseM4({
                       className="space-y-3.5 pt-4 border-t"
                       style={{ borderColor: "var(--border-hairline)" }}
                     >
-                      <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-                        {project.tools.join(" / ")}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {project.tools.map((tool) => (
+                          <span
+                            key={tool}
+                            className="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full border"
+                            style={{
+                              backgroundColor: "var(--bg-surface)",
+                              borderColor: "var(--border-hairline)",
+                              color: "var(--ink-secondary)",
+                            }}
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
@@ -453,10 +477,11 @@ export function ProjectsShowcaseM4({
                               href={project.repoUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="font-semibold hover:underline underline-offset-4"
+                              className="inline-flex items-center gap-1 font-semibold hover:underline underline-offset-4"
                               style={{ color: "var(--ink-primary)" }}
                             >
-                              GitHub
+                              <span>GitHub</span>
+                              <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
                             </a>
                           )}
                           {project.evidenceUrl && (
@@ -464,10 +489,11 @@ export function ProjectsShowcaseM4({
                               href={project.evidenceUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="font-semibold hover:underline underline-offset-4"
+                              className="inline-flex items-center gap-1 font-semibold hover:underline underline-offset-4"
                               style={{ color: "var(--accent-seal)" }}
                             >
-                              {locale === "vi" ? "Xem trực tiếp" : "Live demo"}
+                              <span>{locale === "vi" ? "Xem trực tiếp" : "Live demo"}</span>
+                              <ExternalLinkIcon className="w-3 h-3 opacity-75 shrink-0" />
                             </a>
                           )}
                         </div>

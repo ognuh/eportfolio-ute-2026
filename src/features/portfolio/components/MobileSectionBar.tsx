@@ -35,7 +35,7 @@ export function MobileSectionBar({
     >
       <div className="relative max-w-[1240px] mx-auto">
         <div className="px-4 sm:px-6 pr-10 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5 py-2">
             {items.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -47,8 +47,9 @@ export function MobileSectionBar({
                   href={`#${item.id}`}
                   onClick={() => onSelect(item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className="relative min-h-[44px] px-2.5 inline-flex items-center gap-1.5 text-xs whitespace-nowrap transition-colors duration-150 shrink-0"
+                  className="min-h-[36px] px-3 rounded-full inline-flex items-center gap-1.5 text-xs whitespace-nowrap transition-colors duration-150 shrink-0"
                   style={{
+                    backgroundColor: isActive ? "var(--bg-seal)" : "transparent",
                     color: isActive ? "var(--ink-primary)" : "var(--ink-muted)",
                     fontWeight: isActive ? 600 : 500,
                   }}
@@ -62,13 +63,6 @@ export function MobileSectionBar({
                     {item.code}
                   </span>
                   <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`absolute bottom-0 left-2.5 right-2.5 h-[2px] origin-center transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-                    }`}
-                    style={{ backgroundColor: "var(--accent-seal)" }}
-                  />
                 </a>
               );
             })}
