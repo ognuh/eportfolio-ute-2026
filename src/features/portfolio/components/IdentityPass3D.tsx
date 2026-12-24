@@ -234,7 +234,7 @@ export function IdentityPass3D({
                   className="font-mono-tech text-[11px] mt-0.5 truncate"
                   style={{ color: "var(--ink-muted)" }}
                 >
-                  VNNIC eKYC · UTE Danang
+                  VNNIC eKYC / UTE Danang
                 </p>
               </div>
               <div className="pass-smart-chip" aria-hidden="true">
@@ -288,7 +288,7 @@ export function IdentityPass3D({
                     className="font-mono-tech text-xs font-semibold mt-0.5 truncate"
                     style={{ color: "var(--ink-primary)" }}
                   >
-                    {profile.studentId} · {profile.className}
+                    {profile.studentId} / {profile.className}
                   </p>
                 </div>
                 <div className="min-w-0">
@@ -311,7 +311,7 @@ export function IdentityPass3D({
               style={{ borderColor: "var(--border-hairline)" }}
             >
               <span className="font-mono-tech text-[11px]" style={{ color: "var(--ink-muted)" }}>
-                W3C did:web · SHA-256
+                W3C did:web / SHA-256
               </span>
               <button
                 type="button"
@@ -340,7 +340,7 @@ export function IdentityPass3D({
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold text-blue-300">
                   <ShieldSealIcon className="w-3.5 h-3.5 shrink-0" />
-                  <span>W3C DID · TRUST CHAIN</span>
+                  <span>W3C DID / TRUST CHAIN</span>
                 </span>
                 <span
                   className="font-mono-tech text-[11px] font-semibold px-2 py-0.5 rounded-md"
@@ -475,8 +475,8 @@ export function IdentityPass3D({
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px]">
         <span style={{ color: "var(--ink-muted)" }}>
           {isEn
-            ? "Tilt with cursor · Click card to inspect crypto proof"
-            : "Di chuột nghiêng 3D · Nhấn thẻ lật xem did:web / Ed25519"}
+            ? "Tilt with cursor / Click card to inspect crypto proof"
+            : "Di chuột nghiêng 3D / Nhấn thẻ lật xem did:web / Ed25519"}
         </span>
         <a
           href="/.well-known/did.json"

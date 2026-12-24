@@ -60,10 +60,10 @@ export function HeroIdentityM1({
               {isEn ? "National Digital Identity" : "Định danh số quốc gia"}
             </span>
             <span aria-hidden="true" style={{ color: "var(--border-control)" }}>
-              ·
+              /
             </span>
             <span className="font-mono-tech" style={{ color: "var(--ink-muted)" }}>
-              {profile.className} · UTE
+              {profile.className} / UTE
             </span>
           </div>
 

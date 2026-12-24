@@ -100,7 +100,7 @@ export function FloatingGlassDock({
               className={`dock-item-btn ${isActive ? "is-active" : ""}`}
             >
               <span className="dock-item-tooltip" aria-hidden="true">
-                {item.code} · {item.label}
+                {item.code} / {item.label}
               </span>
               <span className="font-mono-tech text-xs font-bold tracking-tight">
                 {item.code}
