@@ -104,10 +104,10 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.6rem 1.35rem;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  padding: 0.6rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
   border: 1px solid transparent;
@@ -129,10 +129,10 @@
   justify-content: center;
   gap: 0.45rem;
   min-height: 44px;
-  padding: 0.58rem 1.3rem;
-  border-radius: 9999px;
-  font-size: 0.84rem;
-  font-weight: 500;
+  padding: 0.58rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
   background-color: var(--btn-seal-bg);
   color: var(--btn-seal-fg);
   border: 1px solid transparent;
@@ -145,7 +145,7 @@
 
 .btn-seal:hover:not(:disabled) {
   background-color: var(--btn-seal-hover);
-  box-shadow: 0 8px 18px -10px rgba(215, 255, 0, 0.35);
+  box-shadow: 0 8px 18px -10px rgba(15, 76, 129, 0.55);
 }
 
 .btn-secondary {
@@ -154,11 +154,11 @@
   justify-content: center;
   gap: 0.45rem;
   min-height: 44px;
-  padding: 0.58rem 1.3rem;
-  border-radius: 9999px;
-  font-size: 0.84rem;
-  font-weight: 500;
-  background-color: transparent;
+  padding: 0.58rem 1.15rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--bg-canvas);
   color: var(--ink-primary);
   border: 1px solid var(--border-control);
   transition:
@@ -556,283 +556,13 @@
   .dock-item-btn,
   .dock-active-capsule,
   .avalanche-cell.is-changed,
-  .project-highlight-ring,
-  .slot-btn-face,
-  .sound-bars i,
-  .arch-exploded-layer,
-  .scan-beam {
+  .project-highlight-ring {
     transition: none !important;
     animation: none !important;
   }
   .pass-3d-tilt,
-  .magnetic-inner,
-  .pass-z-1,
-  .pass-z-2,
-  .pass-z-3 {
+  .magnetic-inner {
     transform: none !important;
   }
 }
-
-/* ============================================================
-   2026 Spatial Primitives (alche.studio inspired)
-   ============================================================ */
-.slot-btn-track {
-  position: relative;
-  display: inline-grid;
-  overflow: hidden;
-  line-height: 1.3;
-}
-
-.slot-btn-face {
-  grid-area: 1 / 1;
-  transition: transform 260ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 220ms ease;
-}
-
-.slot-btn-face-alt {
-  transform: translate3d(0, 108%, 0);
-  opacity: 0;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .slot-btn:hover .slot-btn-track > .slot-btn-face:first-child,
-  .slot-btn:focus-visible .slot-btn-track > .slot-btn-face:first-child {
-    transform: translate3d(0, -108%, 0);
-    opacity: 0;
-  }
-  .slot-btn:hover .slot-btn-face-alt,
-  .slot-btn:focus-visible .slot-btn-face-alt {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
-}
-
-/* Sound Gate 3-bar wave indicator */
-.sound-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 2.5px;
-  height: 14px;
-}
-
-.sound-bars i {
-  display: block;
-  width: 2px;
-  height: 5px;
-  border-radius: 9999px;
-  background-color: currentColor;
-  transition: height 180ms ease;
-}
-
-@keyframes soundBarWave {
-  0%, 100% { height: 4px; }
-  50% { height: 13px; }
-}
-
-.sound-bars.is-on i:nth-child(1) {
-  animation: soundBarWave 860ms ease-in-out infinite;
-}
-.sound-bars.is-on i:nth-child(2) {
-  animation: soundBarWave 640ms ease-in-out 180ms infinite;
-}
-.sound-bars.is-on i:nth-child(3) {
-  animation: soundBarWave 780ms ease-in-out 340ms infinite;
-}
-
-/* Multi-plane 2.5D Z-axis depth inside IdentityPass3D */
-.pass-z-plane {
-  transform-style: preserve-3d;
-}
-
-.pass-z-1 {
-  transform: translate3d(0, 0, 12px);
-}
-
-.pass-z-2 {
-  transform: translate3d(0, 0, 24px);
-}
-
-.pass-z-3 {
-  transform: translate3d(0, 0, 34px);
-}
-
-/* Depth-of-field backdrop push when CommandPalette opens */
-html[data-overlay-open="true"] main#main-content {
-  transform: scale(0.986);
-  filter: brightness(0.86);
-  transition: transform 240ms var(--ease-out-expo), filter 240ms ease;
-}
-
-main#main-content {
-  transition: transform 260ms var(--ease-out-expo), filter 260ms ease;
-  transform-origin: center top;
-}
-
-/* 2.5D Exploded Architecture Stack */
-.arch-exploded-stage {
-  perspective: 1200px;
-}
-
-.arch-exploded-layer {
-  transform-style: preserve-3d;
-  transition:
-    transform 420ms var(--ease-out-expo),
-    box-shadow 420ms var(--ease-out-expo),
-    border-color 240ms ease;
-}
-
-.arch-exploded-stage.is-exploded .arch-exploded-layer-0 {
-  transform: rotateX(22deg) rotateZ(-8deg) translate3d(0, -14px, 34px);
-  box-shadow: var(--shadow-overlay);
-}
-
-.arch-exploded-stage.is-exploded .arch-exploded-layer-1 {
-  transform: rotateX(22deg) rotateZ(-8deg) translate3d(0, 0, 14px);
-  box-shadow: var(--shadow-sheet);
-}
-
-.arch-exploded-stage.is-exploded .arch-exploded-layer-2 {
-  transform: rotateX(22deg) rotateZ(-8deg) translate3d(0, 14px, -8px);
-  box-shadow: var(--shadow-card);
-}
-
-/* Magnetic .jsonld drop chamber scan beam */
-@keyframes chamberScanBeam {
-  0% { transform: translateY(-100%); opacity: 0; }
-  20% { opacity: 0.9; }
-  80% { opacity: 0.9; }
-  100% { transform: translateY(220%); opacity: 0; }
-}
-
-.scan-beam {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 36px;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(215, 255, 0, 0.22),
-    transparent
-  );
-  animation: chamberScanBeam 1.2s var(--ease-out-expo) infinite;
-}
-
-/* AuditLog sequential pulse */
-@keyframes auditNodePulse {
-  0% { box-shadow: 0 0 0 0 rgba(215, 255, 0, 0.4); }
-  70% { box-shadow: 0 0 0 8px rgba(215, 255, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(215, 255, 0, 0); }
-}
-
-.audit-node-verified {
-  animation: auditNodePulse 0.75s var(--ease-out-expo) both;
-}
-
-/* Alche.studio pill outline SlotButtons */
-.alche-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  min-height: 46px;
-  padding: 0.65rem 1.5rem;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  border: 1px solid rgba(14, 17, 22, 0.38);
-  background: rgba(255, 255, 255, 0.65);
-  color: #0e1116;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition:
-    background-color 220ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    border-color 220ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    color 220ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    transform 160ms var(--ease-out-expo);
-}
-
-.alche-pill-btn:hover,
-.alche-pill-btn:focus-visible {
-  background-color: #0e1116;
-  border-color: #0e1116;
-  color: #ffffff;
-}
-
-[data-theme="dark"] .alche-pill-btn {
-  border-color: rgba(255, 255, 255, 0.42);
-  background: rgba(0, 0, 0, 0.28);
-  color: #ffffff;
-}
-
-[data-theme="dark"] .alche-pill-btn:hover,
-[data-theme="dark"] .alche-pill-btn:focus-visible {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #000000;
-}
-
-.alche-pill-btn-accent {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  min-height: 46px;
-  padding: 0.65rem 1.5rem;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  border: 1px solid var(--accent-seal);
-  background: rgba(15, 76, 129, 0.08);
-  color: var(--accent-seal);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition:
-    background-color 220ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    border-color 220ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    color 220ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    transform 160ms var(--ease-out-expo);
-}
-
-.alche-pill-btn-accent:hover,
-.alche-pill-btn-accent:focus-visible {
-  background-color: var(--accent-seal);
-  border-color: var(--accent-seal);
-  color: var(--accent-on-seal);
-}
-
-[data-theme="dark"] .alche-pill-btn-accent {
-  background: rgba(215, 255, 0, 0.1);
-  border-color: rgba(215, 255, 0, 0.68);
-  color: #d7ff00;
-}
-
-[data-theme="dark"] .alche-pill-btn-accent:hover,
-[data-theme="dark"] .alche-pill-btn-accent:focus-visible {
-  background-color: #d7ff00;
-  border-color: #d7ff00;
-  color: #000000;
-}
-
-/* Smoked-glass translucent surfaces floating on infinite black stage with crisp AA contrast */
-[data-theme="dark"] .dossier-panel {
-  background-color: rgba(6, 6, 8, 0.78);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: none;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-[data-theme="dark"] .monograph-card {
-  background-color: rgba(6, 6, 8, 0.78);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: none;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-
 

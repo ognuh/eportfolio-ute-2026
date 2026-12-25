@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import type { PortfolioSnapshot } from "@/types/portfolio";
 import { DIGITAL_DOMAINS } from "@/types/portfolio";
 import { useAppContext } from "@/components/AppProviders";
-import { getLensDisplayMeta } from "@/features/personalization/intent-engine";
 import {
   CheckIcon,
   CopyIcon,
@@ -26,20 +25,15 @@ import { CvTemplateArchitectural } from "./CvTemplateArchitectural";
 const EXCLUDED_STACK_ITEMS = new Set(["Node Test", "Firestore Rules"]);
 
 export function CvStudioWorkspace({ snapshot }: { snapshot: PortfolioSnapshot }) {
-  const { locale, lens, recordIntent } = useAppContext();
-  const lensPreset = getLensDisplayMeta(lens, locale).cvPreset;
-  const [template, setTemplate] = useState<CvTemplateId>(lensPreset.template);
-  const [density, setDensity] = useState<CvDensity>(lensPreset.density);
+  const { locale } = useAppContext();
+  const [template, setTemplate] = useState<CvTemplateId>("swiss");
+  const [density, setDensity] = useState<CvDensity>("compact");
   const [showQr, setShowQr] = useState<boolean>(true);
   const [showAvatar, setShowAvatar] = useState<boolean>(true);
   const [qrUrl, setQrUrl] = useState<string>("");
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [exportingPng, setExportingPng] = useState<boolean>(false);
   const { profile } = snapshot;
-
-  useEffect(() => {
-    recordIntent("open_cv");
-  }, [recordIntent]);
 
   const isEn = locale === "en";
   const githubDisplay = profile.githubUrl.replace(/^https?:\/\//, "");

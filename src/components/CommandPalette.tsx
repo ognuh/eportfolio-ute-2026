@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { CloseMarkIcon } from "@/components/Icons";
 import { useAppContext } from "@/components/AppProviders";
 import type { Locale } from "@/types/portfolio";
-import { emitSpatialHudToggle } from "@/lib/spatial-events";
-import { playTactileFeedback } from "@/lib/tactile-audio";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -30,8 +28,7 @@ export function CommandPalette({
   locale,
 }: CommandPaletteProps) {
   const router = useRouter();
-  const { toggleTheme, toggleLocale, soundEnabled, toggleSound, lens, setLensOverride } =
-    useAppContext();
+  const { toggleTheme, toggleLocale } = useAppContext();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedMsg, setCopiedMsg] = useState("");
@@ -40,7 +37,6 @@ export function CommandPalette({
 
   useEffect(() => {
     if (!open) {
-      document.documentElement.removeAttribute("data-overlay-open");
       setQuery("");
       setActiveIndex(0);
       setCopiedMsg("");
@@ -48,7 +44,6 @@ export function CommandPalette({
     }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    document.documentElement.setAttribute("data-overlay-open", "true");
     const t = setTimeout(() => inputRef.current?.focus(), 20);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -56,7 +51,6 @@ export function CommandPalette({
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      document.documentElement.removeAttribute("data-overlay-open");
       clearTimeout(t);
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -64,14 +58,12 @@ export function CommandPalette({
 
   const actions = useMemo<CommandAction[]>(() => {
     const go = (href: string) => {
-      playTactileFeedback("tick", 4);
       onClose();
       router.push(href);
     };
     const copy = async (text: string, label: string) => {
       try {
         await navigator.clipboard.writeText(text);
-        playTactileFeedback("detent", 6);
         setCopiedMsg(label);
         setTimeout(() => {
           setCopiedMsg("");
@@ -82,7 +74,6 @@ export function CommandPalette({
       }
     };
     const firePass = (action: "flip" | "tamper") => {
-      playTactileFeedback(action === "tamper" ? "fracture" : "flip", 8);
       onClose();
       if (window.location.pathname !== "/") {
         router.push("/");
@@ -94,67 +85,7 @@ export function CommandPalette({
       }
     };
 
-    const baseActions: CommandAction[] = [
-      {
-        id: "stage-lab",
-        group: isEn ? "Spatial 2026" : "Không gian 2026",
-        label: isEn ? "Open WebGL2 Stage Lab (Material & Quaternion)" : "Mở Stage Lab WebGL2 (Vật liệu & Quaternion)",
-        hint: "WebGL2",
-        run: () => {
-          playTactileFeedback("detent", 6);
-          emitSpatialHudToggle(true);
-          onClose();
-        },
-      },
-      {
-        id: "toggle-sound",
-        group: isEn ? "Spatial 2026" : "Không gian 2026",
-        label: soundEnabled
-          ? isEn
-            ? "Mute tactile sound feedback"
-            : "Tắt âm thanh tương tác (Web Audio)"
-          : isEn
-            ? "Enable tactile sound feedback"
-            : "Bật âm thanh tương tác (Web Audio)",
-        hint: soundEnabled ? "ON" : "OFF",
-        run: () => {
-          toggleSound();
-          onClose();
-        },
-      },
-      {
-        id: "lens-judge",
-        group: isEn ? "Adaptive Lens" : "Thấu kính sống",
-        label: isEn ? "Switch Lens: Judge / Rubric (Ed25519)" : "Chuyển thấu kính: Giám khảo (Ed25519 & K3)",
-        hint: lens === "JUDGE" ? "Active" : "JUDGE",
-        run: () => {
-          setLensOverride("JUDGE");
-          playTactileFeedback("detent", 6);
-          onClose();
-        },
-      },
-      {
-        id: "lens-recruiter",
-        group: isEn ? "Adaptive Lens" : "Thấu kính sống",
-        label: isEn ? "Switch Lens: Recruiter (1-page CV & Impact)" : "Chuyển thấu kính: Tuyển dụng (CV 1 trang)",
-        hint: lens === "RECRUITER" ? "Active" : "HR",
-        run: () => {
-          setLensOverride("RECRUITER");
-          playTactileFeedback("detent", 6);
-          onClose();
-        },
-      },
-      {
-        id: "lens-engineer",
-        group: isEn ? "Adaptive Lens" : "Thấu kính sống",
-        label: isEn ? "Switch Lens: Engineer (2.5D Stack & Notes)" : "Chuyển thấu kính: Kỹ sư (Kiến trúc 2.5D)",
-        hint: lens === "ENGINEER" ? "Active" : "DEV",
-        run: () => {
-          setLensOverride("ENGINEER");
-          playTactileFeedback("detent", 6);
-          onClose();
-        },
-      },
+    return [
       {
         id: "flip-3d-pass",
         group: isEn ? "Interactive" : "Tương tác sống",
@@ -174,7 +105,7 @@ export function CommandPalette({
       {
         id: "toggle-theme",
         group: isEn ? "Interactive" : "Tương tác sống",
-        label: isEn ? "Toggle Dark Stage / Light Editorial" : "Đổi Sân khấu tối / Giấy sáng",
+        label: isEn ? "Toggle Light / Dark theme" : "Đổi giao diện Sáng / Tối",
         hint: "Theme",
         run: () => {
           toggleTheme();
@@ -289,22 +220,7 @@ export function CommandPalette({
         run: () => copy(`did:web:${domainName}`, "Đã sao chép DID"),
       },
     ];
-
-    const priorityByLens: Record<typeof lens, string[]> = {
-      JUDGE: ["tamper-sandbox", "verify", "tamper-3d-pass", "blueprint", "flip-3d-pass"],
-      RECRUITER: ["cv", "copy-email", "m4", "lens-recruiter", "toggle-locale"],
-      ENGINEER: ["stage-lab", "m4", "m7", "copy-did", "toggle-sound"],
-    };
-    const topIds = priorityByLens[lens] || [];
-    return [...baseActions].sort((a, b) => {
-      const ia = topIds.indexOf(a.id);
-      const ib = topIds.indexOf(b.id);
-      if (ia !== -1 && ib !== -1) return ia - ib;
-      if (ia !== -1) return -1;
-      if (ib !== -1) return 1;
-      return 0;
-    });
-  }, [domainName, isEn, lens, onClose, router, setLensOverride, soundEnabled, toggleLocale, toggleSound, toggleTheme]);
+  }, [domainName, isEn, onClose, router, toggleLocale, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

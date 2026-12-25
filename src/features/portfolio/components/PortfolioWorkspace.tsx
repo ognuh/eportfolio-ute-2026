@@ -6,7 +6,6 @@ import type { PortfolioSnapshot } from "@/types/portfolio";
 import { useAppContext } from "@/components/AppProviders";
 import { SECTION_IDS, type QrDialogState } from "../types";
 import { FloatingGlassDock } from "./FloatingGlassDock";
-import { emitSpatialSection } from "@/lib/spatial-events";
 import { HeroIdentityM1 } from "./HeroIdentityM1";
 import { EducationTimelineM2 } from "./EducationTimelineM2";
 import { CompetencyMatrixM3 } from "./CompetencyMatrixM3";
@@ -69,13 +68,6 @@ export function PortfolioWorkspace({
     ],
     [locale]
   );
-
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.documentElement.setAttribute("data-current-section", activeSection);
-    const idx = Math.max(0, SECTION_IDS.indexOf(activeSection as (typeof SECTION_IDS)[number]));
-    emitSpatialSection({ sectionId: activeSection, sectionIndex: idx });
-  }, [activeSection]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -175,8 +167,17 @@ export function PortfolioWorkspace({
 
   return (
     <div className="relative w-full">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-20">
-        <div className="min-w-0 space-y-24 lg:space-y-36">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[440px] -z-10 opacity-75"
+        style={{
+          background:
+            "radial-gradient(64% 74% at 62% 0%, var(--bg-seal) 0%, transparent 72%)",
+        }}
+      />
+
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-16 pb-16">
+        <div className="min-w-0 space-y-20 lg:space-y-28">
           <HeroIdentityM1
             snapshot={snapshot}
             didWeb={didWeb}

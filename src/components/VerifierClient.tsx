@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { VerificationBadge } from "@/components/VerificationBadge";
-import { HoldToSealButton } from "@/components/HoldToSealButton";
+import { ShieldSealIcon } from "@/components/Icons";
 import type { VerificationRecord } from "@/types/portfolio";
 
 interface EnrichedVerification extends VerificationRecord {
@@ -274,13 +274,19 @@ export function VerifierClient({
                     }
                   />
                   <div className="flex flex-wrap gap-2 pt-1">
-                    <HoldToSealButton
+                    <button
+                      type="button"
                       disabled={busyCode === item.verifyCode}
-                      busy={busyCode === item.verifyCode}
-                      label="Ký xác thực Ed25519"
-                      busyLabel="Đang ký số..."
-                      onConfirm={() => handleDecision(item.verifyCode, "VERIFIED")}
-                    />
+                      onClick={() => handleDecision(item.verifyCode, "VERIFIED")}
+                      className="btn-seal text-xs"
+                    >
+                      <ShieldSealIcon />
+                      <span>
+                        {busyCode === item.verifyCode
+                          ? "Đang ký số..."
+                          : "Ký xác thực Ed25519"}
+                      </span>
+                    </button>
                     <button
                       type="button"
                       disabled={busyCode === item.verifyCode}

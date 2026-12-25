@@ -53,17 +53,8 @@
   }
   .spotlight-card::before,
   .pass-3d-glare,
-  .floating-dock-shell,
-  .scan-beam,
-  canvas {
+  .floating-dock-shell {
     display: none !important;
-  }
-  main#main-content {
-    transform: none !important;
-    filter: none !important;
-  }
-  .arch-exploded-layer {
-    transform: none !important;
   }
   @page {
     size: A4;

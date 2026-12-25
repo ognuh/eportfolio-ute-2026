@@ -11,9 +11,6 @@ import {
   MoonModeIcon,
   SunModeIcon,
 } from "@/components/Icons";
-import { emitSpatialHudToggle } from "@/lib/spatial-events";
-import { playTactileFeedback } from "@/lib/tactile-audio";
-import type { AdaptiveLens } from "@/features/personalization/intent-engine";
 
 const CommandPalette = dynamic(
   () => import("@/components/CommandPalette").then((mod) => mod.CommandPalette),
@@ -25,78 +22,16 @@ interface SiteHeaderProps {
   ownerName: string;
 }
 
-const SECTION_SHORTCUTS = [
-  { id: "m1-dinh-danh", code: "M1" },
-  { id: "m2-hoc-van", code: "M2" },
-  { id: "m3-nang-luc", code: "M3" },
-  { id: "m4-du-an", code: "M4" },
-  { id: "m5-chung-chi", code: "M5" },
-  { id: "m6-hoat-dong", code: "M6" },
-  { id: "m7-nhat-ky", code: "M7" },
-];
-
-const LENS_CYCLE: AdaptiveLens[] = ["JUDGE", "RECRUITER", "ENGINEER"];
-
-function lensShortTag(lens: AdaptiveLens): string {
-  if (lens === "RECRUITER") return "HR";
-  if (lens === "ENGINEER") return "DEV";
-  return "JUDGE";
-}
-
 export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const {
-    theme,
-    toggleTheme,
-    locale,
-    toggleLocale,
-    session,
-    setSession,
-    soundEnabled,
-    toggleSound,
-    lens,
-    lensMode,
-    setLensOverride,
-  } = useAppContext();
+  const { theme, toggleTheme, locale, toggleLocale, session, setSession } = useAppContext();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [showSoundPrompt, setShowSoundPrompt] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
-
-  const brandBase = domainName.split(".")[0]?.toUpperCase() || "PHAMHUNG08";
-  const brandSuffix = domainName.includes(".") ? `.${domainName.split(".").slice(1).join(".")}` : "";
 
   useEffect(() => {
     setMobileOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (pathname !== "/") {
-      setShowSoundPrompt(false);
-      return;
-    }
-    try {
-      if (window.sessionStorage.getItem("ep-sound-prompted") === "1") {
-        return;
-      }
-      setShowSoundPrompt(true);
-    } catch {
-      setShowSoundPrompt(false);
-    }
-
-    const onScroll = () => {
-      if (window.scrollY > 120) {
-        setShowSoundPrompt(false);
-        try {
-          window.sessionStorage.setItem("ep-sound-prompted", "1");
-        } catch {
-          // Ignore storage failures
-        }
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
   useEffect(() => {
@@ -127,30 +62,11 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
-  const dismissSoundPrompt = (enableAudio: boolean) => {
-    setShowSoundPrompt(false);
-    try {
-      window.sessionStorage.setItem("ep-sound-prompted", "1");
-    } catch {
-      // Ignore storage failures
-    }
-    if (enableAudio && !soundEnabled) {
-      toggleSound();
-    }
-  };
-
-  const cycleLens = () => {
-    const idx = LENS_CYCLE.indexOf(lens);
-    const next = LENS_CYCLE[(idx + 1) % LENS_CYCLE.length];
-    setLensOverride(next);
-    playTactileFeedback("detent", 6);
-  };
-
   const navItems = [
     { href: "/", label: locale === "vi" ? "Hồ sơ" : "Portfolio" },
-    { href: "/blueprint", label: locale === "vi" ? "Phác thảo" : "Blueprint" },
+    { href: "/blueprint", label: locale === "vi" ? "Phác thảo V1" : "Blueprint" },
     { href: "/verify", label: locale === "vi" ? "Xác thực" : "Verify" },
-    { href: "/cv", label: locale === "vi" ? "CV" : "Resume" },
+    { href: "/cv", label: locale === "vi" ? "CV / PDF" : "Resume" },
     ...(session?.role === "ADMIN"
       ? [{ href: "/admin", label: locale === "vi" ? "Quản trị" : "Admin" }]
       : []),
@@ -166,27 +82,25 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
     router.refresh();
   };
 
-  const headerBg =
-    theme === "dark"
-      ? "linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 100%)"
-      : "linear-gradient(180deg, rgba(252, 252, 251, 0.88) 0%, rgba(252, 252, 251, 0) 100%)";
-
   return (
     <>
       <header
-        className="no-print sticky top-0 z-40"
-        style={{ background: headerBg }}
+        className="no-print sticky top-0 z-40 border-b backdrop-blur-md"
+        style={{
+          backgroundColor:
+            theme === "dark" ? "rgba(14, 14, 16, 0.9)" : "rgba(252, 252, 251, 0.92)",
+          borderColor: "var(--border-hairline)",
+        }}
       >
         <div
           aria-hidden="true"
-          className="scroll-progress-bar no-print absolute top-0 left-0 right-0 h-[1.5px] pointer-events-none"
+          className="scroll-progress-bar no-print absolute bottom-0 left-0 right-0 h-[2px] pointer-events-none"
           style={{ backgroundColor: "var(--accent-seal)" }}
         />
-
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="flex items-center gap-2 min-h-[44px] min-w-0"
+            className="flex items-center gap-2 min-h-[44px] min-w-0 flex-1 lg:flex-none"
             aria-label={`${ownerName} (${domainName})`}
             title={
               locale === "vi"
@@ -195,29 +109,16 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             }
           >
             <span
-              className="text-xs font-semibold uppercase tracking-[0.14em] whitespace-nowrap"
+              className="font-mono-tech font-semibold text-sm tracking-tight truncate"
               style={{ color: "var(--ink-primary)" }}
             >
-              {brandBase}
+              {domainName}
             </span>
-            <span
-              aria-hidden="true"
-              className="w-1.5 h-1.5 rounded-full shrink-0"
-              style={{ backgroundColor: "var(--accent-seal)" }}
-            />
-            {brandSuffix && (
-              <span
-                className="hidden sm:inline font-mono-tech text-[11px] tracking-[0.06em] whitespace-nowrap"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                / {brandSuffix}
-              </span>
-            )}
           </Link>
 
           <nav
             aria-label={locale === "vi" ? "Điều hướng chính" : "Primary navigation"}
-            className="hidden lg:flex items-center gap-5"
+            className="hidden lg:flex items-center gap-1"
           >
             {navItems.map((item) => {
               const active =
@@ -229,19 +130,19 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                   onMouseEnter={() => router.prefetch(item.href)}
                   onFocus={() => router.prefetch(item.href)}
                   aria-current={active ? "page" : undefined}
-                  className="group relative min-h-[40px] inline-flex items-center text-[11.5px] tracking-[0.08em] uppercase transition-colors duration-150 whitespace-nowrap hover:text-[var(--ink-primary)]"
+                  className="group relative min-h-[44px] px-3 inline-flex items-center text-sm transition-colors duration-150 whitespace-nowrap hover:text-[var(--ink-primary)]"
                   style={{
                     color: active ? "var(--ink-primary)" : "var(--ink-muted)",
-                    fontWeight: active ? 500 : 400,
+                    fontWeight: active ? 600 : 500,
                   }}
                 >
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute bottom-1 left-0 right-0 h-[1px] origin-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`absolute bottom-0 left-3 right-3 h-[2px] origin-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       active
                         ? "scale-x-100 opacity-100"
-                        : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-50"
+                        : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-45"
                     }`}
                     style={{ backgroundColor: "var(--accent-seal)" }}
                   />
@@ -250,71 +151,30 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={cycleLens}
-              title={
-                locale === "vi"
-                  ? "Đổi nhanh thấu kính thích ứng (Giám khảo / Tuyển dụng / Kỹ sư)"
-                  : "Cycle adaptive lens (Judge / Recruiter / Engineer)"
-              }
-              className="hidden lg:inline-flex h-8 px-3 rounded-full border items-center gap-1.5 font-mono-tech text-[10px] tracking-[0.08em] uppercase transition-colors hover:border-[var(--accent-seal)] backdrop-blur-md"
+              onClick={() => setPaletteOpen(true)}
+              className="hidden sm:inline-flex min-h-[36px] px-3 rounded-lg border items-center gap-1.5 font-mono-tech text-[11px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
               style={{
-                backgroundColor: "var(--dock-bg)",
+                backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-hairline)",
-                color: "var(--ink-secondary)",
+                color: "var(--ink-muted)",
               }}
-            >
-              <span style={{ color: "var(--ink-muted)" }}>LENS:</span>
-              <span style={{ color: "var(--accent-seal)" }}>{lensShortTag(lens)}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleSound}
-              aria-pressed={soundEnabled}
-              title={
-                soundEnabled
-                  ? locale === "vi"
-                    ? "Tắt âm thanh tương tác"
-                    : "Mute tactile audio"
-                  : locale === "vi"
-                    ? "Bật âm thanh tương tác (Web Audio)"
-                    : "Enable tactile audio (Web Audio)"
-              }
               aria-label={
-                soundEnabled
-                  ? locale === "vi"
-                    ? "Tắt âm thanh tương tác"
-                    : "Mute tactile audio"
-                  : locale === "vi"
-                    ? "Bật âm thanh tương tác"
-                    : "Enable tactile audio"
+                locale === "vi"
+                  ? "Mở bảng điều hướng nhanh (Ctrl+K)"
+                  : "Open quick command palette (Ctrl+K)"
               }
-              className="w-10 h-10 rounded-full border inline-flex items-center justify-center transition-transform duration-150 hover:scale-105 backdrop-blur-md"
-              style={{
-                backgroundColor: "var(--dock-bg)",
-                borderColor: soundEnabled ? "var(--accent-seal)" : "var(--border-hairline)",
-                color: soundEnabled ? "var(--accent-seal)" : "var(--ink-primary)",
-              }}
             >
-              <span className={`sound-bars ${soundEnabled ? "is-on" : ""}`} aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
+              <span>Ctrl K</span>
             </button>
 
             <button
               type="button"
               onClick={toggleLocale}
-              className="hidden sm:inline-flex h-10 px-3 rounded-full border items-center justify-center font-mono-tech text-[10.5px] font-medium tracking-[0.08em] transition-colors hover:border-[var(--border-control)] backdrop-blur-md"
-              style={{
-                backgroundColor: "var(--dock-bg)",
-                borderColor: "var(--border-hairline)",
-                color: "var(--ink-secondary)",
-              }}
+              className="hidden sm:inline-flex min-h-[44px] min-w-[40px] px-2.5 rounded-lg items-center justify-center text-xs font-semibold transition-colors hover:bg-[var(--bg-subtle)]"
+              style={{ color: "var(--ink-secondary)" }}
               aria-label={
                 locale === "vi" ? "Chuyển sang tiếng Anh" : "Switch to Vietnamese"
               }
@@ -325,12 +185,8 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-10 h-10 rounded-full border inline-flex items-center justify-center transition-colors hover:border-[var(--border-control)] backdrop-blur-md"
-              style={{
-                backgroundColor: "var(--dock-bg)",
-                borderColor: "var(--border-hairline)",
-                color: "var(--ink-secondary)",
-              }}
+              className="min-h-[44px] min-w-[44px] rounded-lg inline-flex items-center justify-center transition-colors hover:bg-[var(--bg-subtle)]"
+              style={{ color: "var(--ink-secondary)" }}
               aria-label={
                 theme === "light"
                   ? locale === "vi"
@@ -349,12 +205,12 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="alche-pill-btn text-[11px] min-h-[38px] px-4 py-1.5"
+                  className="btn-secondary text-xs py-1.5 px-3.5 min-h-[38px]"
                 >
                   {locale === "vi" ? "Đăng xuất" : "Sign out"} ({session.role})
                 </button>
               ) : (
-                <Link href="/login" className="alche-pill-btn text-[11px] min-h-[38px] px-4 py-1.5">
+                <Link href="/login" className="btn-secondary text-xs py-1.5 px-3.5 min-h-[38px]">
                   {locale === "vi" ? "Đăng nhập" : "Sign in"}
                 </Link>
               )}
@@ -366,75 +222,25 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={
-                mobileOpen
-                  ? locale === "vi"
-                    ? "Đóng trình đơn"
-                    : "Close menu"
-                  : locale === "vi"
-                    ? "Mở trình đơn"
-                    : "Open menu"
-              }
-              className="lg:hidden w-10 h-10 rounded-full border inline-flex items-center justify-center shrink-0 backdrop-blur-md transition-colors hover:border-[var(--border-control)]"
-              style={{
-                backgroundColor: "var(--dock-bg)",
-                borderColor: mobileOpen ? "var(--accent-seal)" : "var(--border-hairline)",
-                color: "var(--ink-primary)",
-              }}
+              className="lg:hidden min-h-[44px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 hover:bg-[var(--bg-subtle)]"
+              style={{ color: "var(--ink-primary)" }}
             >
-              {mobileOpen ? <CloseMarkIcon className="w-4 h-4" /> : <MenuLinesIcon className="w-4 h-4" />}
+              {mobileOpen ? <CloseMarkIcon /> : <MenuLinesIcon />}
+              <span>Menu</span>
             </button>
           </div>
         </div>
-
-        {/* Non-blocking subtle Sound Gate Prompt Pill */}
-        {showSoundPrompt && !mobileOpen && (
-          <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 flex justify-end pt-1 pointer-events-none">
-            <div
-              role="region"
-              aria-label={locale === "vi" ? "Gợi ý âm thanh tương tác" : "Audio prompt"}
-              className="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border backdrop-blur-xl text-[10.5px]"
-              style={{
-                backgroundColor: "var(--dock-bg)",
-                borderColor: "var(--border-hairline)",
-                color: "var(--ink-secondary)",
-              }}
-            >
-              <span className="font-mono-tech uppercase tracking-[0.08em]">
-                {locale === "vi" ? "SOUND // Bật âm thanh?" : "SOUND // Enable audio?"}
-              </span>
-              <button
-                type="button"
-                onClick={() => dismissSoundPrompt(true)}
-                className="font-mono-tech font-semibold uppercase tracking-[0.08em] px-2 py-0.5 rounded-full"
-                style={{
-                  backgroundColor: "var(--accent-seal)",
-                  color: "var(--accent-on-seal)",
-                }}
-              >
-                ON
-              </button>
-              <button
-                type="button"
-                onClick={() => dismissSoundPrompt(false)}
-                className="font-mono-tech uppercase tracking-[0.08em] hover:underline"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                SKIP
-              </button>
-            </div>
-          </div>
-        )}
 
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
             role="dialog"
             aria-label={locale === "vi" ? "Trình đơn di động" : "Mobile navigation"}
-            className="drawer-enter lg:hidden border-t border-b px-5 py-5 space-y-5 backdrop-blur-2xl"
+            className="drawer-enter lg:hidden border-t px-4 py-4 space-y-3"
             style={{
-              backgroundColor: theme === "dark" ? "rgba(0, 0, 0, 0.94)" : "rgba(252, 252, 251, 0.96)",
+              backgroundColor: "var(--bg-canvas)",
               borderColor: "var(--border-hairline)",
+              boxShadow: "var(--shadow-overlay)",
             }}
           >
             <div className="flex flex-col gap-1">
@@ -448,137 +254,51 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
                     onMouseEnter={() => router.prefetch(item.href)}
                     onFocus={() => router.prefetch(item.href)}
                     aria-current={active ? "page" : undefined}
-                    className="min-h-[44px] px-2 flex items-center justify-between text-base font-light tracking-tight border-b"
+                    className="min-h-[44px] px-3 rounded-md flex items-center text-sm"
                     style={{
-                      borderColor: "var(--border-hairline)",
-                      color: active ? "var(--accent-seal)" : "var(--ink-primary)",
+                      backgroundColor: active ? "var(--bg-subtle)" : "transparent",
+                      color: active ? "var(--ink-primary)" : "var(--ink-secondary)",
+                      fontWeight: active ? 600 : 500,
                     }}
                   >
-                    <span>{item.label}</span>
-                    {active && <span className="font-mono-tech text-[10px]">ACTIVE</span>}
+                    {item.label}
                   </Link>
                 );
               })}
             </div>
-
-            {pathname === "/" && (
-              <div className="space-y-2">
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.12em]" style={{ color: "var(--ink-muted)" }}>
-                  {locale === "vi" ? "Phân cảnh M1 - M7" : "Sections M1 - M7"}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {SECTION_SHORTCUTS.map((s) => (
-                    <a
-                      key={s.id}
-                      href={`#${s.id}`}
-                      onClick={() => setMobileOpen(false)}
-                      className="h-8 px-3 rounded-full border font-mono-tech text-[11px] inline-flex items-center"
-                      style={{
-                        borderColor: "var(--border-hairline)",
-                        color: "var(--ink-secondary)",
-                      }}
-                    >
-                      {s.code}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="space-y-2">
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.12em]" style={{ color: "var(--ink-muted)" }}>
-                {locale === "vi" ? "Thấu kính thích ứng" : "Adaptive Lens"} ({lensMode.toUpperCase()})
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLensOverride(null);
-                    playTactileFeedback("tick", 4);
-                  }}
-                  className="h-8 px-3 rounded-full border font-mono-tech text-[10.5px]"
-                  style={{
-                    borderColor: lensMode === "auto" ? "var(--accent-seal)" : "var(--border-hairline)",
-                    color: lensMode === "auto" ? "var(--accent-seal)" : "var(--ink-muted)",
-                  }}
-                >
-                  Auto
-                </button>
-                {LENS_CYCLE.map((opt) => {
-                  const active = lens === opt;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      onClick={() => {
-                        setLensOverride(opt);
-                        playTactileFeedback("detent", 6);
-                      }}
-                      className="h-8 px-3 rounded-full border text-[11px]"
-                      style={{
-                        borderColor: active ? "var(--accent-seal)" : "var(--border-hairline)",
-                        color: active ? "var(--accent-seal)" : "var(--ink-secondary)",
-                        backgroundColor: active ? "var(--bg-seal)" : "transparent",
-                      }}
-                    >
-                      {opt === "JUDGE"
-                        ? locale === "vi"
-                          ? "Giám khảo"
-                          : "Judge"
-                        : opt === "RECRUITER"
-                          ? locale === "vi"
-                            ? "Tuyển dụng"
-                            : "Recruiter"
-                          : locale === "vi"
-                            ? "Kỹ sư"
-                            : "Engineer"}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  emitSpatialHudToggle(true);
-                }}
-                className="btn-secondary text-xs min-h-[40px]"
-              >
-                Stage Lab
-              </button>
+            <div
+              className="pt-3 border-t flex flex-col gap-2"
+              style={{ borderColor: "var(--border-hairline)" }}
+            >
               <button
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
                   setPaletteOpen(true);
                 }}
-                className="btn-secondary text-xs min-h-[40px]"
+                className="sm:hidden btn-secondary w-full text-sm"
               >
-                Ctrl+K
+                {locale === "vi" ? "Tìm nhanh M1-M7 & Thao tác" : "Quick Jump (M1-M7)"}
               </button>
               <button
                 type="button"
                 onClick={toggleLocale}
-                className="sm:hidden btn-secondary text-xs min-h-[40px] col-span-2"
+                className="sm:hidden btn-secondary w-full text-sm"
               >
-                {locale === "vi" ? "Language: EN" : "Ngôn ngữ: VI"}
+                {locale === "vi"
+                  ? "Ngôn ngữ: Tiếng Việt (đổi sang EN)"
+                  : "Language: English (switch to VI)"}
               </button>
-            </div>
-
-            <div className="pt-1">
               {session ? (
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="btn-secondary w-full text-xs"
+                  className="btn-secondary w-full text-sm"
                 >
                   {locale === "vi" ? "Đăng xuất" : "Sign out"} ({session.role})
                 </button>
               ) : (
-                <Link href="/login" className="btn-primary w-full text-xs">
+                <Link href="/login" className="btn-primary w-full text-sm">
                   {locale === "vi" ? "Đăng nhập Quản trị / Xác thực" : "Admin / Verifier Sign in"}
                 </Link>
               )}

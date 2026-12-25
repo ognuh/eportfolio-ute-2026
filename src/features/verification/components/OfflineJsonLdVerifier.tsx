@@ -9,8 +9,6 @@ import {
   type DidPublicKeyJwk,
   type OfflineJsonLdVerifyReport,
 } from "../utils/client-crypto";
-import { emitSpatialEntropy } from "@/lib/spatial-events";
-import { playTactileFeedback } from "@/lib/tactile-audio";
 
 const MAX_JSONLD_BYTES = 2 * 1024 * 1024;
 
@@ -32,7 +30,6 @@ export function OfflineJsonLdVerifier() {
     }
 
     setChecking(true);
-    playTactileFeedback("pulse", 6);
     try {
       const [rawText, didRes] = await Promise.all([
         file.text(),
@@ -51,15 +48,7 @@ export function OfflineJsonLdVerifier() {
 
       const result = await verifyOfflineJsonLdDocument(rawText, jwk);
       setReport(result);
-      emitSpatialEntropy({
-        entropy: result.ok ? 0 : 0.49,
-        tampered: !result.ok,
-        source: "offline-jsonld-verifier",
-      });
-      playTactileFeedback(result.ok ? "sealLock" : "fracture", result.ok ? 10 : 18);
     } catch (err) {
-      emitSpatialEntropy({ entropy: 0.42, tampered: true, source: "offline-jsonld-error" });
-      playTactileFeedback("fracture", 14);
       setErrorMsg(
         err instanceof Error ? err.message : "Không thể kiểm chứng tệp JSON-LD."
       );
@@ -141,17 +130,14 @@ export function OfflineJsonLdVerifier() {
           }}
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}
-          className="relative overflow-hidden min-h-[92px] w-full px-4 py-4 rounded-xl border border-dashed flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition-all duration-200"
+          className="min-h-[84px] w-full px-4 py-4 rounded-lg border border-dashed flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs transition-colors"
           style={{
             backgroundColor: dragging ? "var(--bg-seal)" : "var(--bg-canvas)",
             borderColor: dragging ? "var(--accent-seal)" : "var(--border-control)",
             color: "var(--ink-primary)",
-            transform: dragging ? "scale(1.015)" : "scale(1)",
-            boxShadow: dragging ? "0 0 0 4px rgba(96, 165, 250, 0.14)" : undefined,
           }}
         >
-          {(dragging || checking) && <span aria-hidden="true" className="scan-beam" />}
-          <div className="relative z-10 space-y-0.5 min-w-0">
+          <div className="space-y-0.5 min-w-0">
             <p className="font-semibold">
               {fileName
                 ? `Đang kiểm chứng: ${fileName}`
@@ -162,7 +148,7 @@ export function OfflineJsonLdVerifier() {
             </p>
           </div>
           <span
-            className="relative z-10 inline-flex items-center gap-1.5 font-semibold px-3 py-1.5 rounded-md border shrink-0 self-start sm:self-center"
+            className="inline-flex items-center gap-1.5 font-semibold px-3 py-1.5 rounded-md border shrink-0 self-start sm:self-center"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-hairline)",

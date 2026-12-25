@@ -16,14 +16,6 @@ import {
   sha256HexBrowser,
   type HashAvalancheDiff,
 } from "@/features/verification/utils/client-crypto";
-import { useAppContext } from "@/components/AppProviders";
-import {
-  SPRING_PRESETS,
-  isSpringSettled,
-  stepSpring2D,
-} from "@/lib/physics";
-import { emitSpatialEntropy } from "@/lib/spatial-events";
-import { playTactileFeedback } from "@/lib/tactile-audio";
 
 interface IdentityPass3DProps {
   profile: ProfileRecord;
@@ -50,7 +42,6 @@ export function IdentityPass3D({
   locale,
   onCopyDid,
 }: IdentityPass3DProps) {
-  const { recordIntent } = useAppContext();
   const isEn = locale === "en";
   const [isFlipped, setIsFlipped] = useState(false);
   const [activeNode, setActiveNode] = useState<TrustNodeId>("ed25519");
@@ -65,17 +56,8 @@ export function IdentityPass3D({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
-  const lastFrameRef = useRef<number>(0);
   const targetTiltRef = useRef({ rx: 0, ry: 0 });
-  const springTiltRef = useRef({ x: 0, y: 0, vx: 0, vy: 0 });
-  const touchDragRef = useRef<{
-    active: boolean;
-    startX: number;
-    startY: number;
-    lastX: number;
-    lastTime: number;
-    vx: number;
-  }>({ active: false, startX: 0, startY: 0, lastX: 0, lastTime: 0, vx: 0 });
+  const currentTiltRef = useRef({ rx: 0, ry: 0 });
 
   const canonicalBase = useMemo(
     () =>
@@ -100,14 +82,8 @@ export function IdentityPass3D({
       const nextPayload = isTampered ? canonicalMutated : canonicalBase;
       const computed = isTampered ? await sha256HexBrowser(nextPayload) : orig;
       if (!active) return;
-      const diff = computeHashAvalanche(orig, computed);
       setLiveHash(computed);
-      setAvalanche(diff);
-      emitSpatialEntropy({
-        entropy: isTampered ? diff.changedBits / Math.max(1, diff.totalBits) : 0,
-        tampered: isTampered,
-        source: "identity-pass-3d",
-      });
+      setAvalanche(computeHashAvalanche(orig, computed));
     };
     void run();
     return () => {
@@ -122,88 +98,51 @@ export function IdentityPass3D({
       if (!detail?.action) return;
       if (detail.action === "flip") {
         setIsFlipped((prev) => !prev);
-        recordIntent("flip_pass");
         stageRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (detail.action === "tamper") {
         setIsFlipped(true);
         setActiveNode("ed25519");
         setIsTampered((prev) => !prev);
-        recordIntent("tamper_test");
         stageRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (detail.action === "reset") {
         setIsTampered(false);
         setIsFlipped(false);
-        emitSpatialEntropy({ entropy: 0, tampered: false, source: "identity-pass-reset" });
       }
     };
     window.addEventListener("ep:pass-action", onPassAction);
     return () => window.removeEventListener("ep:pass-action", onPassAction);
-  }, [recordIntent]);
+  }, []);
 
   useEffect(() => {
     return () => {
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
       }
-      emitSpatialEntropy({ entropy: 0, tampered: false, source: "identity-pass-unmount" });
     };
   }, []);
 
-  const stepTiltAnimation = (now: number) => {
+  const stepTiltAnimation = () => {
     const el = tiltRef.current;
     if (!el) {
       rafRef.current = null;
       return;
     }
-    const dt = (now - lastFrameRef.current) / 1000;
-    lastFrameRef.current = now;
+    const target = targetTiltRef.current;
+    const cur = currentTiltRef.current;
 
-    springTiltRef.current = stepSpring2D(
-      springTiltRef.current,
-      targetTiltRef.current.rx,
-      targetTiltRef.current.ry,
-      SPRING_PRESETS.passTilt,
-      dt
-    );
+    cur.rx += (target.rx - cur.rx) * 0.14;
+    cur.ry += (target.ry - cur.ry) * 0.14;
+    el.style.transform = `rotateX(${cur.rx.toFixed(2)}deg) rotateY(${cur.ry.toFixed(2)}deg)`;
 
-    const s = springTiltRef.current;
-    el.style.transform = `rotateX(${s.x.toFixed(2)}deg) rotateY(${s.y.toFixed(2)}deg)`;
-
-    const settledX = isSpringSettled({ position: s.x, velocity: s.vx }, targetTiltRef.current.rx, 0.04, 0.2);
-    const settledY = isSpringSettled({ position: s.y, velocity: s.vy }, targetTiltRef.current.ry, 0.04, 0.2);
-
-    if (!settledX || !settledY) {
+    if (Math.abs(target.rx - cur.rx) > 0.03 || Math.abs(target.ry - cur.ry) > 0.03) {
       rafRef.current = window.requestAnimationFrame(stepTiltAnimation);
     } else {
-      s.x = targetTiltRef.current.rx;
-      s.y = targetTiltRef.current.ry;
-      s.vx = 0;
-      s.vy = 0;
-      el.style.transform = `rotateX(${s.x.toFixed(2)}deg) rotateY(${s.y.toFixed(2)}deg)`;
       rafRef.current = null;
     }
   };
 
-  const kickTiltLoop = () => {
-    if (rafRef.current === null) {
-      lastFrameRef.current = performance.now();
-      rafRef.current = window.requestAnimationFrame(stepTiltAnimation);
-    }
-  };
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "mouse") return;
-    touchDragRef.current = {
-      active: true,
-      startX: e.clientX,
-      startY: e.clientY,
-      lastX: e.clientX,
-      lastTime: performance.now(),
-      vx: 0,
-    };
-  };
-
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -212,98 +151,58 @@ export function IdentityPass3D({
     }
     const el = tiltRef.current;
     if (!el) return;
-
-    if (e.pointerType !== "mouse" && touchDragRef.current.active) {
-      const now = performance.now();
-      const dt = Math.max(0.008, (now - touchDragRef.current.lastTime) / 1000);
-      touchDragRef.current.vx = (e.clientX - touchDragRef.current.lastX) / dt;
-      touchDragRef.current.lastX = e.clientX;
-      touchDragRef.current.lastTime = now;
-
-      const dx = Math.max(-140, Math.min(140, e.clientX - touchDragRef.current.startX));
-      const dy = Math.max(-90, Math.min(90, e.clientY - touchDragRef.current.startY));
-      targetTiltRef.current = {
-        rx: -dy * 0.14,
-        ry: dx * 0.18,
-      };
-      kickTiltLoop();
-      return;
-    }
-
-    if (e.pointerType !== "mouse") return;
     const rect = el.getBoundingClientRect();
     const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
 
     targetTiltRef.current = {
-      rx: (0.5 - py) * 16,
-      ry: (px - 0.5) * 19,
+      rx: (0.5 - py) * 14,
+      ry: (px - 0.5) * 16,
     };
 
     el.classList.add("is-hovering");
     el.style.setProperty("--pass-gx", `${(px * 100).toFixed(1)}%`);
     el.style.setProperty("--pass-gy", `${(py * 100).toFixed(1)}%`);
-    kickTiltLoop();
-  };
 
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "mouse" || !touchDragRef.current.active) return;
-    const vx = touchDragRef.current.vx;
-    const totalDx = e.clientX - touchDragRef.current.startX;
-    touchDragRef.current.active = false;
-    targetTiltRef.current = { rx: 0, ry: 0 };
-    kickTiltLoop();
-
-    if (Math.abs(vx) > 650 || Math.abs(totalDx) > 85) {
-      setIsFlipped((prev) => !prev);
-      playTactileFeedback("flip", 10);
-      recordIntent("flip_pass");
+    if (rafRef.current === null) {
+      rafRef.current = window.requestAnimationFrame(stepTiltAnimation);
     }
   };
 
   const handlePointerLeave = () => {
     const el = tiltRef.current;
     if (!el) return;
-    touchDragRef.current.active = false;
     targetTiltRef.current = { rx: 0, ry: 0 };
     el.classList.remove("is-hovering");
-    kickTiltLoop();
+    if (rafRef.current === null) {
+      rafRef.current = window.requestAnimationFrame(stepTiltAnimation);
+    }
   };
 
   const handleFrontClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
     if (target.closest("a, button")) return;
     setIsFlipped(true);
-    playTactileFeedback("flip", 8);
-    recordIntent("flip_pass");
   };
 
   const handleFrontKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       setIsFlipped(true);
-      playTactileFeedback("flip", 8);
-      recordIntent("flip_pass");
     }
   };
 
   const handleCopyDidClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     onCopyDid();
-    playTactileFeedback("detent", 6);
     setCopiedDidLocal(true);
     window.setTimeout(() => setCopiedDidLocal(false), 1600);
   };
 
-  const handleTamperToggle = (e: React.PointerEvent<HTMLButtonElement> | React.MouseEvent<HTMLButtonElement>) => {
+  const handleTamperToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     setActiveNode("ed25519");
-    recordIntent("tamper_test");
-    setIsTampered((prev) => {
-      const next = !prev;
-      playTactileFeedback(next ? "fracture" : "sealLock", next ? 16 : 8);
-      return next;
-    });
+    setIsTampered((prev) => !prev);
   };
 
   const trustNodes: {
@@ -371,10 +270,7 @@ export function IdentityPass3D({
     <div ref={stageRef} className="pass-3d-stage">
       <div
         ref={tiltRef}
-        onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
         onPointerLeave={handlePointerLeave}
         className="pass-3d-tilt"
       >
@@ -385,14 +281,14 @@ export function IdentityPass3D({
             onClick={handleFrontClick}
             onKeyDown={handleFrontKeyDown}
             tabIndex={isFlipped ? -1 : 0}
-            className="pass-3d-face pass-3d-front pass-z-plane cursor-pointer"
+            className="pass-3d-face pass-3d-front cursor-pointer"
           >
             <div aria-hidden="true" className="pass-3d-glare" />
             <svg
               aria-hidden="true"
               viewBox="0 0 200 200"
               fill="none"
-              className="pass-z-1 pointer-events-none absolute -right-14 -top-14 w-56 h-56 opacity-[0.14] z-0"
+              className="pointer-events-none absolute -right-14 -top-14 w-56 h-56 opacity-[0.14] z-0"
               style={{ color: "var(--accent-seal)" }}
             >
               <circle cx="100" cy="100" r="92" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 4" />
@@ -402,7 +298,7 @@ export function IdentityPass3D({
             </svg>
 
             {/* Top Bar */}
-            <div className="pass-z-2 relative z-10 flex items-start justify-between gap-3">
+            <div className="relative z-10 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p
                   className="font-mono-tech text-[11px] font-bold uppercase tracking-wider"
@@ -429,7 +325,7 @@ export function IdentityPass3D({
             </div>
 
             {/* Center */}
-            <div className="pass-z-3 relative z-10 my-3 space-y-4">
+            <div className="relative z-10 my-3 space-y-4">
               <div className="flex items-center gap-3.5">
                 <CandidateAvatar
                   avatarUrl={profile.avatarUrl}
@@ -457,7 +353,7 @@ export function IdentityPass3D({
               </div>
 
               <div
-                className="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-3 pt-3.5 border-t"
+                className="grid grid-cols-2 gap-3 pt-3.5 border-t"
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="min-w-0">
@@ -465,7 +361,7 @@ export function IdentityPass3D({
                     {isEn ? "Student ID / Class" : "MSSV / Lớp"}
                   </p>
                   <p
-                    className="font-mono-tech text-[11px] sm:text-xs font-semibold mt-0.5 whitespace-nowrap"
+                    className="font-mono-tech text-xs font-semibold mt-0.5 truncate"
                     style={{ color: "var(--ink-primary)" }}
                   >
                     {profile.studentId} / {profile.className}

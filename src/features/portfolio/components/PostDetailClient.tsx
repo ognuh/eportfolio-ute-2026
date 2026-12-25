@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import type { PostRecord } from "@/types/portfolio";
 import { useAppContext } from "@/components/AppProviders";
@@ -18,12 +18,8 @@ export function PostDetailClient({
   authorName,
   classNameLabel,
 }: PostDetailClientProps) {
-  const { locale, recordIntent } = useAppContext();
+  const { locale } = useAppContext();
   const isEn = locale === "en";
-
-  useEffect(() => {
-    recordIntent("read_post");
-  }, [recordIntent]);
 
   const title = isEn ? post.titleEn : post.titleVi;
   const excerpt = isEn ? post.excerptEn : post.excerptVi;
@@ -67,13 +63,7 @@ export function PostDetailClient({
             </span>
           ))}
         </div>
-        <h1
-          className="heading-hero text-balance"
-          style={{
-            color: "var(--ink-primary)",
-            viewTransitionName: `post-title-${post.slug.replace(/[^a-zA-Z0-9_-]/g, "")}`,
-          }}
-        >
+        <h1 className="heading-hero text-balance" style={{ color: "var(--ink-primary)" }}>
           {title}
         </h1>
         <p
