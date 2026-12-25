@@ -43,6 +43,8 @@ uniform float uMorph;
 uniform float uScrollVel;
 uniform float uDark;
 uniform float uFocusOffset;
+uniform float uScale;
+uniform float uDim;
 
 mat3 quatToMat3(vec4 q) {
   float x = q.x, y = q.y, z = q.z, w = q.w;
@@ -55,6 +57,16 @@ mat3 quatToMat3(vec4 q) {
     xy - wz, 1.0 - (xx + zz), yz + wx,
     xz + wy, yz - wx, 1.0 - (xx + yy)
   );
+}
+
+mat2 rot2(float a) {
+  float c = cos(a), s = sin(a);
+  return mat2(c, -s, s, c);
+}
+
+float smin(float a, float b, float k) {
+  float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+  return mix(b, a, h) - k * h * (1.0 - h);
 }
 
 float hash(vec3 p) {
@@ -114,28 +126,46 @@ float sdTorus(vec3 p, vec2 t) {
 }
 
 float mapScene(vec3 p, mat3 rot) {
-  vec3 rp = rot * p;
-  float n = fbm(rp * (1.25 + uNoiseScale * 2.4) + uTime * 0.22);
-  float entropyJitter = uEntropy * (sin(rp.y * 14.0 + uTime * 8.0) * cos(rp.x * 11.0 - uTime * 6.0)) * 0.085;
+  vec3 rp = (rot * p) / uScale;
 
-  // Smooth morph across Identity Slab -> Hexagonal 6-Domain Core -> Octahedral Shield
-  float slab = sdRoundBox(rp, vec3(0.68, 0.92, 0.16), 0.11);
-  float hex = sdHexPrism(rp, vec2(0.76, 0.34));
-  float oct = sdOctahedron(rp, 1.18);
-  float ring = sdTorus(rot * (p * 0.98), vec2(1.16, 0.035));
+  // Smooth Lipschitz-safe liquid-chrome sculptural ribbon fused to morphing core
+  vec3 tp = rp;
+  float twist = sin(rp.y * 1.45 + uTime * 0.45) * (0.46 + abs(uScrollVel) * 0.2);
+  tp.xz = rot2(twist) * tp.xz;
+  tp.xy = rot2(0.5 + uTime * 0.12) * tp.xy;
+
+  float wave = sin(tp.x * 2.2 + uTime * 0.65) * cos(tp.z * 2.2 - uTime * 0.5) * 0.04;
+  float ribbon = sdTorus(tp, vec2(0.92, 0.25 + wave));
+
+  // Inner morphing geometric core: Octahedron -> Hex 6-Domain Cluster -> Shield Slab
+  float oct = sdOctahedron(rp, 0.7);
+  float hex = sdHexPrism(rp, vec2(0.56, 0.28));
+  float slab = sdRoundBox(rp, vec3(0.56, 0.78, 0.14), 0.11);
 
   float m1 = clamp(uMorph, 0.0, 1.0);
   float m2 = clamp(uMorph - 1.0, 0.0, 1.0);
-  float core = mix(mix(oct, hex, m1), slab, m2 * 0.65);
+  float core = mix(mix(oct, hex, m1), slab, m2 * 0.85);
 
-  float disp = (n - 0.5) * (0.04 + uNoiseScale * 0.22 + abs(uScrollVel) * 0.06);
-  float monolith = core + disp + entropyJitter;
+  float fused = smin(ribbon, core, 0.3);
 
-  return min(monolith, ring + (n - 0.5) * 0.015);
+  // Thin precision orbital ring + satellite node
+  vec3 op = rp;
+  op.yz = rot2(0.95) * op.yz;
+  float orbitRing = sdTorus(op, vec2(1.36, 0.02));
+
+  vec3 sat1 = rp - vec3(cos(uTime * 0.65) * 1.36, sin(uTime * 0.65) * 0.78, sin(uTime * 0.65) * 1.1);
+  float node1 = length(sat1) - 0.07;
+
+  float n = fbm(rp * (1.35 + uNoiseScale * 2.2) + vec3(uTime * 0.22));
+  float disp = (n - 0.5) * (0.032 + uNoiseScale * 0.16 + abs(uScrollVel) * 0.04);
+  float entropyJitter = uEntropy * sin(rp.y * 14.0 + uTime * 8.0) * cos(rp.x * 12.0 - uTime * 6.0) * 0.07;
+
+  float sculpture = fused + disp + entropyJitter;
+  return min(sculpture, min(orbitRing, node1)) * uScale;
 }
 
 vec3 calcNormal(vec3 p, mat3 rot) {
-  const vec2 e = vec2(0.0025, -0.0025);
+  const vec2 e = vec2(0.0022, -0.0022);
   return normalize(
     e.xyy * mapScene(p + e.xyy, rot) +
     e.yyx * mapScene(p + e.yyx, rot) +
@@ -144,40 +174,65 @@ vec3 calcNormal(vec3 p, mat3 rot) {
   );
 }
 
+// High-contrast studio softbox environment map for true liquid-mercury reflection
+vec3 studioEnvMap(vec3 r, vec3 accent, float darkMode, float roughness) {
+  float soft = mix(0.02, 0.28, roughness);
+  float strip1 = smoothstep(0.55 - soft, 0.92, dot(r, normalize(vec3(0.75, 0.85, 0.45))));
+  float strip2 = smoothstep(0.62 - soft, 0.94, dot(r, normalize(vec3(-0.9, 0.25, 0.5))));
+  float horizon = smoothstep(-0.18, 0.04, r.y) * smoothstep(0.32, 0.04, r.y);
+  float accentBand = smoothstep(0.72 - soft * 0.6, 0.96, dot(r, normalize(vec3(0.25, -0.65, 0.72))));
+
+  vec3 darkEnv = vec3(0.015, 0.018, 0.022);
+  darkEnv += vec3(1.0) * strip1 * 1.45;
+  darkEnv += vec3(0.78, 0.88, 1.0) * strip2 * 0.85;
+  darkEnv += vec3(0.45, 0.48, 0.54) * horizon * 0.65;
+  darkEnv += accent * accentBand * 1.25;
+
+  vec3 lightEnv = vec3(0.11, 0.14, 0.19);
+  lightEnv += vec3(0.95, 0.97, 1.0) * strip1 * 1.15;
+  lightEnv += vec3(0.72, 0.82, 0.95) * strip2 * 0.7;
+  lightEnv += vec3(0.42, 0.48, 0.58) * horizon * 0.55;
+  lightEnv += accent * accentBand * 0.85;
+
+  return mix(lightEnv, darkEnv, darkMode);
+}
+
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution.xy) / min(uResolution.x, uResolution.y);
-  // Offset focal sculpture slightly right on hero landing, centering cleanly on scroll/verify
-  vec2 pUv = uv - vec2(uFocusOffset, 0.02);
+  vec2 pUv = uv - vec2(uFocusOffset, 0.0);
 
-  // Subtle ambient background stage gradient
-  vec3 bgDark = vec3(0.031, 0.035, 0.047);   // #08090C obsidian stage
-  vec3 bgLight = vec3(0.988, 0.988, 0.984);  // #FCFCFB editorial paper
+  // Pure #000000 infinite stage in Dark Mode; crisp #FCFCFB paper in Light Mode
+  vec3 bgDark = vec3(0.0, 0.0, 0.0);
+  vec3 bgLight = vec3(0.988, 0.988, 0.984);
   vec3 bg = mix(bgLight, bgDark, uDark);
 
-  vec3 accentCobalt = mix(vec3(0.059, 0.298, 0.506), vec3(0.376, 0.647, 0.980), uDark);
-  vec3 accentCrimson = mix(vec3(0.725, 0.110, 0.110), vec3(0.972, 0.443, 0.443), uDark);
-  vec3 activeAccent = mix(accentCobalt, accentCrimson, smoothstep(0.02, 0.42, uEntropy));
+  vec3 accentLime = vec3(0.843, 1.0, 0.0);     // #D7FF00 Alche electric lime
+  vec3 accentCobalt = vec3(0.059, 0.298, 0.506); // #0F4C81 Light mode seal
+  vec3 accentBase = mix(accentCobalt, accentLime, uDark);
+  vec3 accentCrimson = vec3(1.0, 0.2, 0.333);  // #FF3355 tamper fracture
+  vec3 activeAccent = mix(accentBase, accentCrimson, smoothstep(0.02, 0.36, uEntropy));
 
-  float radial = exp(-dot(pUv, pUv) * 2.1);
-  bg += activeAccent * radial * mix(0.055, 0.145, uDark);
+  // Subtle tight atmospheric halo directly behind the 3D centerpiece
+  float halo = exp(-dot(pUv, pUv) * 3.2);
+  bg += activeAccent * halo * mix(0.04, 0.085, uDark);
+  bg += vec3(1.0) * exp(-dot(pUv, pUv) * 6.5) * uDark * 0.06;
 
-  // Ray setup
   vec3 ro = vec3(0.0, 0.0, 3.65);
-  vec3 rd = normalize(vec3(pUv, -1.55));
+  vec3 rd = normalize(vec3(pUv, -1.52));
   mat3 rot = quatToMat3(uQuat);
 
   float t = 0.0;
   float d = 0.0;
   bool hit = false;
-  for (int i = 0; i < 42; i++) {
+  for (int i = 0; i < 56; i++) {
     vec3 pos = ro + rd * t;
     d = mapScene(pos, rot);
-    if (d < 0.004) {
+    if (d < 0.003) {
       hit = true;
       break;
     }
-    if (t > 6.5) break;
-    t += d * 0.85;
+    if (t > 6.8) break;
+    t += d * 0.52;
   }
 
   vec3 col = bg;
@@ -185,45 +240,36 @@ void main() {
     vec3 pos = ro + rd * t;
     vec3 n = calcNormal(pos, rot);
     vec3 v = -rd;
-    vec3 l1 = normalize(vec3(uPointer.x * 2.2 + 0.8, uPointer.y * 1.8 + 1.2, 2.2));
-    vec3 l2 = normalize(vec3(-1.4, -0.8, 1.3));
+    vec3 r = reflect(rd, n);
 
-    float diff1 = max(dot(n, l1), 0.0);
-    float diff2 = max(dot(n, l2), 0.0);
-    float shininess = mix(96.0, 10.0, clamp(uRoughness, 0.05, 1.0));
-    vec3 h1 = normalize(l1 + v);
-    float spec = pow(max(dot(n, h1), 0.0), shininess) * mix(1.0, 0.25, uRoughness);
-    float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.2);
+    vec3 l1 = normalize(vec3(uPointer.x * 2.4 + 0.9, uPointer.y * 2.0 + 1.3, 2.3));
+    float spec = pow(max(dot(n, normalize(l1 + v)), 0.0), mix(128.0, 14.0, uRoughness));
+    float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.0);
 
-    vec3 baseDark = vec3(0.075, 0.092, 0.135);
-    vec3 baseLight = vec3(0.89, 0.92, 0.96);
-    vec3 baseMat = mix(baseLight, baseDark, uDark);
+    vec3 env = studioEnvMap(r, activeAccent, uDark, uRoughness);
+    vec3 irid = 0.5 + 0.5 * cos(6.28318 * (fresnel * 0.65 + dot(r, vec3(0.4, 0.6, 0.2)) * 0.35 + vec3(0.08, 0.22, 0.36)));
 
-    // Subtle refraction iridescence tinted by entropy / cobalt
-    vec3 irid = 0.5 + 0.5 * cos(6.28318 * (fresnel * 0.75 + uEntropy * 0.85 + vec3(0.55, 0.62, 0.72)));
-    vec3 rimCol = mix(activeAccent, irid, 0.35 + uEntropy * 0.45);
+    vec3 lit = env * (0.85 + 0.25 * (1.0 - uRoughness));
+    lit += mix(activeAccent, irid, 0.42) * fresnel * mix(0.45, 0.95, uDark);
+    lit += vec3(1.0) * spec * mix(0.65, 1.35, uDark);
 
-    vec3 lit = baseMat * (0.28 + diff1 * 0.58 + diff2 * 0.22);
-    lit += rimCol * fresnel * mix(0.65, 1.15, uDark);
-    lit += mix(vec3(1.0), activeAccent, 0.22) * spec * mix(0.75, 1.1, uDark);
-
-    // Subtle entropy crack lines when tampered
+    // Vivid fracture veins during SHA-256 tamper avalanche
     if (uEntropy > 0.02) {
-      float crack = smoothstep(0.68, 0.92, noise3D(pos * 9.0 + vec3(uTime * 1.4)));
-      lit += accentCrimson * crack * uEntropy * 1.35;
+      float crack = smoothstep(0.62, 0.88, noise3D(pos * 10.5 + vec3(uTime * 1.6)));
+      lit += accentCrimson * crack * uEntropy * 1.9;
     }
 
-    float blendAlpha = mix(0.46, 0.76, uDark);
+    float blendAlpha = mix(0.84, 0.96, uDark) * clamp(uDim, 0.25, 1.0);
     col = mix(bg, lit, blendAlpha);
   }
 
-  // Subtle architectural grid dust / film grain for tactile texture (prevents color banding)
-  float grain = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.018;
+  // Subtle film grain to prevent gradient banding on pure black OLED
+  float grain = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.015;
   col += grain;
 
-  // Gentle vignette
-  float vig = smoothstep(1.38, 0.35, length(uv));
-  col = mix(col * mix(0.97, 0.76, uDark), col, vig);
+  // Soft edge vignette keeping outer dark canvas infinite
+  float vig = smoothstep(1.5, 0.35, length(uv));
+  col = mix(col * mix(0.98, 0.72, uDark), col, vig);
 
   fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
@@ -250,6 +296,7 @@ export function CryptographicStageWebGL() {
   const themeTargetRef = useRef(theme === "dark" ? 1 : 0);
   const morphTargetRef = useRef(0);
   const sectionIdxRef = useRef(0);
+  const dimTargetRef = useRef(0.95);
 
   useEffect(() => {
     themeTargetRef.current = theme === "dark" ? 1 : 0;
@@ -259,15 +306,19 @@ export function CryptographicStageWebGL() {
     if (pathname.startsWith("/verify") || pathname.startsWith("/verifier")) {
       morphTargetRef.current = 1.0;
       sectionIdxRef.current = 7;
-    } else if (pathname.startsWith("/blueprint")) {
+      dimTargetRef.current = 0.45;
+    } else if (pathname.startsWith("/blueprint") || pathname.startsWith("/admin")) {
       morphTargetRef.current = 1.6;
       sectionIdxRef.current = 3;
-    } else if (pathname.startsWith("/cv")) {
+      dimTargetRef.current = 0.42;
+    } else if (pathname.startsWith("/cv") || pathname.startsWith("/posts")) {
       morphTargetRef.current = 2.0;
       sectionIdxRef.current = 2;
+      dimTargetRef.current = 0.36;
     } else {
       morphTargetRef.current = 0;
       sectionIdxRef.current = 0;
+      dimTargetRef.current = 0.94;
     }
   }, [pathname]);
 
@@ -336,36 +387,40 @@ export function CryptographicStageWebGL() {
       scrollVel: gl.getUniformLocation(program, "uScrollVel"),
       dark: gl.getUniformLocation(program, "uDark"),
       focusOffset: gl.getUniformLocation(program, "uFocusOffset"),
+      scale: gl.getUniformLocation(program, "uScale"),
+      dim: gl.getUniformLocation(program, "uDim"),
     };
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let currentQuat: Quat = normalizeQuat([0.14, -0.22, 0.04, 0.96]);
+    let currentQuat: Quat = normalizeQuat([0.16, -0.24, 0.05, 0.95]);
     let targetQuat: Quat = currentQuat;
     let userOverrideQuat = false;
     let autoSpin = true;
 
-    let roughness = 0.28;
-    let targetRoughness = 0.28;
-    let noiseScale = 0.26;
-    let targetNoiseScale = 0.26;
+    let roughness = 0.16;
+    let targetRoughness = 0.16;
+    let noiseScale = 0.22;
+    let targetNoiseScale = 0.22;
     let entropy = 0;
     let targetEntropy = 0;
     let tampered = false;
     let morph = morphTargetRef.current;
     let darkMix = themeTargetRef.current;
-    let focusOffset = 0.32;
+    let focusOffset = 0.04;
+    let scaleVal = 1.0;
+    let dimVal = dimTargetRef.current;
 
-    const pointer = { x: 0.1, y: 0.1, tx: 0.1, ty: 0.1 };
+    const pointer = { x: 0.15, y: 0.15, tx: 0.15, ty: 0.15 };
     let lastScrollY = window.scrollY;
+    let lastTouchX: number | null = null;
     let scrollVelocity = 0;
     let width = 1;
     let height = 1;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
-      // Slight downscale for smooth 60fps raymarching on mobile & ultrawide GPUs
-      const scale = window.innerWidth < 640 ? 0.65 : 0.72;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const scale = window.innerWidth < 640 ? 0.68 : 0.78;
       width = Math.max(1, Math.floor(window.innerWidth * dpr * scale));
       height = Math.max(1, Math.floor(window.innerHeight * dpr * scale));
       canvas.width = width;
@@ -380,11 +435,32 @@ export function CryptographicStageWebGL() {
       pointer.ty = 1 - (e.clientY / window.innerHeight) * 2;
     };
 
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        lastTouchX = e.touches[0].clientX;
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 1 || lastTouchX === null) return;
+      const x = e.touches[0].clientX;
+      const dx = x - lastTouchX;
+      lastTouchX = x;
+      if (Math.abs(dx) > 0.5 && !userOverrideQuat) {
+        const orbitStep = quatFromAxisAngle([0, 1, 0], dx * 0.006);
+        targetQuat = multiplyQuat(orbitStep, targetQuat);
+      }
+    };
+
+    const onTouchEnd = () => {
+      lastTouchX = null;
+    };
+
     const onScroll = () => {
       const y = window.scrollY;
       const dy = y - lastScrollY;
       lastScrollY = y;
-      scrollVelocity = Math.max(-2.2, Math.min(2.2, scrollVelocity * 0.7 + dy * 0.015));
+      scrollVelocity = Math.max(-2.2, Math.min(2.2, scrollVelocity * 0.72 + dy * 0.015));
     };
 
     const onEntropy = (e: Event) => {
@@ -398,12 +474,12 @@ export function CryptographicStageWebGL() {
       const detail = (e as CustomEvent<SpatialSectionPayload>).detail;
       if (!detail) return;
       sectionIdxRef.current = detail.sectionIndex;
-      morphTargetRef.current = (detail.sectionIndex % 3);
+      morphTargetRef.current = detail.sectionIndex % 3;
       if (!userOverrideQuat) {
-        const angle = detail.sectionIndex * 0.55;
+        const angle = detail.sectionIndex * 0.62;
         targetQuat = multiplyQuat(
           quatFromAxisAngle([0, 1, 0], angle),
-          quatFromAxisAngle([1, 0, 0], 0.18 + (detail.sectionIndex % 2) * 0.14)
+          quatFromAxisAngle([1, 0, 0], 0.2 + (detail.sectionIndex % 2) * 0.16)
         );
       }
     };
@@ -412,9 +488,9 @@ export function CryptographicStageWebGL() {
       const detail = (e as CustomEvent<SpatialLabPayload>).detail;
       if (!detail) return;
       if (detail.reset) {
-        targetRoughness = 0.28;
-        targetNoiseScale = 0.26;
-        targetQuat = normalizeQuat([0.14, -0.22, 0.04, 0.96]);
+        targetRoughness = 0.16;
+        targetNoiseScale = 0.22;
+        targetQuat = normalizeQuat([0.16, -0.24, 0.05, 0.95]);
         userOverrideQuat = false;
         autoSpin = true;
         return;
@@ -430,6 +506,9 @@ export function CryptographicStageWebGL() {
 
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("ep:spatial-entropy", onEntropy);
     window.addEventListener("ep:spatial-section", onSection);
@@ -470,7 +549,7 @@ export function CryptographicStageWebGL() {
       scrollVelocity *= 0.91;
 
       if (autoSpin && !reducedMotion) {
-        const spinStep = quatFromAxisAngle([0, 1, 0], dt * (0.16 + Math.abs(scrollVelocity) * 0.38));
+        const spinStep = quatFromAxisAngle([0, 1, 0], dt * (0.2 + Math.abs(scrollVelocity) * 0.42));
         targetQuat = multiplyQuat(spinStep, targetQuat);
       }
 
@@ -481,9 +560,28 @@ export function CryptographicStageWebGL() {
       morph += (morphTargetRef.current - morph) * Math.min(1, dt * 3.5);
       darkMix += (themeTargetRef.current - darkMix) * Math.min(1, dt * 5.2);
 
-      const targetOffset =
-        window.innerWidth < 1024 ? 0.0 : sectionIdxRef.current === 0 ? 0.36 : 0.06;
+      const isMobile = window.innerWidth < 1024;
+      const targetOffset = isMobile ? 0.0 : sectionIdxRef.current === 0 ? 0.08 : 0.24;
+      const targetScale = isMobile
+        ? sectionIdxRef.current === 0
+          ? 0.92
+          : 0.72
+        : sectionIdxRef.current === 0
+          ? 1.06
+          : 0.82;
+
+      const isHeroTop = sectionIdxRef.current === 0 && window.scrollY < window.innerHeight * 0.65;
+      const targetDim = tampered
+        ? 0.96
+        : sectionIdxRef.current === 0
+          ? isHeroTop
+            ? dimTargetRef.current
+            : 0.56
+          : dimTargetRef.current;
+
       focusOffset += (targetOffset - focusOffset) * Math.min(1, dt * 3.2);
+      scaleVal += (targetScale - scaleVal) * Math.min(1, dt * 3.2);
+      dimVal += (targetDim - dimVal) * Math.min(1, dt * 3.6);
 
       gl.useProgram(program);
       gl.uniform2f(locs.res, width, height);
@@ -497,6 +595,8 @@ export function CryptographicStageWebGL() {
       gl.uniform1f(locs.scrollVel, scrollVelocity);
       gl.uniform1f(locs.dark, darkMix);
       gl.uniform1f(locs.focusOffset, focusOffset);
+      gl.uniform1f(locs.scale, scaleVal);
+      gl.uniform1f(locs.dim, dimVal);
 
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
@@ -512,6 +612,9 @@ export function CryptographicStageWebGL() {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("ep:spatial-entropy", onEntropy);
       window.removeEventListener("ep:spatial-section", onSection);
@@ -527,10 +630,10 @@ export function CryptographicStageWebGL() {
     return (
       <div
         aria-hidden="true"
-        className="no-print pointer-events-none fixed inset-0 -z-10"
+        className="no-print pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            "radial-gradient(65% 65% at 68% 22%, var(--bg-seal) 0%, var(--bg-canvas) 72%)",
+            "radial-gradient(60% 60% at 52% 48%, var(--bg-seal) 0%, var(--bg-canvas) 74%)",
         }}
       />
     );
@@ -540,10 +643,9 @@ export function CryptographicStageWebGL() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="no-print pointer-events-none fixed inset-0 h-full w-full -z-10"
+      className="no-print pointer-events-none fixed inset-0 h-full w-full z-0"
       style={{
-        opacity: theme === "dark" ? 0.96 : 0.85,
-        transition: "opacity 280ms var(--ease-out-expo)",
+        opacity: 1,
       }}
     />
   );

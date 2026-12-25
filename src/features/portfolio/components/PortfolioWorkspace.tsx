@@ -175,8 +175,8 @@ export function PortfolioWorkspace({
 
   return (
     <div className="relative w-full">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-12 pb-16">
-        <div className="min-w-0 space-y-20 lg:space-y-28">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-20">
+        <div className="min-w-0 space-y-24 lg:space-y-36">
           <HeroIdentityM1
             snapshot={snapshot}
             didWeb={didWeb}

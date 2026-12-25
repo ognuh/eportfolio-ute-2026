@@ -62,11 +62,17 @@ export function SpatialInspectorHud() {
   };
 
   return (
-    <div className="no-print fixed bottom-[76px] right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2">
+    <div
+      className={`no-print fixed z-40 flex flex-col items-end gap-2 ${
+        open
+          ? "bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6"
+          : "bottom-6 right-6 pointer-events-none lg:pointer-events-auto"
+      }`}
+    >
       {open && (
         <aside
           aria-label={isEn ? "Stage Lab material and quaternion controls" : "Bảng điều khiển vật liệu và Quaternion"}
-          className="dialog-enter w-[268px] rounded-2xl border p-3.5 space-y-3 backdrop-blur-xl"
+          className="dialog-enter w-full max-w-[292px] rounded-2xl border p-3.5 space-y-3 backdrop-blur-xl pointer-events-auto"
           style={{
             backgroundColor: "var(--dock-bg)",
             borderColor: "var(--dock-border)",
@@ -176,7 +182,7 @@ export function SpatialInspectorHud() {
                   emitSpatialLabUpdate({ autoSpin: next });
                   playTactileFeedback("tick", 4);
                 }}
-                className="flex-1 h-8 rounded-lg border font-mono-tech text-[10px] font-semibold transition-colors"
+                className="flex-1 h-8 rounded-full border font-mono-tech text-[10px] font-semibold transition-colors"
                 style={{
                   backgroundColor: autoSpin ? "var(--bg-seal)" : "var(--bg-canvas)",
                   borderColor: autoSpin ? "var(--accent-seal)" : "var(--border-hairline)",
@@ -188,7 +194,7 @@ export function SpatialInspectorHud() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="h-8 px-2.5 rounded-lg border font-mono-tech text-[10px] font-semibold hover:bg-[var(--bg-subtle)]"
+                className="h-8 px-3 rounded-full border font-mono-tech text-[10px] font-semibold hover:bg-[var(--bg-subtle)]"
                 style={{
                   backgroundColor: "var(--bg-canvas)",
                   borderColor: "var(--border-hairline)",
@@ -209,12 +215,11 @@ export function SpatialInspectorHud() {
           playTactileFeedback("tick", 4);
         }}
         aria-expanded={open}
-        className="h-8 px-3 rounded-full border backdrop-blur-md font-mono-tech text-[10px] font-semibold inline-flex items-center gap-1.5 transition-colors hover:border-[var(--accent-seal)]"
+        className="hidden lg:inline-flex h-8 px-3.5 rounded-full border backdrop-blur-md font-mono-tech text-[10px] tracking-[0.12em] uppercase font-medium items-center gap-2 transition-colors hover:border-[var(--accent-seal)]"
         style={{
           backgroundColor: "var(--dock-bg)",
           borderColor: open ? "var(--accent-seal)" : "var(--dock-border)",
           color: open ? "var(--accent-seal)" : "var(--ink-secondary)",
-          boxShadow: "var(--shadow-card)",
         }}
       >
         <span

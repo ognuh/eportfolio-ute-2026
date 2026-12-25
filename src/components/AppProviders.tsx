@@ -57,14 +57,9 @@ export function AppProviders({
   const lensMode: LensMode = manualLens ? "manual" : "auto";
 
   useEffect(() => {
-    const attrTheme = document.documentElement.getAttribute("data-theme");
-    const savedTheme = window.localStorage.getItem("ep-theme");
+    const savedTheme = window.localStorage.getItem("ep-stage-theme");
     const resolvedTheme: ThemeMode =
-      savedTheme === "dark" || savedTheme === "light"
-        ? savedTheme
-        : attrTheme === "dark" || attrTheme === "light"
-          ? attrTheme
-          : "dark";
+      savedTheme === "dark" || savedTheme === "light" ? savedTheme : "dark";
 
     setTheme(resolvedTheme);
     document.documentElement.setAttribute("data-theme", resolvedTheme);
@@ -110,7 +105,7 @@ export function AppProviders({
     setTheme((prev) => {
       const next: ThemeMode = prev === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
-      window.localStorage.setItem("ep-theme", next);
+      window.localStorage.setItem("ep-stage-theme", next);
       return next;
     });
   }, []);

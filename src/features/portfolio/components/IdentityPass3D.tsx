@@ -457,7 +457,7 @@ export function IdentityPass3D({
               </div>
 
               <div
-                className="grid grid-cols-2 gap-3 pt-3.5 border-t"
+                className="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] gap-3 pt-3.5 border-t"
                 style={{ borderColor: "var(--border-hairline)" }}
               >
                 <div className="min-w-0">
@@ -465,7 +465,7 @@ export function IdentityPass3D({
                     {isEn ? "Student ID / Class" : "MSSV / Lớp"}
                   </p>
                   <p
-                    className="font-mono-tech text-xs font-semibold mt-0.5 truncate"
+                    className="font-mono-tech text-[11px] sm:text-xs font-semibold mt-0.5 whitespace-nowrap"
                     style={{ color: "var(--ink-primary)" }}
                   >
                     {profile.studentId} / {profile.className}

@@ -218,7 +218,7 @@ export function ProjectsShowcaseM4({
           ref={filterBarRef}
           role="tablist"
           aria-label={isVi ? "Lọc dự án theo miền năng lực số" : "Filter projects by domain"}
-          className="relative inline-flex items-center gap-0.5 p-1 rounded-xl border overflow-x-auto no-scrollbar max-w-full"
+          className="relative inline-flex items-center gap-0.5 p-1 rounded-full border overflow-x-auto no-scrollbar max-w-full"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-hairline)",
@@ -227,13 +227,12 @@ export function ProjectsShowcaseM4({
           {pillStyle.ready && (
             <span
               aria-hidden="true"
-              className="absolute top-1 bottom-1 left-0 rounded-lg pointer-events-none transition-all duration-200"
+              className="absolute top-1 bottom-1 left-0 rounded-full pointer-events-none transition-all duration-200"
               style={{
                 width: `${pillStyle.width}px`,
                 transform: `translate3d(${pillStyle.left}px, 0, 0)`,
-                backgroundColor: "var(--bg-canvas)",
-                border: "1px solid var(--border-hairline)",
-                boxShadow: "var(--shadow-card)",
+                backgroundColor: "var(--bg-seal)",
+                border: "1px solid var(--accent-seal)",
                 transitionTimingFunction: "var(--ease-out-expo)",
               }}
             />
@@ -250,7 +249,7 @@ export function ProjectsShowcaseM4({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActiveFilter(opt.id)}
-                className="relative z-10 min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors shrink-0"
+                className="relative z-10 min-h-[34px] px-3.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-colors shrink-0"
                 style={{
                   color: selected ? "var(--accent-seal)" : "var(--ink-muted)",
                 }}
@@ -279,7 +278,7 @@ export function ProjectsShowcaseM4({
           </button>
         </div>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-12">
           {/* Flagship Project Showcase */}
           {featuredProjects.map((project, idx) => {
             const ver = project.verifyCode ? verificationMap.get(project.verifyCode) : undefined;
@@ -298,24 +297,24 @@ export function ProjectsShowcaseM4({
                 as="article"
                 key={project.id}
                 id={`project-${project.slug}`}
-                className={`scroll-mt-28 group dossier-panel p-6 sm:p-7 space-y-5 hover:border-[var(--border-control)] ${
+                className={`scroll-mt-28 group border-t pt-8 pb-4 space-y-6 rounded-none bg-transparent ${
                   isHighlighted ? "project-highlight-ring" : ""
                 }`}
+                style={{ borderColor: "var(--border-hairline)" }}
               >
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                  <div className="flex items-start gap-3.5 max-w-2xl">
+                  <div className="flex items-start gap-4 max-w-3xl">
                     <span
-                      className="font-mono-tech text-sm font-bold pt-1 shrink-0"
+                      className="font-mono-tech text-xs font-semibold pt-2 shrink-0 tracking-[0.12em]"
                       style={{ color: "var(--accent-seal)" }}
                     >
                       {ordinal}
                     </span>
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-medium" style={{ color: "var(--ink-muted)" }}>
-                        <span>
-                          <span className="font-mono-tech">{project.period}</span> /{" "}
-                          {isVi ? "Dự án trọng tâm" : "Flagship project"}
+                        <span className="font-mono-tech uppercase tracking-[0.08em] text-[10.5px]">
+                          {project.period} {"//"} {isVi ? "Dự án trọng tâm" : "Flagship work"}
                         </span>
                         {project.verifyCode && (
                           <span className="archival-chip font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
@@ -324,7 +323,7 @@ export function ProjectsShowcaseM4({
                         )}
                       </div>
                       <h3
-                        className="text-xl sm:text-2xl font-bold tracking-tight"
+                        className="text-2xl sm:text-3xl lg:text-[2.15rem] font-light leading-tight tracking-[-0.024em]"
                         style={{ color: "var(--ink-primary)" }}
                       >
                         {isVi ? project.titleVi : project.titleEn}
@@ -544,9 +543,9 @@ export function ProjectsShowcaseM4({
             );
           })}
 
-          {/* Secondary Projects 2-Column Editorial Grid */}
+          {/* Secondary Projects Open Exhibition Grid */}
           {standardProjects.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 items-stretch">
               {standardProjects.map((project, idx) => {
                 const ver = project.verifyCode ? verificationMap.get(project.verifyCode) : undefined;
                 const ordinal = String(featuredProjects.length + idx + 1).padStart(2, "0");
@@ -559,21 +558,22 @@ export function ProjectsShowcaseM4({
                     as="article"
                     key={project.id}
                     id={`project-${project.slug}`}
-                    className={`scroll-mt-28 group monograph-card p-6 flex flex-col justify-between gap-5 ${
+                    className={`scroll-mt-28 group border-t pt-7 flex flex-col justify-between gap-6 rounded-none bg-transparent ${
                       isHighlighted ? "project-highlight-ring" : ""
                     }`}
+                    style={{ borderColor: "var(--border-hairline)" }}
                   >
                     <div className="space-y-4">
                       <div className="flex items-start justify-between gap-3">
-                        <div className="space-y-1 min-w-0">
-                          <p className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+                        <div className="space-y-1.5 min-w-0">
+                          <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em]" style={{ color: "var(--ink-muted)" }}>
                             <span className="font-semibold" style={{ color: "var(--accent-seal)" }}>
                               {ordinal}
                             </span>{" "}
-                            / {project.period}
+                            {"//"} {project.period}
                           </p>
                           <h3
-                            className="text-[17px] font-bold leading-snug tracking-tight"
+                            className="text-xl sm:text-2xl font-light leading-snug tracking-[-0.02em]"
                             style={{ color: "var(--ink-primary)" }}
                           >
                             {isVi ? project.titleVi : project.titleEn}
@@ -590,9 +590,9 @@ export function ProjectsShowcaseM4({
                               ? "Chuyển đổi ảnh chụp và sơ đồ kiến trúc"
                               : "Switch between preview and architecture diagram"
                           }
-                          className="inline-flex items-center gap-1 p-1 rounded-xl border"
+                          className="inline-flex items-center gap-1 p-1 rounded-full border"
                           style={{
-                            backgroundColor: "var(--bg-canvas)",
+                            backgroundColor: "var(--bg-surface)",
                             borderColor: "var(--border-hairline)",
                           }}
                         >

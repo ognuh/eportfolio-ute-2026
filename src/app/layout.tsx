@@ -9,11 +9,11 @@ import { SpatialInspectorHud } from "@/components/spatial/SpatialInspectorHud";
 import { getCachedCurrentSession } from "@/lib/auth";
 import { getPublicSiteChromeMeta } from "@/lib/store";
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ep-theme");document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:"dark");var l=localStorage.getItem("ep-locale");if(l==="vi"||l==="en"){document.documentElement.lang=l;}}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ep-stage-theme");document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:"dark");var l=localStorage.getItem("ep-locale");if(l==="vi"||l==="en"){document.documentElement.lang=l;}}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
