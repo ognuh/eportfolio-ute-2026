@@ -25,7 +25,8 @@ interface SiteHeaderProps {
 export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { theme, toggleTheme, locale, toggleLocale, session, setSession } = useAppContext();
+  const { theme, toggleTheme, locale, toggleLocale, session, setSession, soundEnabled, toggleSound } =
+    useAppContext();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -88,7 +89,7 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
         className="no-print sticky top-0 z-40 border-b backdrop-blur-md"
         style={{
           backgroundColor:
-            theme === "dark" ? "rgba(14, 14, 16, 0.9)" : "rgba(252, 252, 251, 0.92)",
+            theme === "dark" ? "rgba(8, 9, 12, 0.78)" : "rgba(252, 252, 251, 0.86)",
           borderColor: "var(--border-hairline)",
         }}
       >
@@ -168,6 +169,38 @@ export function SiteHeader({ domainName, ownerName }: SiteHeaderProps) {
               }
             >
               <span>Ctrl K</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-pressed={soundEnabled}
+              title={
+                soundEnabled
+                  ? locale === "vi"
+                    ? "Tắt âm thanh tương tác"
+                    : "Mute tactile audio"
+                  : locale === "vi"
+                    ? "Bật âm thanh tương tác (Web Audio)"
+                    : "Enable tactile audio (Web Audio)"
+              }
+              aria-label={
+                soundEnabled
+                  ? locale === "vi"
+                    ? "Tắt âm thanh tương tác"
+                    : "Mute tactile audio"
+                  : locale === "vi"
+                    ? "Bật âm thanh tương tác"
+                    : "Enable tactile audio"
+              }
+              className="sound-gate-btn min-h-[40px] min-w-[40px] rounded-lg inline-flex items-center justify-center transition-colors hover:bg-[var(--bg-subtle)]"
+              style={{ color: soundEnabled ? "var(--accent-seal)" : "var(--ink-muted)" }}
+            >
+              <span className={`sound-bars ${soundEnabled ? "is-on" : ""}`} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
             </button>
 
             <button

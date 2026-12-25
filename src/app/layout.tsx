@@ -4,10 +4,12 @@ import "./globals.css";
 import { AppProviders } from "@/components/AppProviders";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CryptographicStageWebGL } from "@/components/spatial/CryptographicStageWebGL";
+import { SpatialInspectorHud } from "@/components/spatial/SpatialInspectorHud";
 import { getCachedCurrentSession } from "@/lib/auth";
 import { getPublicSiteChromeMeta } from "@/lib/store";
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ep-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}var l=localStorage.getItem("ep-locale");if(l==="vi"||l==="en"){document.documentElement.lang=l;}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("ep-theme");document.documentElement.setAttribute("data-theme",t==="light"||t==="dark"?t:"dark");var l=localStorage.getItem("ep-locale");if(l==="vi"||l==="en"){document.documentElement.lang=l;}}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -80,6 +82,7 @@ export default async function RootLayout({
   return (
     <html
       lang="vi"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${beVietnamPro.variable} ${jetBrainsMono.variable}`}
     >
@@ -91,11 +94,12 @@ export default async function RootLayout({
           Bỏ qua đến nội dung chính
         </a>
         <AppProviders initialSession={session}>
+          <CryptographicStageWebGL />
           <SiteHeader
             domainName={chromeMeta.domainName}
             ownerName={chromeMeta.fullName}
           />
-          <main id="main-content" className="flex-1 w-full">
+          <main id="main-content" className="relative z-10 flex-1 w-full">
             {children}
           </main>
           <SiteFooter
@@ -103,6 +107,7 @@ export default async function RootLayout({
             ownerName={chromeMeta.fullName}
             storageEngine={chromeMeta.storageEngine}
           />
+          <SpatialInspectorHud />
         </AppProviders>
       </body>
     </html>

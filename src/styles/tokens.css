@@ -58,24 +58,24 @@
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #0e0e10;
-  --bg-surface: #16161a;
-  --bg-subtle: #222228;
-  --bg-seal: #15223b;
+  --bg-canvas: #08090c;
+  --bg-surface: #111318;
+  --bg-subtle: #1b1f27;
+  --bg-seal: #112341;
   --bg-alert: #351519;
   --bg-warn: #2c210b;
 
-  --ink-primary: #f4f4f6;
-  --ink-secondary: #c9ced6;
-  --ink-muted: #8e95a2;
+  --ink-primary: #f4f6fa;
+  --ink-secondary: #ccd3de;
+  --ink-muted: #939cad;
 
-  --brand-primary: #f4f4f6;
+  --brand-primary: #f4f6fa;
   --brand-primary-hover: #ffffff;
-  --brand-on-primary: #0e0e10;
+  --brand-on-primary: #08090c;
 
-  --btn-primary-bg: #f4f4f6;
-  --btn-primary-hover: #e4e7ec;
-  --btn-primary-fg: #0e0e10;
+  --btn-primary-bg: #f4f6fa;
+  --btn-primary-hover: #e2e8f0;
+  --btn-primary-fg: #08090c;
 
   --btn-seal-bg: #1d4ed8;
   --btn-seal-hover: #1e40af;
@@ -83,31 +83,31 @@
 
   --accent-seal: #60a5fa;
   --accent-seal-hover: #93c5fd;
-  --accent-on-seal: #0e0e10;
+  --accent-on-seal: #08090c;
 
   --alert-crimson: #fca5a5;
   --warn-amber: #fde68a;
 
-  --border-subtle: #25252c;
-  --border-hairline: #25252c;
-  --border-control: #6b7280;
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-control: #6b7688;
 
-  --blueprint-grid-line: rgba(96, 165, 250, 0.05);
-  --blueprint-grid-major: rgba(96, 165, 250, 0.11);
-  --blueprint-tick: rgba(96, 165, 250, 0.42);
-  --blueprint-watermark: rgba(244, 244, 246, 0.028);
-  --spotlight-glow: rgba(96, 165, 250, 0.11);
+  --blueprint-grid-line: rgba(96, 165, 250, 0.055);
+  --blueprint-grid-major: rgba(96, 165, 250, 0.12);
+  --blueprint-tick: rgba(96, 165, 250, 0.45);
+  --blueprint-watermark: rgba(244, 246, 250, 0.028);
+  --spotlight-glow: rgba(96, 165, 250, 0.13);
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px -6px rgba(0, 0, 0, 0.45);
-  --shadow-sheet: 0 18px 42px -18px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.4);
-  --shadow-overlay: 0 24px 54px -12px rgba(0, 0, 0, 0.78);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px -10px rgba(0, 0, 0, 0.58);
+  --shadow-sheet: 0 20px 48px -16px rgba(0, 0, 0, 0.78), 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-overlay: 0 26px 60px -12px rgba(0, 0, 0, 0.84);
 
-  --dock-bg: rgba(22, 22, 26, 0.78);
-  --dock-border: rgba(255, 255, 255, 0.11);
-  --dock-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.76), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-  --pass-front-bg: linear-gradient(145deg, #1b1d25 0%, #151822 55%, #122036 100%);
-  --pass-back-bg: linear-gradient(150deg, #090d15 0%, #0f172a 60%, #102341 100%);
-  --pass-shadow: 0 28px 66px -16px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  --dock-bg: rgba(14, 17, 24, 0.76);
+  --dock-border: rgba(255, 255, 255, 0.12);
+  --dock-shadow: 0 22px 52px -12px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  --pass-front-bg: linear-gradient(145deg, rgba(24, 28, 38, 0.96) 0%, rgba(15, 19, 28, 0.95) 55%, rgba(14, 28, 52, 0.96) 100%);
+  --pass-back-bg: linear-gradient(150deg, rgba(8, 12, 20, 0.98) 0%, rgba(14, 23, 42, 0.98) 60%, rgba(14, 34, 66, 0.98) 100%);
+  --pass-shadow: 0 30px 72px -16px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.07) inset;
 }
 
 @layer base {

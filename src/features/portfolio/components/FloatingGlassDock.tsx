@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import type { Locale } from "@/types/portfolio";
 import { DocumentIcon, ShieldSealIcon } from "@/components/Icons";
+import { gaussianFalloff } from "@/lib/physics";
+import { playTactileFeedback } from "@/lib/tactile-audio";
 import type { QuickNavItem } from "../types";
 
 interface FloatingGlassDockProps {
@@ -90,12 +92,12 @@ export function FloatingGlassDock({
     buttons.forEach((btn) => {
       const centerX = btn.offsetLeft + btn.offsetWidth / 2;
       const distance = Math.abs(localX - centerX);
-      const proximity = Math.max(0, 1 - distance / 96);
-      const scale = 1 + proximity * 0.12;
-      const lift = proximity * -2.5;
+      const proximity = gaussianFalloff(distance, 54);
+      const scale = 1 + proximity * 0.18;
+      const lift = proximity * -3.5;
       btn.style.transform =
-        proximity > 0.01
-          ? `translate3d(0, ${lift.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`
+        proximity > 0.02
+          ? `translate3d(0, ${lift.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`
           : "";
     });
   };
@@ -160,7 +162,10 @@ export function FloatingGlassDock({
                 itemRefs.current[item.id] = el;
               }}
               href={`#${item.id}`}
-              onClick={() => onSelect(item.id)}
+              onClick={() => {
+                playTactileFeedback("tick", 4);
+                onSelect(item.id);
+              }}
               aria-current={isActive ? "location" : undefined}
               data-dock-magnify
               className={`dock-item-btn ${isActive ? "is-active" : ""}`}

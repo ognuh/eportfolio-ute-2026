@@ -10,7 +10,10 @@ import {
   ExternalLinkIcon,
   ShieldSealIcon,
 } from "@/components/Icons";
-import { MagneticAction } from "@/components/MagneticAction";
+import { SlotButton } from "@/components/SlotButton";
+import { useAppContext } from "@/components/AppProviders";
+import { AdaptiveLensBar } from "@/features/personalization/AdaptiveLensBar";
+import { getLensDisplayMeta } from "@/features/personalization/intent-engine";
 import { IdentityPass3D } from "./IdentityPass3D";
 
 interface HeroIdentityM1Props {
@@ -36,18 +39,22 @@ export function HeroIdentityM1({
   onCopyEmail,
   onCopyDid,
 }: HeroIdentityM1Props) {
+  const { lens, recordIntent } = useAppContext();
   const { profile, verifications } = snapshot;
   const isEn = locale === "en";
+  const lensMeta = getLensDisplayMeta(lens, locale);
 
   return (
     <section
       id="m1-dinh-danh"
       aria-labelledby="m1-heading"
-      className="scroll-mt-24 space-y-12 lg:space-y-16"
+      className="scroll-mt-24 space-y-10 lg:space-y-14"
     >
+      <AdaptiveLensBar />
+
       {/* Ultra-Clean 2-Column Opening Stage: Editorial Left + 3D Flip Identity Pass Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left Column: Sculptural Name + Concise Pitch + 2 Magnetic CTAs */}
+        {/* Left Column: Sculptural Name + Concise Pitch + 2 Adaptive Spring SlotButtons */}
         <div className="lg:col-span-7 space-y-6">
           <div className="stagger-1 flex flex-wrap items-center gap-2.5 text-xs font-medium">
             <span className="font-mono-tech font-semibold" style={{ color: "var(--accent-seal)" }}>
@@ -122,21 +129,35 @@ export function HeroIdentityM1({
             )}
           </p>
 
-          {/* Exactly 2 Magnetic Primary CTAs */}
+          {/* Exactly 2 Adaptive Spring SlotButtons */}
           <div className="stagger-3 flex flex-wrap items-center gap-3 pt-1">
-            <MagneticAction>
-              <Link href="/cv" className="btn-primary px-5">
-                <DocumentIcon />
-                <span>{isEn ? "View & Download CV" : "Xem & tải CV (PDF)"}</span>
-              </Link>
-            </MagneticAction>
+            <SlotButton
+              href={lensMeta.primaryCta.href}
+              hoverLabel={lensMeta.primaryCta.hover}
+              className="btn-primary px-5"
+              icon={lens === "RECRUITER" ? <DocumentIcon /> : <ShieldSealIcon />}
+              onClick={() => recordIntent(lens === "RECRUITER" ? "open_cv" : "open_verify")}
+            >
+              {lensMeta.primaryCta.label}
+            </SlotButton>
 
-            <MagneticAction>
-              <Link href="/verify" className="btn-seal px-5">
-                <ShieldSealIcon />
-                <span>{isEn ? "Verify Credentials" : "Xác thực minh chứng"}</span>
-              </Link>
-            </MagneticAction>
+            <SlotButton
+              href={lensMeta.secondaryCta.href}
+              hoverLabel={lensMeta.secondaryCta.hover}
+              className="btn-seal px-5"
+              icon={<DocumentIcon />}
+              onClick={() =>
+                recordIntent(
+                  lens === "ENGINEER"
+                    ? "read_post"
+                    : lens === "JUDGE"
+                      ? "open_blueprint"
+                      : "open_architecture"
+                )
+              }
+            >
+              {lensMeta.secondaryCta.label}
+            </SlotButton>
           </div>
 
           {/* Quiet Single-Line Contact & Reference Strip */}
@@ -146,7 +167,10 @@ export function HeroIdentityM1({
           >
             <button
               type="button"
-              onClick={() => onCopyEmail(profile.email)}
+              onClick={() => {
+                recordIntent("copy_email");
+                onCopyEmail(profile.email);
+              }}
               className="min-h-[36px] inline-flex items-center gap-1.5 whitespace-nowrap hover:underline underline-offset-4"
               style={{ color: copiedEmail ? "var(--accent-seal)" : "var(--ink-primary)" }}
             >

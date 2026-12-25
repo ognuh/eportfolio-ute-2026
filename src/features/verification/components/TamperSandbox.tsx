@@ -12,6 +12,8 @@ import {
   type DidPublicKeyJwk,
   type HashAvalancheDiff,
 } from "../utils/client-crypto";
+import { emitSpatialEntropy } from "@/lib/spatial-events";
+import { playTactileFeedback } from "@/lib/tactile-audio";
 
 interface TamperSandboxProps {
   verification: VerificationRecord;
@@ -126,6 +128,18 @@ export function TamperSandbox({
   const isMutated = draftJson !== initialJson;
   const hasSignedProof = Boolean(verification.signature && verification.verifiedAt);
 
+  useEffect(() => {
+    const ratio = hashMatches ? 0 : avalanche.changedBits / Math.max(1, avalanche.totalBits);
+    emitSpatialEntropy({
+      entropy: ratio,
+      tampered: !hashMatches && !parseError,
+      source: "tamper-sandbox",
+    });
+    return () => {
+      emitSpatialEntropy({ entropy: 0, tampered: false, source: "tamper-sandbox-unmount" });
+    };
+  }, [avalanche.changedBits, avalanche.totalBits, hashMatches, parseError]);
+
   const handleSimulateOneCharTamper = () => {
     if (!canonicalPayload) return;
     const mutated = { ...canonicalPayload };
@@ -138,10 +152,12 @@ export function TamperSandbox({
     } else if (typeof mutated.titleVi === "string") {
       mutated.titleVi = `${mutated.titleVi}!`;
     }
+    playTactileFeedback("fracture", 16);
     setDraftJson(JSON.stringify(mutated, null, 2));
   };
 
   const handleRestoreOriginal = () => {
+    playTactileFeedback("sealLock", 8);
     setDraftJson(initialJson);
     setParseError("");
   };

@@ -64,6 +64,9 @@ export function EngineeringNotesM7({
                   <Link
                     href={`/posts/${encodeURIComponent(post.slug)}`}
                     className="hover:underline underline-offset-4"
+                    style={{
+                      viewTransitionName: `post-title-${post.slug.replace(/[^a-zA-Z0-9_-]/g, "")}`,
+                    }}
                   >
                     {locale === "vi" ? post.titleVi : post.titleEn}
                   </Link>

@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/crypto.test.ts tests/security.test.ts tests/seed-data.test.ts tests/client-crypto.test.ts tests/evidence-trace.test.ts tests/repository.test.ts",
+    "test": "tsx --test tests/crypto.test.ts tests/security.test.ts tests/seed-data.test.ts tests/client-crypto.test.ts tests/evidence-trace.test.ts tests/repository.test.ts tests/physics.test.ts tests/intent-engine.test.ts",
     "check": "npm run typecheck && npm run lint && npm test",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",

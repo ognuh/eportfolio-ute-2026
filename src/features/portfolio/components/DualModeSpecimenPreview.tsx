@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAppContext } from "@/components/AppProviders";
 import type { Locale } from "@/types/portfolio";
+import {
+  SPRING_PRESETS,
+  applyMagneticDetent,
+  isSpringSettled,
+  stepSpring1D,
+} from "@/lib/physics";
+import { playTactileFeedback } from "@/lib/tactile-audio";
 
 interface DualModeSpecimenPreviewProps {
   domainName: string;
@@ -13,10 +20,9 @@ interface DualModeSpecimenPreviewProps {
 }
 
 /**
- * Interactive X-Ray Drag Split-Slider:
+ * Interactive X-Ray Drag Split-Slider with spring-damper inertia and 50% magnetic detent:
  * Left side shows the Public Editorial Light Surface; right side reveals
  * the underlying Dark Cryptographic W3C JSON-LD Proof layer.
- * Supports mouse drag, touch drag (Pointer Capture), and keyboard range input.
  */
 export function DualModeSpecimenPreview({
   domainName,
@@ -27,17 +33,62 @@ export function DualModeSpecimenPreview({
 }: DualModeSpecimenPreviewProps) {
   const { theme, toggleTheme } = useAppContext();
   const isVi = locale === "vi";
-  const [splitPercent, setSplitPercent] = useState(52);
+  const [splitPercent, setSplitPercent] = useState(50);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef(false);
+  const springRef = useRef({ position: 50, velocity: 0 });
+  const targetRef = useRef(50);
+  const rafRef = useRef<number | null>(null);
+  const lastTimeRef = useRef(0);
+  const wasSnappedRef = useRef(true);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const stepSlider = (now: number) => {
+    const dt = (now - lastTimeRef.current) / 1000;
+    lastTimeRef.current = now;
+    springRef.current = stepSpring1D(
+      springRef.current,
+      targetRef.current,
+      SPRING_PRESETS.xrayDetent,
+      dt
+    );
+    const s = springRef.current;
+    if (isSpringSettled(s, targetRef.current, 0.08, 0.4)) {
+      s.position = targetRef.current;
+      s.velocity = 0;
+      setSplitPercent(Math.round(s.position * 10) / 10);
+      rafRef.current = null;
+      return;
+    }
+    setSplitPercent(Math.round(s.position * 10) / 10);
+    rafRef.current = window.requestAnimationFrame(stepSlider);
+  };
+
+  const animateTo = (nextRaw: number) => {
+    const clamped = Math.max(8, Math.min(92, nextRaw));
+    const { value, snapped } = applyMagneticDetent(clamped, 50, 3.6, 0.72);
+    if (snapped && !wasSnappedRef.current) {
+      playTactileFeedback("detent", 6);
+    }
+    wasSnappedRef.current = snapped;
+    targetRef.current = value;
+    if (rafRef.current === null) {
+      lastTimeRef.current = performance.now();
+      rafRef.current = window.requestAnimationFrame(stepSlider);
+    }
+  };
 
   const updateFromClientX = (clientX: number) => {
     const el = trackRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const raw = ((clientX - rect.left) / rect.width) * 100;
-    const clamped = Math.max(8, Math.min(92, raw));
-    setSplitPercent(Math.round(clamped * 10) / 10);
+    animateTo(raw);
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
