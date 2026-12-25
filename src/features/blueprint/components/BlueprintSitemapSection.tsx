@@ -15,7 +15,7 @@ export function BlueprintSitemapSection({
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="bp-section-1" className="heading-section">
-          1. Kiến trúc tuyến đường (Sitemap) và Bố cục 2 cột M1 đến M7
+          1. Kiến trúc tuyến đường (Sitemap) và Bố cục Hướng A+ (M1 đến M7)
         </h2>
         <span
           className="text-[11px] font-medium tabular-nums"
@@ -90,13 +90,13 @@ export function BlueprintSitemapSection({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="label-eyebrow" style={{ color: "var(--ink-secondary)" }}>
-              Sơ đồ khung giao diện (Wireframe)
+              Sơ đồ khung giao diện (Wireframe Hướng A+)
             </span>
             <span
               className="text-[11px] font-medium tabular-nums"
               style={{ color: "var(--ink-muted)" }}
             >
-              Desktop <span className="font-mono-tech">1240px</span> / Mobile 1 cột
+              1 cột <span className="font-mono-tech">1240px</span> / Floating Glass Dock
             </span>
           </div>
 
@@ -107,6 +107,7 @@ export function BlueprintSitemapSection({
               backgroundColor: "var(--bg-canvas)",
             }}
           >
+            {/* Top Minimal Header */}
             <div
               className="px-3.5 py-2 border-b flex items-center justify-between gap-2"
               style={{
@@ -132,83 +133,80 @@ export function BlueprintSitemapSection({
               </div>
             </div>
 
-            <div className="p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3.5">
-              <div
-                className="sm:col-span-4 rounded border p-3 space-y-2.5"
-                style={{
-                  borderColor: "var(--border-hairline)",
-                  backgroundColor: "var(--bg-surface)",
-                }}
-              >
-                <div className="flex items-center gap-2.5">
-                  <div
-                    className="w-8 h-8 rounded border flex items-center justify-center font-mono-tech text-[10px] font-bold shrink-0"
-                    style={{
-                      borderColor: "var(--accent-seal)",
-                      color: "var(--accent-seal)",
-                      backgroundColor: "var(--bg-seal)",
-                    }}
-                  >
-                    PNH
+            {/* M1 Split Hero Wireframe + Single-Column M2..M7 + Bottom Floating Dock */}
+            <div className="p-3.5 space-y-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <div
+                  className="sm:col-span-7 rounded border p-3 space-y-1.5"
+                  style={{ borderColor: "var(--border-hairline)" }}
+                >
+                  <div className="font-mono-tech text-[10px] font-semibold" style={{ color: "var(--accent-seal)" }}>
+                    M1 / ĐỊNH DANH SỐ QUỐC GIA
                   </div>
-                  <div className="min-w-0">
-                    <div
-                      className="text-[11px] font-semibold truncate"
-                      style={{ color: "var(--ink-primary)" }}
+                  <div className="text-xs font-bold" style={{ color: "var(--ink-primary)" }}>
+                    Phạm Nguyễn Hưng (26T3 / 26115053126321)
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    <span
+                      className="text-[10px] px-2 py-0.5 rounded font-semibold"
+                      style={{ backgroundColor: "var(--btn-primary-bg)", color: "var(--btn-primary-fg)" }}
                     >
-                      Rail trái Sticky
-                    </div>
-                    <div
-                      className="font-mono-tech text-[10px] truncate"
-                      style={{ color: "var(--ink-muted)" }}
+                      Magnetic CV PDF
+                    </span>
+                    <span
+                      className="text-[10px] px-2 py-0.5 rounded font-semibold"
+                      style={{ backgroundColor: "var(--bg-seal)", color: "var(--accent-seal)" }}
                     >
-                      26115053126321
-                    </div>
+                      Magnetic Xác thực
+                    </span>
                   </div>
                 </div>
+
                 <div
-                  className="space-y-1 pt-2 border-t text-[10px] font-medium tabular-nums"
+                  className="sm:col-span-5 rounded border p-3 space-y-1"
                   style={{
-                    borderColor: "var(--border-hairline)",
-                    color: "var(--ink-secondary)",
+                    borderColor: "var(--accent-seal)",
+                    backgroundColor: "var(--bg-seal)",
                   }}
                 >
-                  <div style={{ color: "var(--accent-seal)" }}>01 Định danh số</div>
-                  <div>02 Học vấn</div>
-                  <div>03 Năng lực số</div>
-                  <div>04 Dự án số</div>
-                  <div>05 Thành tích</div>
-                  <div>06 Hoạt động</div>
-                  <div>07 Nhật ký</div>
+                  <div className="font-mono-tech text-[10px] font-bold" style={{ color: "var(--accent-seal)" }}>
+                    3D FLIP PASS (180 DEG)
+                  </div>
+                  <div className="text-[10.5px] font-medium" style={{ color: "var(--ink-primary)" }}>
+                    Mặt trước: Avatar + .id.vn
+                  </div>
+                  <div className="font-mono-tech text-[10px]" style={{ color: "var(--ink-secondary)" }}>
+                    Mặt sau: did:web + SHA-256 Avalanche
+                  </div>
                 </div>
               </div>
 
-              <div className="sm:col-span-8 space-y-2">
+              <div className="space-y-1.5">
                 {[
                   {
-                    label: "M1 và M2: Hồ sơ định danh & Học vấn K26",
-                    tag: "did:web",
-                    accent: true,
-                  },
-                  {
-                    label: "M3: Biểu đồ Radar 6 miền & Ma trận minh chứng",
-                    tag: "3 / 4 / 6 / 6 / 6 / 7",
+                    label: "M2: Học vấn K26 (ĐH SPKT Đà Nẵng, Khoa Công nghệ số)",
+                    tag: "2026 - Nay",
                     accent: false,
                   },
                   {
-                    label: "M4: 3 Dự án công nghệ thật kèm sơ đồ kiến trúc",
+                    label: "M3: Biểu đồ Radar 6 miền TT 02/2025 liên thông bộ lọc M4",
+                    tag: "4 / 4 / 5 / 6 / 5 / 5",
+                    accent: true,
+                  },
+                  {
+                    label: "M4: 3 Dự án thật + Thanh kéo X-Ray UI/JSON-LD + Bộ lọc miền",
                     tag: "PRJ 01..03",
                     accent: false,
                   },
                   {
-                    label: "M5, M6 và M7: Chứng chỉ, Hoạt động & Nhật ký",
+                    label: "M5, M6 và M7: Chứng thực eKYC, Hoạt động, Nhật ký & Lộ trình 2030",
                     tag: "/verify/[code]",
                     accent: true,
                   },
                 ].map((block) => (
                   <div
                     key={block.label}
-                    className="rounded border px-3 py-2 flex items-center justify-between gap-2"
+                    className="rounded border px-3 py-1.5 flex items-center justify-between gap-2"
                     style={{ borderColor: "var(--border-hairline)" }}
                   >
                     <span
@@ -225,6 +223,28 @@ export function BlueprintSitemapSection({
                     </span>
                   </div>
                 ))}
+              </div>
+
+              {/* Bottom Floating Glass Dock representation */}
+              <div className="pt-1 flex justify-center">
+                <div
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-mono-tech text-[10px]"
+                  style={{
+                    borderColor: "var(--border-hairline)",
+                    backgroundColor: "var(--bg-surface)",
+                    color: "var(--ink-secondary)",
+                  }}
+                >
+                  <span style={{ color: "var(--accent-seal)", fontWeight: 700 }}>M1</span>
+                  <span>M2</span>
+                  <span>M3</span>
+                  <span>M4</span>
+                  <span>M5</span>
+                  <span>M6</span>
+                  <span>M7</span>
+                  <span>|</span>
+                  <span style={{ color: "var(--ink-primary)", fontWeight: 600 }}>⌘K / CV / Verify</span>
+                </div>
               </div>
             </div>
           </div>

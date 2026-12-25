@@ -87,13 +87,13 @@ export function createSeedBundle(): SeedBundle {
     specialization: "Định hướng Phát triển An toàn thông tin",
     domainName,
     summaryVi:
-      "Sinh viên năm nhất lớp 26T3 (Khóa K26), Khoa Công nghệ số, ĐH Sư phạm Kỹ thuật Đà Nẵng, định hướng Phát triển An toàn thông tin. Tập trung xây dựng ứng dụng web Full-stack hoàn chỉnh, kiểm thử quy tắc phân quyền và triển khai xử lý thị giác máy tính cục bộ ngay trên trình duyệt.",
+      "Tập trung vào lập trình web Full-stack và kiểm thử bảo mật ứng dụng. Quan tâm đến bài toán xác thực dữ liệu bằng mật mã (SHA-256, Ed25519), kiểm soát phân quyền cơ sở dữ liệu và xử lý thị giác máy tính trực tiếp trên trình duyệt.",
     summaryEn:
-      "First-year student in Class 26T3 (Cohort K26) at UTE Danang focusing on Information Security Development. Builds full-stack web applications end-to-end with verified access-control rules and privacy-first browser computer vision.",
+      "Focused on full-stack web engineering and application security testing. Interested in cryptographic data verification (SHA-256, Ed25519), database access control, and browser-side computer vision.",
     careerGoalVi:
-      "Củng cố vững chắc nền tảng lập trình web, mạng máy tính và kiểm thử bảo mật ứng dụng (OWASP) trong suốt bậc đại học để đảm nhiệm vị trí Kỹ sư Phát triển Phần mềm An toàn.",
+      "Rèn vững nền tảng lập trình web, mạng máy tính và kiểm thử bảo mật theo chuẩn OWASP trong quá trình học đại học, hướng tới vị trí thực tập và Kỹ sư Phát triển Phần mềm An toàn.",
     careerGoalEn:
-      "Build solid fundamentals in web programming, networking, and OWASP application security throughout university toward a Secure Software Engineering role.",
+      "Strengthen web development, networking, and OWASP security testing fundamentals throughout university toward an internship and Secure Software Engineer role.",
     email: "phamnguyenhung.dev@gmail.com",
     githubUrl: "https://github.com/ognuh",
     linkedinUrl: "https://cvso.danhba.id.vn/cv/phamhung08",
@@ -218,18 +218,18 @@ export function createSeedBundle(): SeedBundle {
       featured: true,
       period: "12/2026 - Nay",
       problemVi:
-        "Hồ sơ PDF hoặc trang giới thiệu tĩnh không cho người xem cách kiểm tra xem dự án hay chứng chỉ có bị chỉnh sửa sau khi công bố hay không.",
+        "CV dạng PDF hay trang tĩnh rất khó đối chiếu khi người xem muốn biết dự án hoặc chứng chỉ có bị chỉnh sửa sau lúc công bố hay không.",
       problemEn:
-        "Static PDF resumes offer no simple way for reviewers to verify if listed projects or credentials were edited after publication.",
+        "Static PDF resumes offer no reliable way to check whether listed projects or credentials were edited after publication.",
       roleVi:
-        "Thiết kế và lập trình ứng dụng Next.js phân quyền 3 vai trò (Khách, Quản trị, Người xác thực), công bố khóa công khai tại /.well-known/did.json và ký kiểm tra toàn vẹn dữ liệu bằng SHA-256 + Ed25519.",
+        "Phát triển ứng dụng Next.js phân quyền 3 vai trò (Khách, Quản trị, Người xác thực), công bố khóa công khai tại /.well-known/did.json và ký kiểm tra toàn vẹn bằng SHA-256 + Ed25519.",
       roleEn:
-        "Built a Next.js app with 3-role RBAC (Guest, Admin, Verifier), published a did:web public key at /.well-known/did.json, and added SHA-256 + Ed25519 integrity verification.",
+        "Built a Next.js app with 3-role RBAC (Guest, Admin, Verifier), served the did:web public key at /.well-known/did.json, and added SHA-256 + Ed25519 integrity signing.",
       tools: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Ed25519", "Docker"],
       resultVi:
-        "Vận hành thực tế trên phamhung08.id.vn (HTTPS) với 11 bảng PostgreSQL/Prisma, 16/16 unit test mật mã và bảo mật đạt chuẩn trên GitHub Actions CI, 0 lỗi TypeScript/ESLint, tương phản WCAG AA (>= 7.6:1), 3 mẫu CV A4 và cổng /verify kèm QR.",
+        "Triển khai tại phamhung08.id.vn (HTTPS) trên 11 bảng PostgreSQL/Prisma; 16/16 unit test mật mã và bảo mật đạt trên GitHub Actions, 0 lỗi TypeScript/ESLint, 3 mẫu CV A4 và cổng /verify kèm mã QR.",
       resultEn:
-        "Live on phamhung08.id.vn (HTTPS) backed by 11 PostgreSQL/Prisma tables, 16/16 passing crypto and security unit tests on GitHub Actions CI, 0 TypeScript/ESLint errors, WCAG AA contrast (>= 7.6:1), 3 printable A4 CV templates, and /verify with QR.",
+        "Live at phamhung08.id.vn (HTTPS) on 11 PostgreSQL/Prisma tables; 16/16 crypto and security tests passing in CI, 0 TypeScript/ESLint errors, 3 A4 CV layouts, and QR verification at /verify.",
       repoUrl: "https://github.com/ognuh/eportfolio-ute-2026",
       demoUrl: `https://${domainName}`,
       evidenceUrl: `https://${domainName}/.well-known/did.json`,
@@ -246,18 +246,18 @@ export function createSeedBundle(): SeedBundle {
       featured: false,
       period: "11/2026 - 12/2026",
       problemVi:
-        "Học sinh cần nơi chia sẻ tâm lý học đường không cần lộ danh tính, đồng thời giữ an toàn tuyệt đối cho mã khôi phục phiên để người lạ không thể đọc trộm.",
+        "Học sinh cần kênh chia sẻ tâm lý ẩn danh nhưng mã khôi phục phiên phải được bảo vệ chặt để ngăn truy cập trái phép.",
       problemEn:
         "Students need an anonymous counseling space with basic risk screening and strict session recovery protection.",
       roleVi:
-        "Xây dựng giao diện React + Vite nối Firebase Firestore, ghép luồng sàng lọc RAG, viết lại Firestore Rules để tách và băm SHA-256 toàn bộ recovery token, rồi viết unit test kiểm tra quy tắc.",
+        "Dựng giao diện React + Vite kết nối Firebase Firestore, tích hợp luồng sàng lọc RAG, viết lại Firestore Rules để tách và băm SHA-256 mã khôi phục phiên kèm bộ unit test tự động.",
       roleEn:
-        "Built the React + Vite UI on Firebase Firestore, wired a RAG triage flow, refactored Firestore Rules to store SHA-256 recovery hashes in private docs, and wrote rule unit tests.",
+        "Built the React + Vite frontend on Firebase Firestore, integrated a RAG triage workflow, and refactored Firestore Rules with automated tests to isolate SHA-256 hashed recovery tokens.",
       tools: ["React", "Vite", "Tailwind CSS", "Firebase Firestore", "Firestore Rules", "Node Test"],
       resultVi:
-        "Triển khai bản chạy thử tại du-an-tam-ly.vercel.app gồm 2 phân hệ (Cổng học sinh mã phiên HS-* và Bảng điều phối AI/RAG phân quyền RBAC); loại bỏ hoàn toàn lưu recovery token dạng văn bản thô bằng băm SHA-256 tách tài liệu riêng và kiểm thử tự động Firestore Rules.",
+        "Triển khai trực tuyến tại du-an-tam-ly.vercel.app với 2 phân hệ (cổng học sinh mã HS-* và trang điều phối AI/RAG theo RBAC); loại bỏ hoàn toàn mã khôi phục dạng văn bản thô nhờ băm SHA-256 tách tài liệu riêng.",
       resultEn:
-        "Deployed live at du-an-tam-ly.vercel.app with 2 modules (anonymous HS-* student chat and RBAC AI/RAG triage desk); eliminated plaintext recovery token storage using SHA-256 hashes in isolated documents with automated Firestore Rule checks.",
+        "Deployed at du-an-tam-ly.vercel.app with 2 modules (anonymous HS-* student chat and RBAC AI/RAG triage desk); eliminated plaintext recovery tokens via isolated SHA-256 hashes.",
       repoUrl: null,
       demoUrl: "https://du-an-tam-ly.vercel.app",
       evidenceUrl: "https://du-an-tam-ly.vercel.app",
@@ -274,18 +274,18 @@ export function createSeedBundle(): SeedBundle {
       featured: false,
       period: "11/2026",
       problemVi:
-        "Tạo giao diện tương tác cử chỉ bàn tay mượt trên trình duyệt mà toàn bộ luồng camera chỉ xử lý cục bộ trên máy người dùng, không tải video lên máy chủ.",
+        "Xây dựng tương tác cử chỉ bàn tay mượt trên trình duyệt mà toàn bộ hình ảnh webcam chỉ xử lý tại máy người dùng, không gửi dữ liệu lên máy chủ.",
       problemEn:
         "Run smooth hand-gesture visual interactions directly in the browser without uploading camera frames to a server.",
       roleVi:
-        "Viết ứng dụng TypeScript + React dùng @mediapipe/tasks-vision theo dõi 21 khớp bàn tay theo thời gian thực và nối tọa độ sang Three.js (WebGL2) để đổi hiệu ứng hình ảnh.",
+        "Lập trình ứng dụng TypeScript + React dùng @mediapipe/tasks-vision nhận diện 21 điểm khớp bàn tay thời gian thực và truyền tọa độ vào shader Three.js (WebGL2).",
       roleEn:
-        "Built a TypeScript + React app combining @mediapipe/tasks-vision hand landmark tracking with Three.js (WebGL2) shader effects.",
+        "Built a TypeScript + React app pairing @mediapipe/tasks-vision 21-point hand tracking with real-time Three.js (WebGL2) shaders.",
       tools: ["TypeScript", "React", "Vite", "MediaPipe Tasks Vision", "Three.js (WebGL2)", "Tailwind CSS"],
       resultVi:
-        "Công khai mã nguồn tại github.com/ognuh/VisionArcade và chạy trực tiếp tại visionarcade.vercel.app; theo dõi 21 điểm khớp bàn tay 100% cục bộ trên trình duyệt qua WebGL2 Three.js, không gửi khung hình webcam lên máy chủ.",
+        "Công khai mã nguồn tại github.com/ognuh/VisionArcade và chạy trực tiếp tại visionarcade.vercel.app; theo dõi 21 khớp bàn tay cục bộ 100% trên WebGL2, không tải khung hình camera ra ngoài.",
       resultEn:
-        "Open-sourced at github.com/ognuh/VisionArcade and live at visionarcade.vercel.app; tracks 21 hand landmarks 100% client-side in WebGL2 Three.js with zero webcam frame uploads.",
+        "Open-sourced at github.com/ognuh/VisionArcade and live at visionarcade.vercel.app; runs 21-landmark tracking 100% client-side in WebGL2 with zero webcam uploads.",
       repoUrl: "https://github.com/ognuh/VisionArcade",
       demoUrl: "https://visionarcade.vercel.app",
       evidenceUrl: "https://visionarcade.vercel.app",

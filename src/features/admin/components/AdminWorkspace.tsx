@@ -21,6 +21,7 @@ export function AdminWorkspace({ initialSnapshot }: { initialSnapshot: Portfolio
   const [statusMsg, setStatusMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   const clearFeedback = () => {
     setStatusMsg("");
@@ -90,6 +91,7 @@ export function AdminWorkspace({ initialSnapshot }: { initialSnapshot: Portfolio
 
   const handleResetDemo = async () => {
     setBusy(true);
+    setConfirmReset(false);
     clearFeedback();
     try {
       const res = await fetch("/api/admin/reset", { method: "POST" });
@@ -154,14 +156,45 @@ export function AdminWorkspace({ initialSnapshot }: { initialSnapshot: Portfolio
           <Link href="/" className="btn-secondary text-xs">
             Xem trang công khai
           </Link>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={handleResetDemo}
-            className="btn-seal text-xs"
-          >
-            {busy ? "Đang xử lý..." : "Khôi phục dữ liệu demo"}
-          </button>
+          {confirmReset ? (
+            <div
+              role="group"
+              aria-label="Xác nhận khôi phục dữ liệu demo"
+              className="inline-flex items-center gap-1.5 rounded-xl border p-1"
+              style={{
+                backgroundColor: "var(--bg-alert)",
+                borderColor: "var(--alert-crimson)",
+              }}
+            >
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handleResetDemo}
+                className="min-h-[36px] px-3 rounded-lg text-xs font-semibold text-white"
+                style={{ backgroundColor: "var(--alert-crimson)" }}
+              >
+                {busy ? "Đang khôi phục..." : "Xác nhận khôi phục"}
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => setConfirmReset(false)}
+                className="min-h-[36px] px-2.5 rounded-lg text-xs font-semibold"
+                style={{ color: "var(--ink-primary)" }}
+              >
+                Hủy
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => setConfirmReset(true)}
+              className="btn-seal text-xs"
+            >
+              {busy ? "Đang xử lý..." : "Khôi phục dữ liệu demo"}
+            </button>
+          )}
         </div>
       </header>
 

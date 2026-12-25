@@ -12,6 +12,7 @@ export function CvTemplateAts({
   showAvatar,
   density,
   qrUrl,
+  domainSummary,
   coreTechStack,
   softSkillsSummary,
   languageSummary,
@@ -23,12 +24,14 @@ export function CvTemplateAts({
   return (
     <article
       className={`cv-sheet rounded-lg text-[#0f1419] ${
-        compact ? "p-5 sm:p-8 space-y-3.5" : "p-6 sm:p-11 space-y-5"
+        compact
+          ? "cv-compact p-5 sm:p-7 space-y-2.5 print:space-y-2"
+          : "p-6 sm:p-11 space-y-5"
       }`}
     >
-      <header className="flex items-start justify-between gap-4 border-b-2 border-[#0f4c81] pb-3.5">
+      <header className="flex items-start justify-between gap-3 border-b-2 border-[#0f4c81] pb-2.5">
         <div
-          className={`flex items-start gap-3.5 ${
+          className={`flex items-start gap-3 ${
             showQr || showAvatar ? "" : "w-full justify-center text-center"
           }`}
         >
@@ -38,25 +41,23 @@ export function CvTemplateAts({
               monogram={monogram}
               fullName={profile.fullName}
               locale={locale}
-              sizeClass={compact ? "w-14 h-14" : "w-16 h-16"}
+              sizeClass={compact ? "w-12 h-12" : "w-16 h-16"}
               textSizeClass="text-xs"
               className="border-[#d1d5db] bg-[#f7f8fa] text-[#0f1419]"
             />
           )}
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             <h2
-              className={`font-bold tracking-tight text-[#0f1419] ${
-                compact ? "text-2xl" : "text-[26px] sm:text-3xl"
+              className={`font-bold tracking-tight text-[#0f1419] leading-tight ${
+                compact ? "text-xl print:text-[20px]" : "text-[26px] sm:text-3xl"
               }`}
             >
               {profile.fullName}
             </h2>
-            <p className="text-xs font-semibold text-[#0f4c81]">
-              {profile.specialization} | {profile.faculty}, {profile.university} ({profile.className} | MSSV {profile.studentId})
+            <p className="text-[11.5px] font-semibold text-[#0f4c81]">
+              {profile.specialization} | {profile.location}
             </p>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono-tech text-[11px] text-[#374151]">
-              <span>{profile.location}</span>
-              <span>|</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-tech text-[10.5px] text-[#374151]">
               <a
                 href={`mailto:${profile.email}`}
                 className="text-[#0f4c81] underline decoration-[#cbd5e1] underline-offset-2"
@@ -70,7 +71,7 @@ export function CvTemplateAts({
                 rel="noreferrer"
                 className="text-[#0f4c81] underline decoration-[#cbd5e1] underline-offset-2"
               >
-                {baseUrl}
+                {profile.domainName}
               </a>
               <span>|</span>
               <a
@@ -81,6 +82,15 @@ export function CvTemplateAts({
               >
                 {githubDisplay}
               </a>
+              <span>|</span>
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#0f4c81] underline decoration-[#cbd5e1] underline-offset-2"
+              >
+                {isEn ? "VNNIC Digital CV" : "CV Số VNNIC"}
+              </a>
             </div>
           </div>
         </div>
@@ -89,36 +99,35 @@ export function CvTemplateAts({
           <img
             src={qrUrl}
             alt={`QR ${profile.domainName}`}
-            width={compact ? 64 : 72}
-            height={compact ? 64 : 72}
+            width={compact ? 54 : 72}
+            height={compact ? 54 : 72}
             className="border border-[#d1d5db] p-0.5 bg-white shrink-0"
           />
         )}
       </header>
 
-      <section className="cv-avoid-break space-y-1">
-        <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
-          {isEn ? "Summary & Objective" : "Mục tiêu nghề nghiệp"}
+      <section className="cv-avoid-break space-y-0.5">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
+          {isEn ? "Summary & Objective" : "Tóm tắt & Mục tiêu"}
         </h3>
-        <p className="text-xs leading-relaxed text-[#262b30]">
+        <p className="text-[11px] print:text-[10px] leading-snug text-[#262b30]">
           {isEn ? profile.summaryEn : profile.summaryVi}{" "}
-          {isEn ? profile.careerGoalEn : profile.careerGoalVi}
+          {!compact && (isEn ? profile.careerGoalEn : profile.careerGoalVi)}
         </p>
       </section>
 
-      <section className="cv-avoid-break space-y-1.5">
-        <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
+      <section className="cv-avoid-break space-y-1">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
           {isEn ? "Education" : "Học vấn"}
         </h3>
         {snapshot.educations.map((e) => (
-          <div key={e.id} className="cv-avoid-break space-y-0.5 text-xs">
+          <div key={e.id} className="cv-avoid-break space-y-0.5 text-[11px] print:text-[10px]">
             <div className="flex flex-wrap justify-between gap-2 font-bold text-[#0f1419]">
               <span>{e.school}</span>
               <span className="tabular-nums font-normal text-[#374151]">{e.period}</span>
             </div>
             <p className="italic text-[#374151]">
-              {e.program}
-              {e.gpaNote ? ` | ${e.gpaNote}` : ""}
+              {e.program} | {profile.faculty} (MSSV {profile.studentId})
             </p>
             {!compact && (
               <div className="space-y-0.5 text-[#262b30] pt-0.5 leading-relaxed">
@@ -131,17 +140,17 @@ export function CvTemplateAts({
         ))}
       </section>
 
-      <section className={compact ? "space-y-2.5" : "space-y-3.5"}>
-        <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
+      <section className={compact ? "space-y-2 print:space-y-1.5" : "space-y-3.5"}>
+        <h3 className="text-[11px] font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
           {isEn ? "Technical Projects" : "Dự án kỹ thuật"}
         </h3>
         {snapshot.projects.map((p) => (
-          <div key={p.id} className="cv-avoid-break space-y-0.5 text-xs leading-snug">
+          <div key={p.id} className="cv-avoid-break space-y-0.5 text-[11px] print:text-[10px] leading-snug">
             <div className="flex flex-wrap justify-between gap-2">
               <strong className="text-[#0f1419]">{isEn ? p.titleEn : p.titleVi}</strong>
-              <span className="font-mono-tech text-[11px] text-[#374151] shrink-0">{p.period}</span>
+              <span className="font-mono-tech text-[10px] text-[#374151] shrink-0">{p.period}</span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono-tech text-[11px] text-[#525c6a]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 font-mono-tech text-[10px] text-[#525c6a]">
               <span>{p.tools.join(", ")}</span>
               {p.repoUrl ? (
                 <a
@@ -153,11 +162,11 @@ export function CvTemplateAts({
                   GitHub
                 </a>
               ) : (
-                <span className="font-sans text-[10.5px] text-[#525c6a]">
-                  {isEn ? "(Private repo)" : "(Mã nguồn riêng tư)"}
+                <span className="font-sans text-[10px] text-[#525c6a]">
+                  {isEn ? "(Private repo)" : "(Mã nguồn riêng)"}
                 </span>
               )}
-              {p.demoUrl && !p.repoUrl && (
+              {p.demoUrl && (
                 <a
                   href={p.demoUrl}
                   target="_blank"
@@ -174,15 +183,13 @@ export function CvTemplateAts({
                   rel="noreferrer"
                   className="text-[#0f4c81] font-semibold underline decoration-[#cbd5e1] underline-offset-2"
                 >
-                  Verify: {p.verifyCode}
+                  {isEn ? "Verify" : "Xác thực"}: {p.verifyCode}
                 </a>
               )}
             </div>
             {!compact && <p className="text-[#262b30]">{isEn ? p.problemEn : p.problemVi}</p>}
             <p className="text-[#262b30]">
-              <strong className="text-[#0f1419]">
-                {isEn ? "Implementation: " : "Thực hiện: "}
-              </strong>
+              <strong className="text-[#0f1419]">{isEn ? "Built: " : "Thực hiện: "}</strong>
               {isEn ? p.roleEn : p.roleVi}
             </p>
             <p className="text-[#262b30]">
@@ -193,18 +200,18 @@ export function CvTemplateAts({
         ))}
       </section>
 
-      <section className="cv-avoid-break space-y-1.5">
-        <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
+      <section className="cv-avoid-break space-y-1">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
           {isEn
-            ? "Technical Stack, Soft Skills & Circular 02/2025 Competency"
-            : "Công nghệ cốt lõi, Kỹ năng mềm & Năng lực số (TT 02/2025)"}
+            ? "Technical Stack, Soft Skills & Digital Competencies"
+            : "Công nghệ, Kỹ năng & Khung năng lực số (TT 02/2025)"}
         </h3>
-        <div className="space-y-1 text-xs text-[#262b30]">
+        <div className="space-y-0.5 text-[11px] print:text-[10px] leading-snug text-[#262b30]">
           <p>
             <strong className="text-[#0f1419]">
-              {isEn ? "Core Stack: " : "Công nghệ cốt lõi: "}
+              {isEn ? "Core Stack: " : "Công nghệ chính: "}
             </strong>
-            <span className="font-mono-tech text-[11px] text-[#0f4c81]">
+            <span className="font-mono-tech text-[10px] text-[#0f4c81]">
               {coreTechStack.join(" | ")}
             </span>
           </p>
@@ -226,24 +233,21 @@ export function CvTemplateAts({
               </p>
             ))}
           {compact && (
-            <p className="text-[11px] text-[#374151]">
+            <p className="text-[10.5px] print:text-[9.8px] text-[#374151]">
               <strong className="text-[#0f1419]">
-                {isEn ? "Circular 02/2025 (6 Domains): " : "Khung TT 02/2025 (6 miền): "}
+                {isEn ? "6 Digital Domains: " : "6 miền năng lực số: "}
               </strong>
-              {snapshot.skills
-                .slice(0, 6)
-                .map((sk) => `${sk.category} (${sk.proficiency}/8)`)
-                .join(" | ")}
+              {domainSummary.map((d) => `${d.label} (${d.score}/8)`).join(" | ")}
             </p>
           )}
         </div>
       </section>
 
       <section className="cv-avoid-break space-y-1">
-        <h3 className="text-xs font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
-          {isEn ? "Digital Identity & Activities" : "Định danh xác thực & Hoạt động"}
+        <h3 className="text-[11px] font-bold uppercase tracking-wider border-b border-[#0f1419] pb-0.5 text-[#0f1419]">
+          {isEn ? "Verified Identity & Activities" : "Chứng thực định danh & Hoạt động"}
         </h3>
-        <div className="space-y-1 text-xs text-[#262b30]">
+        <div className="space-y-0.5 text-[11px] print:text-[10px] text-[#262b30]">
           {snapshot.achievements.map((a) => (
             <div key={a.id} className="cv-avoid-break flex flex-wrap justify-between gap-2">
               <span>
@@ -255,14 +259,14 @@ export function CvTemplateAts({
                       href={`${baseUrl}/verify/${encodeURIComponent(a.verifyCode)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-mono-tech text-[11px] text-[#0f4c81] underline decoration-[#cbd5e1] underline-offset-2"
+                      className="font-mono-tech text-[10px] text-[#0f4c81] underline decoration-[#cbd5e1] underline-offset-2"
                     >
                       ({a.verifyCode})
                     </a>
                   </>
                 )}
               </span>
-              <span className="font-mono-tech text-[11px] text-[#525c6a]">{a.issuedDate}</span>
+              <span className="font-mono-tech text-[10px] text-[#525c6a]">{a.issuedDate}</span>
             </div>
           ))}
           {snapshot.activities.map((act) => (
@@ -271,7 +275,7 @@ export function CvTemplateAts({
                 <strong className="text-[#0f1419]">{isEn ? act.titleEn : act.titleVi}</strong>,{" "}
                 {act.organization} ({isEn ? act.roleEn : act.roleVi})
               </span>
-              <span className="font-mono-tech text-[11px] text-[#525c6a]">{act.year}</span>
+              <span className="font-mono-tech text-[10px] text-[#525c6a]">{act.year}</span>
             </div>
           ))}
         </div>

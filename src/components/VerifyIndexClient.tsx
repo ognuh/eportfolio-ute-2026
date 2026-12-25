@@ -81,7 +81,70 @@ export function VerifyIndexClient({
 
       <LiveSystemSelfCheck />
 
-      <OfflineJsonLdVerifier />
+      {/* Primary Registry of all verifications (promoted above secondary tools for immediate scanning) */}
+      <section aria-labelledby="registry-heading" className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <h2 id="registry-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
+            Danh sách minh chứng trong sổ cái xác thực ({verifications.length})
+          </h2>
+          <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
+            SHA-256 / Ed25519
+          </span>
+        </div>
+
+        {verifications.length === 0 ? (
+          <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
+            Chưa có bản ghi xác thực nào. Quản trị viên có thể gửi yêu cầu xác thực tại trang /admin.
+          </div>
+        ) : (
+          <div
+            className="dossier-panel overflow-hidden"
+            style={{ borderColor: "var(--border-subtle)" }}
+          >
+            <div className="divide-y" style={{ borderColor: "var(--border-subtle)" }}>
+              {verifications.map((v, idx) => (
+                <div
+                  key={v.id}
+                  className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors duration-150 hover:bg-[var(--bg-canvas)]/70"
+                  style={{ borderColor: "var(--border-subtle)" }}
+                >
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <span
+                      className="font-mono-tech text-xs font-bold pt-0.5 shrink-0"
+                      style={{ color: "var(--accent-seal)" }}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <code className="font-mono-tech text-xs font-bold" style={{ color: "var(--brand-primary)" }}>
+                          {v.verifyCode}
+                        </code>
+                        <span className="archival-chip font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
+                          {v.targetType}
+                        </span>
+                        <VerificationBadge status={v.integrityState} locale="vi" />
+                      </div>
+                      <p className="text-sm font-semibold" style={{ color: "var(--ink-primary)" }}>
+                        {v.targetTitle}
+                      </p>
+                      <p className="font-mono-tech text-xs break-all" style={{ color: "var(--ink-muted)" }}>
+                        SHA-256: {v.payloadHash}
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href={`/verify/${encodeURIComponent(v.verifyCode)}`}
+                    className="btn-secondary text-xs shrink-0"
+                  >
+                    Xem biên bản xác thực
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Lookup by Verify Code */}
@@ -175,70 +238,7 @@ export function VerifyIndexClient({
         </div>
       </div>
 
-      {/* Registry of all verifications */}
-      <section aria-labelledby="registry-heading" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 id="registry-heading" className="heading-section" style={{ color: "var(--ink-primary)" }}>
-            Danh sách minh chứng trong sổ cái xác thực ({verifications.length})
-          </h2>
-          <span className="font-mono-tech text-xs" style={{ color: "var(--ink-muted)" }}>
-            SHA-256 / Ed25519
-          </span>
-        </div>
-
-        {verifications.length === 0 ? (
-          <div className="dossier-panel p-6 text-sm" style={{ color: "var(--ink-secondary)" }}>
-            Chưa có bản ghi xác thực nào. Quản trị viên có thể gửi yêu cầu xác thực tại trang /admin.
-          </div>
-        ) : (
-          <div
-            className="dossier-panel overflow-hidden"
-            style={{ borderColor: "var(--border-subtle)" }}
-          >
-            <div className="divide-y" style={{ borderColor: "var(--border-subtle)" }}>
-              {verifications.map((v, idx) => (
-                <div
-                  key={v.id}
-                  className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors duration-150 hover:bg-[var(--bg-canvas)]/70"
-                  style={{ borderColor: "var(--border-subtle)" }}
-                >
-                  <div className="flex items-start gap-3.5 min-w-0">
-                    <span
-                      className="font-mono-tech text-xs font-bold pt-0.5 shrink-0"
-                      style={{ color: "var(--accent-seal)" }}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <div className="space-y-1.5 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <code className="font-mono-tech text-xs font-bold" style={{ color: "var(--brand-primary)" }}>
-                          {v.verifyCode}
-                        </code>
-                        <span className="archival-chip font-mono-tech text-[10px]" style={{ color: "var(--ink-muted)" }}>
-                          {v.targetType}
-                        </span>
-                        <VerificationBadge status={v.integrityState} locale="vi" />
-                      </div>
-                      <p className="text-sm font-semibold" style={{ color: "var(--ink-primary)" }}>
-                        {v.targetTitle}
-                      </p>
-                      <p className="font-mono-tech text-xs break-all" style={{ color: "var(--ink-muted)" }}>
-                        SHA-256: {v.payloadHash}
-                      </p>
-                    </div>
-                  </div>
-                  <Link
-                    href={`/verify/${encodeURIComponent(v.verifyCode)}`}
-                    className="btn-secondary text-xs shrink-0"
-                  >
-                    Xem biên bản xác thực
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
+      <OfflineJsonLdVerifier />
     </div>
   );
 }
